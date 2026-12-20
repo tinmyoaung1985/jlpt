@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+Myanmar:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#12141c);--card:light-dark(#fff,#1c1f2b);--ink:light-dark(#0d1020,#f5f5fa);--mut:light-dark(#3c4054,#ccd0de);--line:light-dark(#d9d3c6,#363b52);--ind:#22306b;--red:#6b4f8a;--acc:#d2664f;--ok:#1f8a5b;--hd:var(--ind)}
+:root{color-scheme:light dark;--acct:light-dark(color-mix(in srgb,var(--acc) 55%,#000),var(--acc));--bg:light-dark(#f4f1ea,#12141c);--card:light-dark(#fff,#1c1f2b);--ink:light-dark(#0d1020,#f5f5fa);--mut:light-dark(#3c4054,#ccd0de);--line:light-dark(#d9d3c6,#363b52);--ind:#22306b;--red:#6b4f8a;--acc:#d2664f;--ok:#1f8a5b;--hd:var(--ind)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans Myanmar","Noto Sans JP","Myanmar Text","Hiragino Sans",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -82,17 +82,17 @@ img,svg{image-rendering:auto}
 @media (min-width:900px){main,.sheet>*:not(.shd){zoom:calc(var(--fz,1) * 1.2)}header .hw,.shd{zoom:1.15}nav{zoom:1.1}}
 @media (min-width:1400px){main,.sheet>*:not(.shd){zoom:calc(var(--fz,1) * 1.35)}header .hw,.shd{zoom:1.25}}
 .secs{display:flex;background:rgba(0,0,0,.22);border-radius:12px;padding:3px;gap:3px}
-.secs button{flex:1;border:0;border-radius:10px;background:none;color:#fff;min-height:46px;font-family:"Noto Sans JP",sans-serif;font-weight:700;font-size:17px;opacity:.75}
+.secs button{flex:1;border:0;border-radius:10px;background:none;color:#fff;min-height:46px;font-family:"Noto Sans JP",sans-serif;font-weight:700;font-size:17px;opacity:.88}
 .secs button[aria-pressed=true]{background:#fff;color:var(--hd);opacity:1}
 .secs button small{display:block;font:400 11px/1 "Noto Sans Myanmar",sans-serif}
 .lv{display:flex;gap:6px;margin-top:8px}
 .lv button{flex:1;min-height:40px;border:0;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;font-weight:700;font-family:"Noto Sans JP",sans-serif;line-height:1.2}
 .lv button[aria-pressed=true]{background:rgba(255,255,255,.9);color:var(--hd)}
-.lv button span{display:block;font-size:11px;font-weight:400;opacity:.8}
+.lv button span{display:block;font-size:11px;font-weight:500;opacity:.9}
 .vt{margin-top:8px;font-size:13px;opacity:.9}
 .prog{margin-top:8px;height:6px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden}
 .prog i{display:block;height:100%;background:#ffd166;width:0;transition:width .3s}
-.ptxt{margin-top:3px;font-size:12px;opacity:.85}
+.ptxt{margin-top:3px;font-size:12.5px;opacity:.95}
 header.mini{padding-top:calc(env(safe-area-inset-top) + 4px);padding-bottom:6px}
 header.mini #sub,header.mini .prog,header.mini .ptxt{display:none}
 header.mini .secs button{min-height:36px;font-size:14px;white-space:nowrap}
@@ -147,7 +147,7 @@ main{max-width:760px;margin:0 auto;padding:12px 12px calc(env(safe-area-inset-bo
 .kex b{font-family:"Noto Sans JP",sans-serif;font-size:19px;min-width:5.5em}.kex b small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
 .kex span{color:var(--mut);flex:1;min-width:0;overflow-wrap:anywhere}.kex b{flex:none}.kex span.say{flex:none;width:34px;min-width:34px;align-self:center;color:var(--ink)}.kex .lvb{font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-inline-start:auto;flex:none}
 .qs .kq{font:700 72px/1.2 "Noto Sans JP",sans-serif;display:block;text-align:center}
-.chip.sm{border-color:var(--red);color:var(--red);font-weight:700}
+.chip.sm{border-color:var(--red);color:light-dark(var(--red),color-mix(in srgb,var(--red) 42%,#fff));color:light-dark(var(--red),oklch(from var(--red) max(l,.82) max(c,.09) h));font-weight:700}
 .grp.open .ar{transform:rotate(90deg)}
 .items{display:none;border-top:1px solid var(--line)}
 .grp.open .items{display:block}
@@ -175,7 +175,7 @@ main{max-width:760px;margin:0 auto;padding:12px 12px calc(env(safe-area-inset-bo
 nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
 nav button{flex:1;border:0;background:none;min-height:60px;font-size:12.5px;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 nav button b{font-size:20px;line-height:1;font-family:"Noto Sans JP",sans-serif}
-nav button[aria-pressed=true]{color:var(--hd);font-weight:700}
+nav button[aria-pressed=true]{color:light-dark(var(--hd),color-mix(in srgb,var(--hd) 42%,#fff));color:light-dark(var(--hd),oklch(from var(--hd) max(l,.82) max(c,.09) h));font-weight:700}
 </style>
 <nav id="nav">
   <button data-v="list" aria-pressed="true"><b>覧</b>စာရင်း</button>
@@ -199,7 +199,7 @@ nav button[aria-pressed=true]{color:var(--hd);font-weight:700}
 .vk .k{font-family:"Noto Sans JP",sans-serif;font-size:44px;font-weight:700;line-height:1.3}
 .vk .pos{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:20px;padding:0 10px;margin-top:6px;color:var(--mut)}
 .sec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px}
-.sec h3{margin:0 0 6px;font-size:13px;color:var(--c)}
+.sec h3{margin:0 0 6px;font-size:13px;color:light-dark(var(--c),color-mix(in srgb,var(--c) 42%,#fff));color:light-dark(var(--c),oklch(from var(--c) max(l,.82) max(c,.09) h))}
 .sec.mean .v{font-size:17px;font-weight:700;line-height:1.8}
 .v .m{font-weight:700}
 .sec.form .v{font-family:"Noto Sans JP","Noto Sans Myanmar",sans-serif;font-size:15px}
@@ -222,11 +222,11 @@ button.rel b{min-width:6em;max-width:55%}
 .jp{font-family:"Noto Sans JP",sans-serif;font-size:17.5px;line-height:2.1}
 .my{color:var(--mut);font-size:15px;transition:filter .2s}
 .hidetr .my{filter:blur(6px);cursor:pointer}
-.lab{color:var(--c);font-weight:700;margin-inline-end:4px}
-.hl{color:var(--c);font-weight:700;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--c) 55%,transparent);text-decoration-thickness:1.5px;text-underline-offset:3px}
-:root[data-theme=dark] .hl,:root[data-theme=dark] .lab,:root[data-theme=dark] .sec h3{filter:brightness(1.6)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hl,:root:not([data-theme=light]) .lab,:root:not([data-theme=light]) .sec h3{filter:brightness(1.6)}}
-.xr{color:var(--acc);font-weight:700;text-decoration:underline;cursor:pointer}
+.lab{color:light-dark(var(--c),color-mix(in srgb,var(--c) 42%,#fff));color:light-dark(var(--c),oklch(from var(--c) max(l,.82) max(c,.09) h));font-weight:700;margin-inline-end:4px}
+.hl{color:light-dark(var(--c),color-mix(in srgb,var(--c) 42%,#fff));color:light-dark(var(--c),oklch(from var(--c) max(l,.82) max(c,.09) h));font-weight:700;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--c) 55%,transparent);text-decoration-thickness:1.5px;text-underline-offset:3px}
+
+
+.xr{color:var(--acct);font-weight:700;text-decoration:underline;cursor:pointer}
 .acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 .acts button{flex:1 1 140px;min-height:48px;border:1px solid var(--line);background:var(--card);border-radius:12px;font-size:14.5px}
 .acts button.on{background:var(--ok);color:#fff;border-color:var(--ok)}
@@ -258,7 +258,7 @@ button.rel b{min-width:6em;max-width:55%}
 .qstat{display:flex;gap:10px;margin-bottom:12px}
 .qstat div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13px;color:var(--mut);line-height:1.5}
 .qstat b{display:block;font-size:28px;color:var(--ink);font-family:"Noto Sans JP",sans-serif;line-height:1.2}
-.qstat .due b{color:var(--acc)}
+.qstat .due b{color:var(--acct)}
 .mock{display:block;width:100%;text-align:start;border:0;border-radius:18px;padding:16px 18px;margin-bottom:14px;background:linear-gradient(120deg,var(--red),var(--ind));color:#fff;min-height:80px}
 .mock b{display:block;font-family:"Noto Sans JP",sans-serif;font-size:20px}
 .mock span{font-size:13.5px;opacity:.9}
@@ -268,7 +268,7 @@ button.rel b{min-width:6em;max-width:55%}
 .qbtn span{font-size:12.5px;opacity:.85;line-height:1.5;display:block;margin-top:2px}
 .qbtn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 .qbtn.wide{grid-column:1/-1}
-.qbtn:disabled{opacity:.45}
+.qbtn:disabled{opacity:.72;filter:saturate(.35)}
 .qh3{font-size:15px;margin:18px 0 8px}
 .note{font-size:13px;color:var(--mut);line-height:1.7;margin-top:14px}
 .qtop{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mut);margin-bottom:8px}
@@ -290,7 +290,7 @@ button.rel b{min-width:6em;max-width:55%}
 .pb.cur{border:2px solid var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card));font-weight:700}
 .pb.done{border-color:var(--ok);color:var(--ok)}
 .slot{display:inline-block;min-width:3.2em;border-bottom:2px solid var(--ink);margin:0 3px;text-align:center;line-height:1.5}
-.slot.s{color:var(--acc);font-weight:700}
+.slot.s{color:var(--acct);font-weight:700}
 .opts{display:grid;gap:8px}
 .opt{display:flex;gap:10px;align-items:center;text-align:start;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:10px 14px;min-height:54px;font-family:"Noto Sans JP",sans-serif;font-size:17px;line-height:1.6}
 .opt.ymo{font-family:"Noto Sans Myanmar",sans-serif;font-size:15.5px}
@@ -300,7 +300,7 @@ button.rel b{min-width:6em;max-width:55%}
 .opt.ng{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--card))}
 .fb{margin-top:14px;border-radius:16px;padding:14px 16px;background:var(--card);border:1px solid var(--line)}
 .fb .r{font-weight:700;font-size:16px;margin-bottom:6px}
-.fb .r.y{color:var(--ok)}.fb .r.n{color:var(--acc)}
+.fb .r.y{color:var(--ok)}.fb .r.n{color:var(--acct)}
 .fb .pt{font-size:14px;margin-top:8px}
 .fb .pt b{font-family:"Noto Sans JP",sans-serif}
 .score{text-align:center;padding:16px 0}
@@ -315,10 +315,10 @@ button.rel b{min-width:6em;max-width:55%}
 .grade{display:flex;gap:10px;margin-bottom:12px}
 .grade div{flex:1;border-radius:14px;padding:10px;text-align:center;background:var(--card);border:1px solid var(--line);font-size:13px}
 .grade b{display:block;font-size:30px;font-family:"Noto Sans JP",sans-serif}
-.grade .A b{color:var(--ok)}.grade .B b{color:#c98a00}.grade .C b{color:var(--acc)}
+.grade .A b{color:var(--ok)}.grade .B b{color:#c98a00}.grade .C b{color:var(--acct)}
 .rl .it{background:var(--card)}
 .mk{font-weight:700;margin-inline-end:6px}
-.mk.y{color:var(--ok)}.mk.n{color:var(--acc)}
+.mk.y{color:var(--ok)}.mk.n{color:var(--acct)}
 .psl{display:grid;gap:8px}
 .psl button{display:flex;align-items:center;gap:10px;text-align:start;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 14px;min-height:56px}
 .psl button b{flex:1;font-family:"Noto Sans JP",sans-serif}
@@ -339,7 +339,7 @@ button.rel b{min-width:6em;max-width:55%}
 .rrow{display:flex;align-items:center;gap:10px;min-height:32px}
 .rrow b{flex:0 0 28px;font-size:13px}
 .rnum{flex:0 0 auto;font-size:12.5px;color:var(--mut);text-align:right;min-width:92px}
-.rnum em{display:block;font-style:normal;color:var(--acc);font-size:11.5px}
+.rnum em{display:block;font-style:normal;color:var(--acct);font-size:11.5px}
 .chart{position:relative;display:flex;gap:3px;align-items:flex-end;height:150px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 8px 0}
 .cb{flex:1;display:flex;flex-direction:column;align-items:center;height:100%}
 .cv{font-size:10px;color:var(--mut);height:14px}
@@ -355,11 +355,11 @@ button.rel b{min-width:6em;max-width:55%}
 .hl2{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .hr{display:flex;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13.5px}.hr:last-child{border:0}
 .hr b{flex:1;font-family:"Noto Sans JP",sans-serif;font-weight:500}.hr span:first-child{color:var(--mut);font-size:12px}
-.hr em{font-style:normal;font-weight:700;width:22px;text-align:center}.hr em.A{color:var(--ok)}.hr em.B{color:#c98a00}.hr em.C{color:var(--acc)}
-.mock[disabled]{opacity:.55}
+.hr em{font-style:normal;font-weight:700;width:22px;text-align:center}.hr em.A{color:var(--ok)}.hr em.B{color:#c98a00}.hr em.C{color:var(--acct)}
+.mock[disabled]{opacity:.75;filter:saturate(.35)}
 
 .ghw{display:flex;align-items:stretch}.ghw .gh{flex:1;min-width:0}
-.gp{flex:0 0 48px;border:0;background:none;color:var(--hd);font-size:17px;border-inline-start:1px solid var(--line)}
+.gp{flex:0 0 48px;border:0;background:none;color:light-dark(var(--hd),color-mix(in srgb,var(--hd) 42%,#fff));color:light-dark(var(--hd),oklch(from var(--hd) max(l,.82) max(c,.09) h));font-size:17px;border-inline-start:1px solid var(--line)}
 .playall{display:inline-flex;align-items:center;gap:6px;border:1px solid color-mix(in srgb,var(--hd) 35%,var(--line));background:color-mix(in srgb,var(--hd) 8%,var(--card));color:var(--ink);border-radius:20px;padding:4px 14px;min-height:38px;margin:0 0 10px;font-size:14px;line-height:1.3}
 .playall b{color:var(--ink);font-size:15px}.playall span{font-size:12.5px;color:var(--mut)}
 .say.my1{background:color-mix(in srgb,#c98a00 16%,var(--card))}
@@ -391,7 +391,7 @@ button.rel b{min-width:6em;max-width:55%}
 .fm,.fseg.m{transition:filter .25s}
 .fmk{display:flex;justify-content:center;gap:8px;margin:0 0 6px}
 .fmk button{min-height:24px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 11px "Noto Sans Myanmar",sans-serif;padding:0 9px}
-.fmk .no{border-color:var(--acc);color:var(--acc)}.fmk .ok{border-color:var(--ok);color:var(--ok)}
+.fmk .no{border-color:var(--acc);color:var(--acct)}.fmk .ok{border-color:var(--ok);color:var(--ok)}
 .fmk .ok[aria-pressed=true]{background:var(--ok);color:#fff}.fmk .sr{font-size:13px;color:#e0a000;min-width:30px}
 .ptst{position:absolute;left:50%;top:70px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:40;max-width:90%;text-align:center}
 .pvb{margin:10px 0 4px}.pvb small{color:var(--mut);font-size:12px}
@@ -411,7 +411,7 @@ button.rel b{min-width:6em;max-width:55%}
 }
 @media (max-width:430px){.secs button{font-size:14.5px!important;letter-spacing:-.6px;padding:0 2px}}
 .it.resume{position:relative;box-shadow:inset 4px 0 0 var(--hd)}
-.it.resume::after{content:'⏵ ဒီကနေ ဆက်';position:absolute;right:10px;bottom:4px;font-size:11px;color:var(--hd);font-weight:700}
+.it.resume::after{content:'⏵ ဒီကနေ ဆက်';position:absolute;right:10px;bottom:4px;font-size:11px;color:light-dark(var(--hd),color-mix(in srgb,var(--hd) 42%,#fff));color:light-dark(var(--hd),oklch(from var(--hd) max(l,.82) max(c,.09) h));font-weight:700}
 .gp.rs{position:relative}.gp.rs::after{content:'';position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#e0a000}
 .fnoex{color:var(--mut);font-size:14px;text-align:center;margin-top:10px}
 #pbr.full .pbtn{max-width:520px;width:100%;margin:8px auto 0}#pbr.full .pbtn button{width:56px;height:56px;font-size:20px}#pbr.full .pbtn button.big{width:76px;height:76px;font-size:28px}
@@ -1237,11 +1237,11 @@ html.prem .sec h3::before{background:currentColor}
 .thc i{display:block;height:54px;border-radius:11px;position:relative;overflow:hidden}
 .thc i::after{content:attr(data-j);position:absolute;right:8px;bottom:4px;color:#fff;font:700 18px "Noto Sans JP",sans-serif;opacity:.9}
 .thc span{display:block;font-size:12.5px;font-weight:700;margin-top:6px}
-.thc button[aria-pressed=true] span::before{content:'✓ ';color:var(--acc)}
+.thc button[aria-pressed=true] span::before{content:'✓ ';color:var(--acct)}
 .thv{display:flex;gap:4px;margin-top:6px;justify-content:center}.thv u{width:14px;height:6px;border-radius:3px}
 .thpv{margin-top:14px;border-radius:16px;overflow:hidden;box-shadow:var(--sh);background:var(--card)}
 .thpv div:first-child{padding:12px 14px;color:#fff;font:700 15px "Noto Sans JP",sans-serif;background:linear-gradient(140deg,color-mix(in srgb,var(--ind) 82%,#fff),var(--ind) 45%,color-mix(in srgb,var(--ind) 68%,#000))}
-.thpv div:last-child{padding:10px 14px;font-size:14px}.thpv b{color:var(--acc)}
+.thpv div:last-child{padding:10px 14px;font-size:14px}.thpv b{color:var(--acct)}
 
 .jp,.qs,.fseg.j,.wd,.kbig{font-weight:500;letter-spacing:.01em}
 .my,.mean{color:var(--ink)}
