@@ -835,7 +835,7 @@ const B={
     return mkq({t:'doon',id,body:`<div class="qs mym">${esc(o.m)}<small>${esc(o.y)}</small></div>`,opts:[o.k,...mates.map(x=>x.k)],om:[o.y,...mates.map(x=>x.y)],note:''})},
   iikae(id){const o=BY[id],g=o.grp.find(x=>x.gid==='same');const mates=g.ids.filter(x=>x&&x.id!==id);const a=shuf(mates)[0];
     const ex=new Set(g.ids.filter(Boolean).map(x=>x.id));const d=samePos(o,ex).slice(0,3);
-    return mkq({t:'iikae',id,body:`<div class="qs big"><span class="ul">${esc(o.h)}</span><small>${esc(g.nm)} အုပ်စု</small></div>`,opts:[a.h,...d.map(x=>x.h)],om:[a.m,...d.map(x=>x.m)],note:`${esc(o.h)} = ${esc(o.m)}`})},
+    return mkq({t:'iikae',id,body:`<div class="qs big"><span class="ul">${esc(o.h)}</span></div>`,opts:[a.h,...d.map(x=>x.h)],om:[a.m,...d.map(x=>x.m)],note:`${esc(o.h)} = ${esc(o.m)}`})},
   bun(it){const id=V.head[it.w];const p=it.s.split('（　）');
     return mkq({t:'bun',id,body:`<div class="qs">${esc(p[0])}<span class="blank">　</span>${esc(p[1]||'')}</div>`,opts:it.o.slice(),om:it.o.map(()=>''),my:0,tr:it.my,fill:x=>`<div class="qs">${esc(p[0])}<span class="blank f">${esc(x)}</span>${esc(p[1]||'')}</div>`,note:`${esc(it.w)} = ${esc(meanOf(it.w))}`})},
   bunx(id){const o=BY[id],[jp,my]=o.ex,m=jp.match(/^(.*?)\{(.*?)\}(.*)$/);
