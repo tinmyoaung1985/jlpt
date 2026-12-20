@@ -1267,6 +1267,14 @@ html.prem .sec h3::before{background:currentColor}
 .prem .grp,.prem .sec{background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 96%,var(--hd)))}
 .prem header{background:linear-gradient(135deg,color-mix(in srgb,var(--hd) 78%,#fff) 0%,var(--hd) 42%,color-mix(in srgb,var(--hd) 62%,#000) 100%)}
 .prem .prog i{background:linear-gradient(90deg,var(--acc),color-mix(in srgb,var(--acc) 60%,#fff))}
+
+:root{--ngc:light-dark(#c62828,#ff6b6b);--okc:light-dark(#15803d,#4ade80)}
+.opt.ok,.prem .opt.ok{border:2px solid var(--okc);background:color-mix(in srgb,var(--okc) 16%,var(--card))}
+.opt.ng,.prem .opt.ng{border:2px solid var(--ngc);background:color-mix(in srgb,var(--ngc) 16%,var(--card))}
+.opt.ok i{background:var(--okc);color:#fff}.opt.ng i{background:var(--ngc);color:#fff}
+.opt.ok::after{content:'✓';margin-inline-start:auto;font-weight:800;color:var(--okc);font-size:20px}
+.opt.ng::after{content:'✗';margin-inline-start:auto;font-weight:800;color:var(--ngc);font-size:20px}
+.fb .r.n{color:var(--ngc)}.fb .r.y{color:var(--okc)}
 </style>
 <div id="thp" role="dialog" aria-modal="true" aria-label="Theme"><div class="thw" id="thw"></div></div>
 <script>
