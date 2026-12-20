@@ -26,6 +26,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 ruby rt{font-size:.55em;font-weight:400}
 .jpf{font-family:"Noto Sans JP",sans-serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.syn.xr{color:inherit;font-weight:inherit;text-decoration:none;display:flex;width:100%;text-align:left}.vno{font-style:normal;font-weight:700;font-size:12px;color:var(--acct);margin-inline-end:4px}
 </style>
 <script>
 window.TPAL={
@@ -600,6 +601,14 @@ function openD(id,s){cur=BY[id];if(!cur)return;seq=s||pool(cur.sec).map(x=>x.id)
 const XB=[];
 function closeD(){XB.length=0;const was=cur&&cur.id;$('sheet').classList.remove('on');document.body.style.overflow='';const y=scrollY;render();scrollTo(0,y);if(was){const b=document.querySelector(`#lst .it[data-id="${was}"]`);if(b){const g=b.closest('.grp');if(g&&!g.classList.contains('open')){g.classList.add('open');S.open[g.dataset.k]=true}const r=b.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-140)b.scrollIntoView({block:'center'});b.classList.add('flash')}}setTimeout(savePos,50)}
 const linkify=(h,lv)=>h.replace(/(N[1-5]\s*)?#(\d+)/g,(m,p,n)=>{const L=p?p.trim():lv;return BY[L+'-'+n]?`<span class="xr" data-id="${L}-${n}">${L} #${n}</span>`:m});
+let SYNI=null;const synCore=(m,n)=>String(m||'').replace(/[（(][^)）]*[)）]/g,'').split(/[／/၊;、]/).map(x=>x.replace(/^[～〜\s]+|\s+$/g,'').replace(/\s+/g,'')).filter(x=>x.length>=n);
+function SYN(o){if(!SYNI){SYNI={};VA.forEach(x=>synCore(x.m,6).forEach(c=>(SYNI[c]=SYNI[c]||[]).push(x)))}
+ const out=[],seen=new Set([o.id]);const add=x=>{if(!x||seen.has(x.id)||x.h===o.h||x.pos!==o.pos)return;seen.add(x.id);out.push(x)};
+ const mc=new Set(synCore(o.m,4));
+ o.grp.filter(g=>g.gid==='same').forEach(g=>g.ids.forEach(x=>{if(x&&synCore(x.m,4).some(c=>mc.has(c)))add(x)}));
+ synCore(o.m,6).forEach(c=>{const L=SYNI[c]||[];if(L.length<=6)L.forEach(add)});
+ return out.slice(0,10)}
+const vno=x=>`${x.vl} #${x.i+1}`;
 function drawD(){drawD0();addSay()}
 function drawD0(){
   const o=cur,i=seq.indexOf(o.id),sh=$('sheet'),isV=o.sec==='voc';
@@ -621,8 +630,9 @@ function drawD0(){
     const SM=new Set(o.grp.filter(g=>g.gid==='same').flatMap(g=>g.ids.filter(Boolean).map(x=>x.id)));SM.delete(o.id);
     const gr=o.grp.filter(g=>g.gid!=='same').sort((a,b)=>(a.gid==='topic'?0:1)-(b.gid==='topic'?0:1)).map(g=>`<div class="sec"><h3>${GN[g.gid]} · ${esc(g.nm)}</h3>${VD[o.vl].n[g.nm]?`<div class="my" style="font-size:13.5px">${esc(VD[o.vl].n[g.nm])}</div>`:''}<div class="chips">${(g.gid==='topic'?[...g.ids.filter(x=>x&&SM.has(x.id)),...g.ids.filter(x=>x&&!SM.has(x.id)&&x.pos===o.pos)]:g.ids.filter(Boolean)).map(x=>`<button class="chip${x.id===o.id?' me':''}${SM.has(x.id)&&g.gid==='topic'?' sm':''}" data-id="${x.id}">${SM.has(x.id)&&g.gid==='topic'?'≈ ':''}${esc(x.h)}${x.k&&g.ids.some(z=>z&&z!==x&&z.h===x.h)?`<small> ${esc(x.y)}</small>`:''}</button>`).join('')}</div>
       <div style="margin-top:6px">${g.ids.filter(x=>x&&x.id!==o.id).map(x=>`<button class="rel chip0" data-id="${x.id}"><b>${esc(x.h)}${x.k?`<small>${esc(x.y)}</small>`:''}</b><span>${esc(x.m)}</span></button>`).join('')}</div></div>`).join('');
-    sh.innerHTML=top+`<div class="dbody"><div class="vk">${o.k?`<div class="y">${esc(o.y)}</div>`:''}<div class="k">${esc(o.h)}</div><span class="pos">${POS[o.pos]||''}</span> <button class="say" data-say="${esc(o.y||o.h)}" aria-label="အသံဖွင့်">🔊</button></div>
+    sh.innerHTML=top+`<div class="dbody"><div class="vk">${o.k?`<div class="y">${esc(o.y)}</div>`:''}<div class="k">${esc(o.h)}</div><small class="vno">${vno(o)}</small><span class="pos">${POS[o.pos]||''}</span> <button class="say" data-say="${esc(o.y||o.h)}" aria-label="အသံဖွင့်">🔊</button></div>
     ${sec('mean','အဓိပ္ပါယ်',esc(o.m))}
+    ${(()=>{const sy=SYN(o);return sy.length?`<div class="sec"><h3>အဓိပ္ပါယ်တူ (≈)</h3>${sy.map(x=>`<button class="rel xr syn" data-id="${x.id}"><b>${esc(x.h)}${x.k?`<small>${esc(x.y)}</small>`:''}</b><span><em class="vno">${vno(x)}</em> ${esc(x.m)}</span></button>`).join('')}</div>`:''})()}
     ${o.ex?`<div class="sec"><h3>ဥပမာ <span class="say sm" data-say="${esc(exSay(o))}" role="button" aria-label="အသံဖွင့်">🔊</span></h3><div class="jp">${exHL(o.ex[0])}</div><div class="my">${esc(o.ex[1])}</div></div>`:''}
     ${o.rel.length?`<div class="sec"><h3>ဆက်စပ်စကား (≒)</h3>${o.rel.map(r=>`<div class="rel"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join('')}</div>`:''}
     ${gr}${acts}</div>`;return}
