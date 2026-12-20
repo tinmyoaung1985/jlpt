@@ -1173,7 +1173,7 @@ B.addEventListener('click',e=>{e.stopPropagation();set(!H.classList.contains('mi
 (function(){
 let FD=null,loading=null,on=false;
 const isK=c=>/[一-鿿々〆ヶ]/.test(c),isR=c=>/[\u4e00-\u9fff]/.test(c),isH=c=>/[ぁ-ゟ]/.test(c);
-const SKIP='script,style,textarea,input,ruby,rt,header,nav,.shd,.rel b,.kr,.vk,.kk,.kex b,.kq,.ul,[data-opt],.opt,.fc,.chip0,[data-nf],.kbig,#fzp,.say';
+const SKIP='script,style,textarea,input,ruby,rt,header,nav,.fhd,.gt,.shd,.rel b,.kr,.vk,.kk,.kex b,.kq,.ul,[data-opt],.opt,.fc,.chip0,[data-nf],.kbig,#fzp,.say';
 function conv(t){const L=FD.L,F=FD.F;let o='',i=0,n=t.length,ch=false;
  while(i<n){const c=t[i];if(!isK(c)){o+=esc1(c);i++;continue}
   let hit=null;for(let l=Math.min(10,n-i);l>=1;l--){const sfx=t.substr(i,l),e=L[sfx];if(e&&(!e[1]||!isK(t[i+l]||''))){if(l===1&&!e[1]&&(isR(t[i-1]||'')||isR(t[i+1]||''))&&F[c])break;hit=[sfx,e[0]];break}}
