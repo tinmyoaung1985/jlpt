@@ -602,12 +602,14 @@ function openD(id,s){cur=BY[id];if(!cur)return;seq=s||pool(cur.sec).map(x=>x.id)
 const XB=[];
 function closeD(){XB.length=0;const was=cur&&cur.id;$('sheet').classList.remove('on');document.body.style.overflow='';const y=scrollY;render();scrollTo(0,y);if(was){const b=document.querySelector(`#lst .it[data-id="${was}"]`);if(b){const g=b.closest('.grp');if(g&&!g.classList.contains('open')){g.classList.add('open');S.open[g.dataset.k]=true}const r=b.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-140)b.scrollIntoView({block:'center'});b.classList.add('flash')}}setTimeout(savePos,50)}
 const linkify=(h,lv)=>h.replace(/(N[1-5]\s*)?#(\d+)/g,(m,p,n)=>{const L=p?p.trim():lv;return BY[L+'-'+n]?`<span class="xr" data-id="${L}-${n}">${L} #${n}</span>`:m});
-let SYNI=null;const synCore=(m,n)=>String(m||'').replace(/[（(][^)）]*[)）]/g,'').split(/[／/၊;、]/).map(x=>x.replace(/^[～〜\s]+|\s+$/g,'').replace(/\s+/g,'')).filter(x=>x.length>=n);
+let SYNI=null,SYNP=null;const synCore=(m,n)=>String(m||'').replace(/[（(][^)）]*[)）]/g,'').split(/[／/၊;、]/).map(x=>x.replace(/^[～〜\s]+|\s+$/g,'').replace(/\s+/g,'')).filter(x=>x.length>=n);
 function SYN(o){if(!SYNI){SYNI={};VA.forEach(x=>synCore(x.m,6).forEach(c=>(SYNI[c]=SYNI[c]||[]).push(x)))}
  const out=[],seen=new Set([o.id]);const add=x=>{if(!x||seen.has(x.id)||x.h===o.h||x.pos!==o.pos)return;seen.add(x.id);out.push(x)};
  const mc=new Set(synCore(o.m,4));
  o.grp.filter(g=>g.gid==='same').forEach(g=>g.ids.forEach(x=>{if(x&&synCore(x.m,4).some(c=>mc.has(c)))add(x)}));
  synCore(o.m,6).forEach(c=>{const L=SYNI[c]||[];if(L.length<=6)L.forEach(add)});
+ if(!SYNP){SYNP={};const by={};VA.forEach(x=>{const k=x.h.replace(/な$/,'');(by[k]=by[k]||[]).push(x)});(VD.N1.synp||[]).forEach(([p,q])=>{(by[p]||[]).forEach(x=>(SYNP[x.id]=SYNP[x.id]||[]).push(...(by[q]||[])));(by[q]||[]).forEach(x=>(SYNP[x.id]=SYNP[x.id]||[]).push(...(by[p]||[])))})}
+ (SYNP[o.id]||[]).forEach(add);
  return out.slice(0,10)}
 const vno=x=>`${x.vl} #${x.i+1}`;
 let ANTI=null;function ANT(o){if(!ANTI){ANTI={};const by={};VA.forEach(x=>{const k=x.h.replace(/な$/,'');(by[k]=by[k]||[]).push(x)});const lk=(a,b)=>(by[a]||[]).forEach(x=>{ANTI[x.id]=ANTI[x.id]||[];(by[b]||[]).forEach(y=>{if(!ANTI[x.id].includes(y))ANTI[x.id].push(y)})});(VD.N1.antp||[]).forEach(([a,b])=>{lk(a,b);lk(b,a)})}return (ANTI[o.id]||[]).slice(0,8)}
