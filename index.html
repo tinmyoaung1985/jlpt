@@ -518,6 +518,8 @@ Promise.all(['data.json','quiz.json','vocab.json','vocab_n2.json','vocab_n3.json
     for(const lk of ['jlptg-pos','jlptg-gp'])try{localStorage.removeItem(lk)}catch(e){}M.dd21=1;save()}
   if(!M.dd22){const RR={V:VD.N1.remap22||{},V2:VD.N2.remap22||{},V3:VD.N3.remap22||{},V5:VD.N5.remap22||{}};for(const o of [M.srs,M.wrong,M.learned,M.star]){const n={};for(const k of Object.keys(o)){const m=k.match(/^(V[235]?)-(\d+)$/);const t=(m&&RR[m[1]][m[2]])||k;if(t&&t!=='-'&&!(t in n))n[t]=o[k]}for(const k of Object.keys(o))delete o[k];Object.assign(o,n)}
     for(const lk of ['jlptg-pos','jlptg-gp'])try{localStorage.removeItem(lk)}catch(e){}M.dd22=1;save()}
+  if(!M.dd23){const RR={V:VD.N1.remap23||{},V2:VD.N2.remap23||{},V3:VD.N3.remap23||{},V5:VD.N5.remap23||{}};for(const o of [M.srs,M.wrong,M.learned,M.star]){const n={};for(const k of Object.keys(o)){const m=k.match(/^(V[235]?)-(\d+)$/);const t=(m&&RR[m[1]][m[2]])||k;if(t&&t!=='-'&&!(t in n))n[t]=o[k]}for(const k of Object.keys(o))delete o[k];Object.assign(o,n)}
+    for(const lk of ['jlptg-pos','jlptg-gp'])try{localStorage.removeItem(lk)}catch(e){}M.dd23=1;save()}
   posPre();render();posPost()}).catch(()=>{$('main').innerHTML='<div class="empty">Data ဖွင့်လို့ မရပါ။ ပြန်ဖွင့်ကြည့်ပါ။</div>'});
 
 const pool=sec=>sec==='voc'?V.arr:sec==='kan'?KD[S.klv]:GA.filter(o=>o.lv===S.lv);
