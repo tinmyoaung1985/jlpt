@@ -599,7 +599,7 @@ function drawD0(){
       <div style="margin-top:6px">${g.ids.filter(x=>x&&x.id!==o.id).map(x=>`<button class="rel chip0" data-id="${x.id}"><b>${esc(x.h)}${x.k?`<small>${esc(x.y)}</small>`:''}</b><span>${esc(x.m)}</span></button>`).join('')}</div></div>`).join('');
     sh.innerHTML=top+`<div class="dbody"><div class="vk">${o.k?`<div class="y">${esc(o.y)}</div>`:''}<div class="k">${esc(o.h)}</div><span class="pos">${POS[o.pos]||''}</span> <button class="say" data-say="${esc(o.y||o.h)}" aria-label="အသံဖွင့်">🔊</button></div>
     ${sec('mean','အဓိပ္ပါယ်',esc(o.m))}
-    ${o.ex?`<div class="sec"><h3>ဥပမာ <span class="say sm" data-say="${esc(o.ex[0])}" role="button" aria-label="အသံဖွင့်">🔊</span></h3><div class="jp">${exHL(o.ex[0])}</div><div class="my">${esc(o.ex[1])}</div></div>`:''}
+    ${o.ex?`<div class="sec"><h3>ဥပမာ <span class="say sm" data-say="${esc(exSay(o))}" role="button" aria-label="အသံဖွင့်">🔊</span></h3><div class="jp">${exHL(o.ex[0])}</div><div class="my">${esc(o.ex[1])}</div></div>`:''}
     ${o.rel.length?`<div class="sec"><h3>ဆက်စပ်စကား (≒)</h3>${o.rel.map(r=>`<div class="rel"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join('')}</div>`:''}
     ${gr}${acts}</div>`;return}
   sh.innerHTML=top+`<div class="dbody"><h2 class="dp"><small>${o.lv} #${o.no}</small>${o.p}</h2>
@@ -614,6 +614,7 @@ let myV=null;const pickMy=()=>{try{myV=speechSynthesis.getVoices().find(v=>/^my(
 try{if(window.speechSynthesis){pickMy();speechSynthesis.addEventListener('voiceschanged',pickMy)}}catch(e){}
 const clean=t=>String(t||'').replace(/<rt[^>]*>[\s\S]*?<\/rt>/gi,'').replace(/<rp[^>]*>[\s\S]*?<\/rp>/gi,'').replace(/<br\s*\/?>/g,' ').replace(/<[^>]+>/g,'').replace(/[{}]/g,'').replace(/[①-⑳]/g,' ').replace(/\s+/g,' ').trim();
 const gsay=p=>clean(p).replace(/は(?!ず|じめ|や)/g,'わ').replace(/へ(?=$|[\s\/／)）])/g,'え').replace(/(^|[\s\/／(（])[~～〜]/g,'$1').replace(/[~～〜]/g,'、');
+const exSay=o=>{let s=String((o&&o.ex&&o.ex[0])||'');const k=(o.k||'').replace(/[～〜]/g,''),y=(o.y||'').replace(/[～〜（(].*$/,'').replace(/[～〜]/g,'');if(k&&y&&/[\u4e00-\u9fff々]/.test(k)){const m=k.match(/[ぁ-ん]+$/),r=m?m[0]:'';let ks=k,ys=y;if(r&&y.endsWith(r)){ks=k.slice(0,-r.length);ys=y.slice(0,-r.length)}if(ks&&ys&&/^[\u4e00-\u9fff々ぁ-ん]+$/.test(ks))s=s.replace(/\{([^}]*)\}/g,(a,b)=>'{'+b.split(ks).join(ys)+'}')}return clean(s)};
 const jread=o=>clean(o.y||o.h).replace(/（.*?）|\(.*?\)/g,'');
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 window._uq=[];
@@ -645,7 +646,7 @@ function addSay(){const sh=$('sheet');
   const h=sh.querySelector('.dp');if(h&&!h.querySelector('.say')&&cur&&cur.sec==='gram')h.insertAdjacentHTML('beforeend',` <span class="say sm" data-say="${esc(gsay(cur.p))}" role="button" aria-label="အသံဖွင့်">🔊</span>`)}
 function segs(o){const O=P.o,L=[];
   if(o.sec==='voc'){if(O.jw)for(let r=0;r<O.rep;r++)L.push([jread(o),'ja',O.wr]);if(O.mw)L.push([clean(o.m),'my']);
-    if(o.ex){if(O.je)L.push([clean(o.ex[0]),'ja']);if(O.me)L.push([clean(o.ex[1]),'my'])}}
+    if(o.ex){if(O.je)L.push([exSay(o),'ja']);if(O.me)L.push([clean(o.ex[1]),'my'])}}
   else if(o.sec==='kan'){if(O.jw)L.push([o.k+'。'+[...o.on,...o.kun].map(r=>r.replace(/[.\-()（）]/g,'')).join('、'),'ja']);if(O.mw)L.push([clean(o.m),'my']);
     if(O.je)o.ex.slice(0,3).forEach(e=>{L.push([e[1],'ja']);if(O.me)L.push([clean(e[2]),'my'])})}
   else{if(O.jw)for(let r=0;r<O.rep;r++)L.push([gsay(o.p).replace(/[／/]/g,'、'),'ja',O.wr]);if(O.mw)L.push([clean(o.m),'my']);
@@ -685,7 +686,7 @@ const P={q:[],i:0,on:false,run:0,name:'',wl:null,full:true,
       b.innerHTML=`<div class="pin"><div class="fhd"><span>🎧 ${esc(gn)}</span><b>${this.i+1} / ${this.q.length}</b><button data-pc="min" aria-label="အသေးချ">⌄ အသေး</button></div>
       <div class="fbody${this.hid?' qh':''}"><div class="fw">${word}</div><div class="fm" data-pc="rev">${isG?o.m:esc(o.m)}</div>
       <div class="fmk"><button data-pc="no" class="no">✗ မသိသေး</button><button data-pc="star" class="sr" aria-pressed="${!!M.star[o.id]}">${M.star[o.id]?'★':'☆'}</button><button data-pc="ok" class="ok" aria-pressed="${!!M.learned[o.id]}">✓ သိပြီ</button></div>
-      ${isG?'':(o.ex?`<div class="fx"><div class="fseg j" data-t="${esc(clean(o.ex[0]))}">${esc(clean(o.ex[0]))}</div><div class="fseg m">${esc(clean(o.ex[1]))}</div></div>`:'<div class="fnoex">ဥပမာ ဝါကျ မရှိသေးပါ</div>')}
+      ${isG?'':(o.ex?`<div class="fx"><div class="fseg j" data-t="${esc(exSay(o))}">${esc(clean(o.ex[0]))}</div><div class="fseg m">${esc(clean(o.ex[1]))}</div></div>`:'<div class="fnoex">ဥပမာ ဝါကျ မရှိသေးပါ</div>')}
       ${isG?(()=>{const d=document.createElement('div');d.innerHTML=o.e||'';return [...d.querySelectorAll('.ex .my')].length?`<div class="fx">${[...d.querySelectorAll('.ex')].map(ex=>{const jp=ex.querySelector('.jp'),my=ex.querySelector('.my');if(jp)jp.querySelectorAll('.lab').forEach(x=>x.remove());return `<div class="fseg j" data-t="${esc(jp?clean(jp.innerHTML):'')}">${jp?jp.innerHTML:''}</div>${my?`<div class="fseg m">${my.innerHTML}</div>`:''}`}).join('')}</div>`:''})():''}
       </div><div id="pcur" class="pcur"></div>
       <div class="pbtn"><button data-pc="set" aria-label="ဆက်တင်">⚙</button><button data-pc="prev" aria-label="ယခင်">⏮</button><button data-pc="pp" class="big" aria-label="${this.on?'ခဏရပ်':'ဖွင့်'}">${this.on?'⏸':'▶'}</button><button data-pc="next" aria-label="နောက်">⏭</button><button data-pc="x" aria-label="ပိတ်">✕</button></div></div>
