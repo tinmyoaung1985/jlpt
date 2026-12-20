@@ -638,7 +638,8 @@ let myV=null;const pickMy=()=>{try{myV=speechSynthesis.getVoices().find(v=>/^my(
 try{if(window.speechSynthesis){pickMy();speechSynthesis.addEventListener('voiceschanged',pickMy)}}catch(e){}
 const clean=t=>String(t||'').replace(/<rt[^>]*>[\s\S]*?<\/rt>/gi,'').replace(/<rp[^>]*>[\s\S]*?<\/rp>/gi,'').replace(/<br\s*\/?>/g,' ').replace(/<[^>]+>/g,'').replace(/[{}]/g,'').replace(/[①-⑳]/g,' ').replace(/\s+/g,' ').trim();
 const gsay=p=>clean(p).replace(/は(?!ず|じめ|や)/g,'わ').replace(/へ(?=$|[\s\/／)）])/g,'え').replace(/(^|[\s\/／(（])[~～〜]/g,'$1').replace(/[~～〜]/g,'、');
-const exSay=o=>{let s=String((o&&o.ex&&o.ex[0])||'');const k=(o.k||'').replace(/[～〜]/g,''),y=(o.y||'').replace(/[～〜（(].*$/,'').replace(/[～〜]/g,'');if(k&&y&&/[\u4e00-\u9fff々]/.test(k)){const m=k.match(/[ぁ-ん]+$/),r=m?m[0]:'';let ks=k,ys=y;if(r&&y.endsWith(r)){ks=k.slice(0,-r.length);ys=y.slice(0,-r.length)}if(ks&&ys&&/^[\u4e00-\u9fff々ぁ-ん]+$/.test(ks))s=s.replace(/\{([^}]*)\}/g,(a,b)=>'{'+b.split(ks).join(ys)+'}')}return clean(s)};
+const TTSFIX=[[/応え/g,'こたえ']];const ttsFix=t=>{for(const[a,b]of TTSFIX)t=t.replace(a,b);return t};
+const exSay=o=>{let s=String((o&&o.ex&&o.ex[0])||'');const k=(o.k||'').replace(/[～〜]/g,''),y=(o.y||'').replace(/[～〜（(].*$/,'').replace(/[～〜]/g,'');if(k&&y&&/[\u4e00-\u9fff々]/.test(k)){const m=k.match(/[ぁ-ん]+$/),r=m?m[0]:'';let ks=k,ys=y;if(r&&y.endsWith(r)){ks=k.slice(0,-r.length);ys=y.slice(0,-r.length)}if(ks&&ys&&/^[\u4e00-\u9fff々ぁ-ん]+$/.test(ks))s=s.replace(/\{([^}]*)\}/g,(a,b)=>'{'+b.split(ks).join(ys)+'}')}return ttsFix(clean(s))};
 const jread=o=>clean(o.y||o.h).replace(/（.*?）|\(.*?\)/g,'');
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 window._uq=[];
