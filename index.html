@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+Myanmar:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#12141c);--card:light-dark(#fff,#1c1f2b);--ink:light-dark(#16182a,#ecebf2);--mut:light-dark(#4f5266,#bcbfd0);--line:light-dark(#d9d3c6,#363b52);--ind:#22306b;--red:#6b4f8a;--acc:#d2664f;--ok:#1f8a5b;--hd:var(--ind)}
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#12141c);--card:light-dark(#fff,#1c1f2b);--ink:light-dark(#0d1020,#f5f5fa);--mut:light-dark(#3c4054,#ccd0de);--line:light-dark(#d9d3c6,#363b52);--ind:#22306b;--red:#6b4f8a;--acc:#d2664f;--ok:#1f8a5b;--hd:var(--ind)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans Myanmar","Noto Sans JP","Myanmar Text","Hiragino Sans",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -29,6 +29,12 @@ ruby rt{font-size:.55em;font-weight:400}
 </style>
 <script>
 window.TPAL={
+ sapphire:{n:'Sapphire',j:'瑠璃',ind:'#1e3a8a',red:'#6d28d9',kan:'#0f766e',acc:'#e9a23b',bg:['#f5f7fc','#0a0e19'],card:['#ffffff','#131a2c'],line:['#dde3f0','#263150']},
+ emerald:{n:'Emerald',j:'翠',ind:'#065f46',red:'#9d174d',kan:'#0e7490',acc:'#d4a017',bg:['#f2f7f4','#08110d'],card:['#ffffff','#111c17'],line:['#d6e6dc','#21352b']},
+ royal:{n:'Royal',j:'紫紺',ind:'#312e81',red:'#a21caf',kan:'#047857',acc:'#f5b82e',bg:['#f5f5fc','#0b0a16'],card:['#ffffff','#16142a'],line:['#dfdef2','#2c2946']},
+ rosegold:{n:'Rose Gold',j:'薔薇',ind:'#9f1239',red:'#7e22ce',kan:'#0f766e',acc:'#e3a079',bg:['#fdf6f4','#150e11'],card:['#fffdfc','#20161a'],line:['#f0ddd8','#3a2a30']},
+ aurora:{n:'Aurora',j:'極光',ind:'#0b4a6f',red:'#5b21b6',kan:'#047857',acc:'#14b8a6',bg:['#f1f6f9','#060b12'],card:['#ffffff','#0f1724'],line:['#d6e1ea','#1e2a3c']},
+ wine:{n:'Bordeaux',j:'葡萄',ind:'#7f1d1d',red:'#4c1d95',kan:'#115e59',acc:'#d6a85c',bg:['#faf5f2','#130b0b'],card:['#fffdfb','#1e1414'],line:['#ecdad3','#382626']},
  indigo:{n:'Indigo',j:'藍',ind:'#22306b',red:'#6b4f8a',kan:'#17695a',acc:'#d2664f',bg:['#f4f1ea','#12141c'],card:['#ffffff','#1c1f2b'],line:['#e2dccf','#2f3447']},
  luxe:{n:'Luxe Gold',j:'金',ind:'#2f3a52',red:'#7a5c22',kan:'#2e4f45',acc:'#c9a14a',bg:['#f5f2ec','#0d0d10'],card:['#fffdf8','#19191e'],line:['#e6dfd0','#2e2c28']},
  sakura:{n:'Sakura',j:'桜',ind:'#8c3a5e',red:'#6a4a8c',kan:'#3a6f6a',acc:'#e0708a',bg:['#fbf4f6','#171216'],card:['#ffffff','#221a20'],line:['#efdde3','#3a2c35']},
@@ -36,7 +42,7 @@ window.TPAL={
  matcha:{n:'Matcha',j:'抹茶',ind:'#3e5c3a',red:'#7a5a34',kan:'#2c6260',acc:'#c4683f',bg:['#f3f2e8','#121510'],card:['#fffef8','#1c2019'],line:['#e1dfcf','#2f3529']},
  twilight:{n:'Twilight',j:'夕',ind:'#3d2c75',red:'#7a2f62',kan:'#1f5f73',acc:'#ef7b5c',bg:['#f4f2fa','#110f1a'],card:['#ffffff','#1c1928'],line:['#e0dcef','#302b45']}
 };
-window.TGET=function(){var t={};try{t=JSON.parse(localStorage.getItem('jlpt-theme')||'{}')||{}}catch(e){}return {mode:t.mode||'auto',pal:TPAL[t.pal]?t.pal:'indigo',gcol:t.gcol||'group',fx:t.fx!==false}};
+window.TGET=function(){var t={};try{t=JSON.parse(localStorage.getItem('jlpt-theme')||'{}')||{}}catch(e){}return {mode:t.mode||'auto',pal:TPAL[t.pal]&&!(t.pal==='indigo'&&!t.v2)?t.pal:'sapphire',gcol:t.gcol||'group',fx:t.fx!==false,v2:1}};
 window.TAPPLY=function(t){var r=document.documentElement,p=TPAL[t.pal];
  if(t.mode==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',t.mode);
  r.dataset.gcol=t.gcol;r.classList.toggle('prem',t.fx);
@@ -376,10 +382,10 @@ button.rel b{min-width:6em;max-width:55%}
 #pbr.full .pin{flex:1;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 12px);min-height:0}
 .fhd{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}.fhd span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fhd button{border:0;background:var(--card);color:var(--ink);border-radius:12px;min-height:40px;padding:0 12px;font-size:14px}
 .fbody{flex:1;overflow-y:auto;padding:14px 2px 8px;max-width:980px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;width:100%;margin:0 auto}
-.fw{text-align:center;margin:6px 0 4px}.fw .ry{font:500 clamp(20px,2.6vw,28px)/1.4 "Noto Sans JP",sans-serif;color:var(--ink);opacity:.8}.fw .wd{font:700 clamp(44px,8vw,88px)/1.25 "Noto Sans JP",sans-serif}.fw .gp2{font:700 clamp(26px,6vw,38px)/1.4 "Noto Sans JP",sans-serif}
+.fw{text-align:center;margin:6px 0 4px}.fw .ry{font:500 clamp(20px,2.6vw,28px)/1.4 "Noto Sans JP",sans-serif;color:var(--mut)}.fw .wd{font:700 clamp(44px,8vw,88px)/1.25 "Noto Sans JP",sans-serif}.fw .gp2{font:700 clamp(26px,6vw,38px)/1.4 "Noto Sans JP",sans-serif}
 .fm{text-align:center;font:500 clamp(19px,2.6vw,28px)/1.8 "Noto Sans Myanmar",sans-serif;color:var(--ink);margin:4px 0 14px}.fm .m{display:inline}
 .fx{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:10px 0}
-.fseg{padding:4px 8px;border-radius:10px;transition:background .2s}.fseg.j{font:500 clamp(20px,2.4vw,28px)/1.8 "Noto Sans JP",sans-serif;color:var(--ink)}.fseg.m{font:400 clamp(17px,2vw,23px)/1.9 "Noto Sans Myanmar",sans-serif;color:var(--ink);opacity:.88}
+.fseg{padding:4px 8px;border-radius:10px;transition:background .2s}.fseg.j{font:500 clamp(20px,2.4vw,28px)/1.8 "Noto Sans JP",sans-serif;color:var(--ink)}.fseg.m{font:500 clamp(17px,2vw,23px)/1.9 "Noto Sans Myanmar",sans-serif;color:var(--ink)}
 .fseg.now{background:color-mix(in srgb,var(--hd) 22%,transparent);color:var(--ink)}
 .fbody.qh .fm,.fbody.qh .fseg.m{filter:blur(9px);cursor:pointer;user-select:none}
 .fm,.fseg.m{transition:filter .25s}
@@ -1236,6 +1242,12 @@ html.prem .sec h3::before{background:currentColor}
 .thpv{margin-top:14px;border-radius:16px;overflow:hidden;box-shadow:var(--sh);background:var(--card)}
 .thpv div:first-child{padding:12px 14px;color:#fff;font:700 15px "Noto Sans JP",sans-serif;background:linear-gradient(140deg,color-mix(in srgb,var(--ind) 82%,#fff),var(--ind) 45%,color-mix(in srgb,var(--ind) 68%,#000))}
 .thpv div:last-child{padding:10px 14px;font-size:14px}.thpv b{color:var(--acc)}
+
+.jp,.qs,.fseg.j,.wd,.kbig{font-weight:500;letter-spacing:.01em}
+.my,.mean{color:var(--ink)}
+.prem .grp,.prem .sec{background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 96%,var(--hd)))}
+.prem header{background:linear-gradient(135deg,color-mix(in srgb,var(--hd) 78%,#fff) 0%,var(--hd) 42%,color-mix(in srgb,var(--hd) 62%,#000) 100%)}
+.prem .prog i{background:linear-gradient(90deg,var(--acc),color-mix(in srgb,var(--acc) 60%,#fff))}
 </style>
 <div id="thp" role="dialog" aria-modal="true" aria-label="Theme"><div class="thw" id="thw"></div></div>
 <script>
