@@ -828,7 +828,7 @@ const B={
     return mkq({t:'imi',id,my:1,body:`<div class="qs big">${esc(o.h)}${o.k?`<small class="jpf">${esc(o.y)}</small>`:''}</div>`,opts:[o.m,...d.map(x=>x.m)],om:[o.h,...d.map(x=>x.h)],note:''})},
   kon(id){const o=BY[id],g=o.grp.find(x=>x.gid==='confuse');let mates=g?g.ids.filter(x=>x&&x.id!==id&&x.h!==o.h):[];
     mates=shuf(mates).slice(0,3);const ex=new Set([id,...mates.map(x=>x.id)]);mates=[...mates,...samePos(o,ex)].slice(0,3);
-    return mkq({t:'kon',id,body:`<div class="qs mym">${esc(o.m)}<small>${POS[o.pos]||''}${g?` · ${esc(g.nm)}`:''}</small></div>`,opts:[o.h,...mates.map(x=>x.h)],om:[o.m,...mates.map(x=>x.m)],note:''})},
+    return mkq({t:'kon',id,body:`<div class="qs mym">${esc(o.m)}<small>${POS[o.pos]||''}</small></div>`,opts:[o.h,...mates.map(x=>x.h)],om:[o.m,...mates.map(x=>x.m)],note:''})},
   doon(id){const o=BY[id],g=o.grp.find(x=>x.gid==='sound');let mates=g?g.ids.filter(x=>x&&x.id!==id&&x.k&&x.k!==o.k):[];
     mates=shuf(mates).slice(0,3);const ex=new Set([id,...mates.map(x=>x.id)]);
     if(mates.length<3)mates=[...mates,...shuf(VD[o.vl].arr.filter(x=>x.k&&!ex.has(x.id)&&x.y.slice(0,2)===o.y.slice(0,2))),...samePos(o,ex).filter(x=>x.k)].slice(0,3);
