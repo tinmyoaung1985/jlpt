@@ -446,13 +446,13 @@ const GN={topic:'အကြောင်းအရာတူ',confuse:'သတိ · 
 let G=null,GA=[],BY={},V=null,VD=null,VA=[],Q=null,QZ=null,KD={N1:[],N2:[],N3:[],N4:[],N5:[]},KC={},KSRC='';
 let S={sec:'gram',lv:'N1',vlv:'N1',view:{gram:'list',voc:'list',kan:'list'},q:{gram:'',voc:'',kan:''},f:'all',open:{},klv:'N3',vmode:'topic',hideM:false,fset:'todo',hideTr:false};
 let M={learned:{},star:{},srs:{},wrong:{},log:{},hist:[],goal:30};
-try{const x=JSON.parse(localStorage.getItem('jlptg-v1')||'null');if(x){M.learned=x.learned||{};M.star=x.star||{};M.srs=x.srs||{};M.wrong=x.wrong||{};M.log=x.log||{};M.hist=x.hist||[];M.goal=x.goal||30;M.n1o=x.n1open;M.dd1=x.dedup1;M.dd2=x.dedup2;M.dd3=x.dedup3;M.dd4=x.dedup4;M.dd5=x.dedup5;M.dd6=x.dedup6;M.dd7=x.dedup7;M.dd8=x.dedup8;M.dd9=x.dedup9;M.dd10=x.dedup10;M.dd11=x.dedup11;M.dd12=x.dedup12;M.dd13=x.dedup13;M.dd14=x.dedup14;M.dd15=x.dedup15;M.dd16=x.dedup16;M.dd17=x.dedup17;M.dd18=x.dedup18;M.dd19=x.dedup19;M.dd20=x.dedup20;M.dd21=x.dedup21;M.dd22=x.dedup22||x.dedup21;M.dd23=x.dedup23||x.dedup21;M.dd24=x.dedup24;M.dd25=x.dedup25;M.dd26=x.dedup26;M.dd27=x.dedup27;M.dd28=x.dedup28;M.dd29=x.dedup29;if(x.lv)S.lv=x.lv;if(x.sec)S.sec=x.sec;if(x.vmode&&x.tp1&&x.vmode!=='same')S.vmode=x.vmode;if(x.vlv)S.vlv=x.vlv;if(x.klv)S.klv=x.klv;if(!x.n3full){for(const o of [M.srs,M.wrong,M.learned,M.star])for(const k in o)if(k.startsWith('V3-'))delete o[k]}if(!x.n2full){for(const o of [M.srs,M.wrong,M.learned,M.star])for(const k in o)if(k.startsWith('V2-'))delete o[k]}}}catch(e){}
+try{const x=JSON.parse(localStorage.getItem('jlptg-v1')||'null');if(x){M.learned=x.learned||{};M.star=x.star||{};M.srs=x.srs||{};M.wrong=x.wrong||{};M.log=x.log||{};M.hist=x.hist||[];M.goal=x.goal||30;M.n1o=x.n1open;M.dd1=x.dedup1;M.dd2=x.dedup2;M.dd3=x.dedup3;M.dd4=x.dedup4;M.dd5=x.dedup5;M.dd6=x.dedup6;M.dd7=x.dedup7;M.dd8=x.dedup8;M.dd9=x.dedup9;M.dd10=x.dedup10;M.dd11=x.dedup11;M.dd12=x.dedup12;M.dd13=x.dedup13;M.dd14=x.dedup14;M.dd15=x.dedup15;M.dd16=x.dedup16;M.dd17=x.dedup17;M.dd18=x.dedup18;M.dd19=x.dedup19;M.dd20=x.dedup20;M.dd21=x.dedup21;M.dd22=x.dedup22||x.dedup21;M.dd23=x.dedup23||x.dedup21;M.dd24=x.dedup24;M.dd25=x.dedup25;M.dd26=x.dedup26;M.dd27=x.dedup27;M.dd28=x.dedup28;M.dd29=x.dedup29;M.dd30=x.dedup30;if(x.lv)S.lv=x.lv;if(x.sec)S.sec=x.sec;if(x.vmode&&x.tp1&&x.vmode!=='same')S.vmode=x.vmode;if(x.vlv)S.vlv=x.vlv;if(x.klv)S.klv=x.klv;if(!x.n3full){for(const o of [M.srs,M.wrong,M.learned,M.star])for(const k in o)if(k.startsWith('V3-'))delete o[k]}if(!x.n2full){for(const o of [M.srs,M.wrong,M.learned,M.star])for(const k in o)if(k.startsWith('V2-'))delete o[k]}}}catch(e){}
 function jumpTop(){const sh=$('sheet');sh.scrollTop=0;requestAnimationFrame(()=>{sh.scrollTop=0;sh.scrollTo({top:0,behavior:'instant'});
   const m=sh.querySelector('.vk');if(m){m.classList.remove('flash');void m.offsetWidth;m.classList.add('flash')}})}
 const FZK='jlptg-fz';
 function setFz(v){v=Math.max(80,Math.min(160,Math.round(v/10)*10));document.documentElement.style.setProperty('--fz',v/100);const r=$('fzs');if(r){r.value=v;$('fzv').textContent=v+'%'}try{localStorage.setItem(FZK,v)}catch(e){}}
 const fzNow=()=>{try{return +localStorage.getItem(FZK)||100}catch(e){return 100}};
-const save=()=>{try{localStorage.setItem('jlptg-v1',JSON.stringify({learned:M.learned,star:M.star,srs:M.srs,wrong:M.wrong,log:M.log,hist:M.hist,goal:M.goal,lv:S.lv,sec:S.sec,vmode:S.vmode,vlv:S.vlv,klv:S.klv,n2full:1,n3full:1,tp1:1,n1open:1,dedup1:1,dedup2:1,dedup3:1,dedup4:1,dedup5:1,dedup6:1,dedup7:1,dedup8:1,dedup9:1,dedup10:1,dedup11:1,dedup12:1,dedup13:1,dedup14:1,dedup15:1,dedup16:1,dedup17:1,dedup18:1,dedup19:1,dedup20:1,dedup21:1,dedup22:1,dedup23:1,dedup24:1,dedup25:1,dedup26:1,dedup27:1,dedup28:1,dedup29:1}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('jlptg-v1',JSON.stringify({learned:M.learned,star:M.star,srs:M.srs,wrong:M.wrong,log:M.log,hist:M.hist,goal:M.goal,lv:S.lv,sec:S.sec,vmode:S.vmode,vlv:S.vlv,klv:S.klv,n2full:1,n3full:1,tp1:1,n1open:1,dedup1:1,dedup2:1,dedup3:1,dedup4:1,dedup5:1,dedup6:1,dedup7:1,dedup8:1,dedup9:1,dedup10:1,dedup11:1,dedup12:1,dedup13:1,dedup14:1,dedup15:1,dedup16:1,dedup17:1,dedup18:1,dedup19:1,dedup20:1,dedup21:1,dedup22:1,dedup23:1,dedup24:1,dedup25:1,dedup26:1,dedup27:1,dedup28:1,dedup29:1,dedup30:1}))}catch(e){}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const strip=h=>{const d=document.createElement('div');d.innerHTML=h||'';return d.textContent};
@@ -540,6 +540,8 @@ Promise.all(['data.json','quiz.json','vocab.json','vocab_n2.json','vocab_n3.json
     remapLS(RR,G._gremap28);M.dd28=1;save()}
   if(!M.dd29){const RR={V:VD.N1.remap29||{},V2:VD.N2.remap29||{},V3:VD.N3.remap29||{},V4:VD.N4.remap29||{},V5:VD.N5.remap29||{}};for(const o of [M.srs,M.wrong,M.learned,M.star]){const n={};for(const k of Object.keys(o)){const m=k.match(/^(V[2345]?)-(\d+)$/);const t=(m&&RR[m[1]][m[2]])||(G._gremap29||{})[k]||k;if(t&&t!=='-'&&!(t in n))n[t]=o[k]}for(const k of Object.keys(o))delete o[k];Object.assign(o,n)}
     remapLS(RR,G._gremap29);M.dd29=1;save()}
+  if(!M.dd30){const RR={V:VD.N1.remap30||{},V2:VD.N2.remap30||{},V3:VD.N3.remap30||{},V4:VD.N4.remap30||{},V5:VD.N5.remap30||{}};for(const o of [M.srs,M.wrong,M.learned,M.star]){const n={};for(const k of Object.keys(o)){const m=k.match(/^(V[2345]?)-(\d+)$/);const t=(m&&RR[m[1]][m[2]])||(G._gremap30||{})[k]||k;if(t&&t!=='-'&&!(t in n))n[t]=o[k]}for(const k of Object.keys(o))delete o[k];Object.assign(o,n)}
+    remapLS(RR,G._gremap30);M.dd30=1;save()}
   posPre();render();posPost()}).catch(()=>{$('main').innerHTML='<div class="empty">Data ဖွင့်လို့ မရပါ။ ပြန်ဖွင့်ကြည့်ပါ။</div>'});
 
 const pool=sec=>sec==='voc'?V.arr:sec==='kan'?KD[S.klv]:GA.filter(o=>o.lv===S.lv);
@@ -606,13 +608,13 @@ let SYNI=null,SYNP=null;const synCore=(m,n)=>String(m||'').replace(/[（(][^)）
 function SYN(o){if(!SYNI){SYNI={};VA.forEach(x=>synCore(x.m,6).forEach(c=>(SYNI[c]=SYNI[c]||[]).push(x)))}
  const out=[],seen=new Set([o.id]);const add=x=>{if(!x||seen.has(x.id)||x.h===o.h||x.pos!==o.pos)return;seen.add(x.id);out.push(x)};
  const mc=new Set(synCore(o.m,4));
- o.grp.filter(g=>g.gid==='same').forEach(g=>g.ids.forEach(x=>{if(x&&synCore(x.m,4).some(c=>mc.has(c)))add(x)}));
- synCore(o.m,6).forEach(c=>{const L=SYNI[c]||[];if(L.length<=6)L.forEach(add)});
- if(!SYNP){SYNP={};const by={};VA.forEach(x=>{const k=x.h.replace(/な$/,'');(by[k]=by[k]||[]).push(x)});(VD.N1.synp||[]).forEach(([p,q])=>{(by[p]||[]).forEach(x=>(SYNP[x.id]=SYNP[x.id]||[]).push(...(by[q]||[])));(by[q]||[]).forEach(x=>(SYNP[x.id]=SYNP[x.id]||[]).push(...(by[p]||[])))})}
+
+ if(!SYNP){SYNP={};(VD.N1.synp||[]).forEach(([p,q])=>{byh(p).forEach(x=>(SYNP[x.id]=SYNP[x.id]||[]).push(...byh(q)));byh(q).forEach(x=>(SYNP[x.id]=SYNP[x.id]||[]).push(...byh(p)))})}
  (SYNP[o.id]||[]).forEach(add);
  return out.slice(0,10)}
 const vno=x=>`${x.vl} #${x.i+1}`;
-let ANTI=null;function ANT(o){if(!ANTI){ANTI={};const by={};VA.forEach(x=>{const k=x.h.replace(/な$/,'');(by[k]=by[k]||[]).push(x)});const lk=(a,b)=>(by[a]||[]).forEach(x=>{ANTI[x.id]=ANTI[x.id]||[];(by[b]||[]).forEach(y=>{if(!ANTI[x.id].includes(y))ANTI[x.id].push(y)})});(VD.N1.antp||[]).forEach(([a,b])=>{lk(a,b);lk(b,a)})}return (ANTI[o.id]||[]).slice(0,8)}
+let BYH=null;const byh=k=>{if(!BYH){BYH={};VA.forEach(x=>{const h=x.h.replace(/な$/,'');(BYH[h]=BYH[h]||[]).push(x);(BYH[h+'@'+x.y.replace(/な$/,'')]=BYH[h+'@'+x.y.replace(/な$/,'')]||[]).push(x)})}return BYH[k]||[]};
+let ANTI=null;function ANT(o){if(!ANTI){ANTI={};const lk=(a,b)=>byh(a).forEach(x=>{ANTI[x.id]=ANTI[x.id]||[];byh(b).forEach(y=>{if(!ANTI[x.id].includes(y))ANTI[x.id].push(y)})});(VD.N1.antp||[]).forEach(([a,b])=>{lk(a,b);lk(b,a)})}return (ANTI[o.id]||[]).slice(0,8)}
 const relSec=(t,L)=>L.length?`<div class="sec"><h3>${t}</h3>${L.map(x=>`<button class="rel xr syn" data-id="${x.id}"><b>${esc(x.h)}${x.k?`<small>${esc(x.y)}</small>`:''}</b><span><em class="vno">${vno(x)}</em> ${esc(x.m)}</span></button>`).join('')}</div>`:'';
 function drawD(){drawD0();addSay()}
 function drawD0(){
