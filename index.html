@@ -430,6 +430,8 @@ body.kan .playall,body.kan .gp{display:none!important}
 #plb[hidden],body.plon #plb{display:none}#plb button{border:0;background:none;color:#fff;min-height:50px;font-size:14px}
 #plb .g{padding:0 4px 0 16px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#plb .c{flex:0 0 42px;opacity:.8}
 body:has(#plb:not([hidden])) main{padding-bottom:150px}body.plon main{padding-bottom:260px!important}
+@media (hover:none){.pkb{display:none}}
+.pkb b{border:1px solid var(--line);border-radius:6px;padding:0 6px;background:var(--bg);color:var(--ink)}
 .pnote{font-size:12.5px;color:var(--mut);margin:4px 0 0;line-height:1.7}.pnote button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:2px 8px;font-size:12px}
 </style>
 
@@ -785,6 +787,7 @@ const P={q:[],i:0,on:false,run:0,name:'',wl:null,full:true,
     <p class="pnote">💡 ${IOS?'iPhone: Settings → Accessibility → Spoken Content → Voices → Japanese → <b>Kyoko (Enhanced)</b> ဒါမှမဟုတ် <b>O-ren (Enhanced)</b> ကို download လုပ်ပါ။ ぱ/ば、きょ/ちょ အသံ အများကြီး ပိုပီသပါတယ်။':'⭐ ပါတဲ့ အသံက အရည်အသွေး ပိုကောင်းပါတယ်။ Chrome မှာ "Google 日本語" က ပီသပါတယ်။'}</p></div>
     <div class="prow"><span>ဂျပန်စကားလုံး</span>${[1,2,3].map(v=>`<button data-prep="${v}" aria-pressed="${O.rep==v}">${v} ခါ</button>`).join('')}</div>
     <div class="prow"><span>တစ်လုံးပြီးရင် နား</span>${[0,1,3].map(v=>`<button data-pg="${v}" aria-pressed="${O.gap==v}">${['မနား','ခဏ','ကြာကြာ'][[0,1,3].indexOf(v)]}</button>`).join('')}</div>
+    <p class="pnote pkb">⌨ ကီးဘုတ် — <b>Space</b> ခဏရပ်/ဆက်ဖွင့် · <b>←</b> ယခင် · <b>→</b> နောက် · <b>↑ ↓</b> အပေါ်/အောက် ရွှေ့ · <b>S</b> ★ မှတ် · <b>Esc</b> အသေးချ · <b>Enter</b> ပြန်ချဲ့<br>Flashcard — <b>Space</b> အဖြေကြည့် · <b>→</b> သိတယ် · <b>←</b> မသိဘူး<br>Quiz — <b>1–4</b> အဖြေရွေး · <b>Enter</b> နောက်တစ်ခု</p>
     <p class="pnote">🔁 ✕ နဲ့ မပိတ်မချင်း အုပ်စုတစ်ခုပြီး တစ်ခု ဆက်ဖွင့်ပြီး အဆုံးရောက်ရင် အစက ပြန်စပါမယ်။</p>
     <p class="pnote">${IOS?'iPhone မှာ ဖန်သားပြင် ပိတ်လိုက်ရင် အသံ ရပ်သွားပါတယ်။ နားထောင်နေစဉ် ဖန်သားပြင် ဖွင့်ထားပေးပါ (အလိုအလျောက် မပိတ်အောင် ထိန်းထားပါတယ်)။':'ဖန်သားပြင် ပိတ်ထားလည်း ဆက်ဖွင့်အောင် ကြိုးစားထားပါတယ် (lock screen မှာ ⏯ ⏭ ထိန်းလို့ရ)။'} ဖုန်း/browser အလိုက် ရပ်သွားနိုင်ပါတယ် — ရပ်သွားရင် Safari/Chrome နဲ့ ဖွင့်ပြီး စမ်းကြည့်ပါ။</p></div>`;
     $('pbr').appendChild(p)}};
@@ -1171,6 +1174,41 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{if(e.target.id==='q'){S.q[S.sec]=e.target.value;list()}});
 addEventListener('popstate',()=>{if(!$('sheet').classList.contains('on'))return;if(XB.length){const [id,s]=XB.pop();cur=BY[id];seq=s;drawD();jumpTop()}else closeD()});
+/* keyboard: player, flashcards, quiz */
+let kSp=false;
+addEventListener('keydown',e=>{
+  if(e.isComposing||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key,esc_=k==='Escape',eat=()=>{e.preventDefault();e.stopImmediatePropagation()},tap=q=>{const b=document.querySelector(q);if(b)b.click();return !!b};
+  const rx=$('rxp'),pst=$('pst'),th=$('thp');
+  if(rx){if(esc_){rx.remove();eat()}return}
+  if(th&&th.classList.contains('on')){if(esc_){th.classList.remove('on');eat()}return}
+  if(pst&&esc_){pst.remove();eat();return}
+  const tg=e.target;if(tg&&tg.closest&&tg.closest('textarea,select,[contenteditable],input:not([type=checkbox]):not([type=button])'))return;
+  if($('gs').style.display==='flex'||$('gs').classList.contains('on'))return;
+  const pb=$('pbr'),bar=!!(pb&&!pb.hidden&&P.q.length),sh=$('sheet').classList.contains('on'),sp=k===' '||e.code==='Space',v=view();
+  const fq_=!sh&&!(bar&&P.full)&&(v==='flash'||v==='quiz');
+  if(bar&&!fq_){
+    if(sp){eat();kSp=true;if(!e.repeat){if(P.on)P.pause();else P.play()}return}
+    if(!sh||P.full){
+      if(k==='ArrowRight'){eat();P.go(1);return}
+      if(k==='ArrowLeft'){eat();P.go(-1);return}
+      if(esc_&&P.full){eat();P.full=false;P.draw();return}
+      if(k==='Enter'&&!P.full&&!(tg&&tg.closest&&tg.closest('button,a'))){eat();P.full=true;P.draw();return}
+      if(P.full&&!e.repeat&&(k==='s'||k==='S')){eat();P.mark('star');return}
+      if(P.full&&(k==='ArrowDown'||k==='ArrowUp')){const f=pb.querySelector('.fbody');if(f){eat();f.scrollBy({top:k==='ArrowDown'?90:-90})}return}
+    }
+    return}
+  if(!fq_||e.repeat)return;
+  if(v==='flash'){
+    if(sp){if(tap('#main #rv')||tap('#main #again')){eat();kSp=true}return}
+    if(k==='ArrowRight'&&tap('#main #jy')){eat();return}
+    if(k==='ArrowLeft'&&tap('#main #jn')){eat();return}}
+  else{
+    if(/^[1-4]$/.test(k)){const b=document.querySelectorAll('#main [data-opt]')[+k-1];if(b){eat();b.click()}return}
+    if((sp||k==='Enter'||k==='ArrowRight')&&tap('#main #qnext')){eat();kSp=sp}}
+},true);
+/* a focused button would also fire on the release of Space */
+addEventListener('keyup',e=>{if(kSp&&(e.key===' '||e.code==='Space')){kSp=false;e.preventDefault()}},true);
 addEventListener('keydown',e=>{if(!$('sheet').classList.contains('on'))return;if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);if(e.key==='Escape')closeD()});
 
 
@@ -1361,7 +1399,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='55';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='56';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
