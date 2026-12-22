@@ -642,7 +642,7 @@ function drawD0(){
     ${sec('mean','အဓိပ္ပါယ်',esc(o.m))}
     ${relSec('အဓိပ္ပါယ်တူ (≈)',SYN(o))}${relSec('ဆန့်ကျင်ဘက် (↔)',ANT(o))}${relSec('ဆက်စပ် (≒)',REL(o))}
     ${o.ex?`<div class="sec"><h3>ဥပမာ <span class="say sm" data-say="${esc(exSay(o))}" role="button" aria-label="အသံဖွင့်">🔊</span></h3><div class="jp">${exHL(o.ex[0])}</div><div class="my">${esc(o.ex[1])}</div></div>`:''}
-    ${o.rel.length?`<div class="sec"><h3>ဆက်စပ်စကား (≒)</h3>${o.rel.map(r=>`<div class="rel"><b><button class="rxb" data-rx="${esc(r[0])}" data-rm="${esc(r[1].replace(/^↔ /,''))}">${esc(r[0])}</button></b><span>${esc(r[1])}</span></div>`).join('')}</div>`:''}
+    ${(()=>{const hs=new Set([...SYN(o),...ANT(o),...REL(o)].map(x=>x.h.replace(/な$/,'')));const RL=o.rel.filter(r=>!hs.has(r[0].replace(/な$/,'')));return RL})().length?`<div class="sec"><h3>ဆက်စပ်စကား (≒)</h3>${o.rel.filter(r=>!new Set([...SYN(o),...ANT(o),...REL(o)].map(x=>x.h.replace(/な$/,''))).has(r[0].replace(/な$/,''))).map(r=>`<div class="rel"><b><button class="rxb" data-rx="${esc(r[0])}" data-rm="${esc(r[1].replace(/^↔ /,''))}">${esc(r[0])}</button></b><span>${esc(r[1])}</span></div>`).join('')}</div>`:''}
     ${gr}${acts}</div>`;return}
   sh.innerHTML=top+`<div class="dbody"><h2 class="dp"><small>${o.lv} #${o.no}</small>${o.p}</h2>
   ${sec('mean','အဓိပ္ပါယ်',o.m)}${sec('form','တွဲပုံ',o.f)}
@@ -731,7 +731,7 @@ const P={q:[],i:0,on:false,run:0,name:'',wl:null,full:true,
       const sg=segs(o);const isG=o.sec==='gram';
       const word=isG?`<div class="gp2">${o.p}</div>`:`${o.k?`<div class="ry">${esc(o.y)}</div>`:''}<div class="wd">${esc(o.h)}</div>`;
       b.innerHTML=`<div class="pin"><div class="fhd"><span>🎧 ${esc(gn)}</span><b>${this.i+1} / ${this.q.length}</b><button data-pc="min" aria-label="အသေးချ">⌄ အသေး</button></div>
-      <div class="fbody${this.hid?' qh':''}"><div class="fw">${word}</div><div class="fm" data-pc="rev">${isG?o.m:esc(o.m)}</div>${isG?'':(()=>{const sy=SYN(o).slice(0,4),an=ANT(o).slice(0,3),rp=REL(o).slice(0,3),rl=(o.rel||[]).slice(0,4),f=(L,b)=>L.map(x=>`<div class="fsr"><b>${b}</b><button class="pj" data-pj="${x.id}">${esc(x.h)}</button><span>${esc(x.m)}</span></div>`).join('');return (sy.length||an.length||rp.length||rl.length)?`<div class="fsa">${f(sy,'≈')}${f(an,'↔')}${f(rp,'≒')}${rl.map(r=>{const A=r[1].startsWith('↔ ');return `<div class="fsr"><b>${A?'↔':'≒'}</b><button class="pj" data-rx="${esc(r[0])}" data-rm="${esc(A?r[1].slice(2):r[1])}">${esc(r[0])}</button><span>${esc(A?r[1].slice(2):r[1])}</span></div>`}).join('')}</div>`:''})()}
+      <div class="fbody${this.hid?' qh':''}"><div class="fw">${word}</div><div class="fm" data-pc="rev">${isG?o.m:esc(o.m)}</div>${isG?'':(()=>{const sy=SYN(o).slice(0,4),an=ANT(o).slice(0,3),rp=REL(o).slice(0,3),rl=(()=>{const hs=new Set([...SYN(o),...ANT(o),...REL(o)].map(x=>x.h.replace(/な$/,'')));return (o.rel||[]).filter(r=>!hs.has(r[0].replace(/な$/,'')))})().slice(0,4),f=(L,b)=>L.map(x=>`<div class="fsr"><b>${b}</b><button class="pj" data-pj="${x.id}">${esc(x.h)}</button><span>${esc(x.m)}</span></div>`).join('');return (sy.length||an.length||rp.length||rl.length)?`<div class="fsa">${f(sy,'≈')}${f(an,'↔')}${f(rp,'≒')}${rl.map(r=>{const A=r[1].startsWith('↔ ');return `<div class="fsr"><b>${A?'↔':'≒'}</b><button class="pj" data-rx="${esc(r[0])}" data-rm="${esc(A?r[1].slice(2):r[1])}">${esc(r[0])}</button><span>${esc(A?r[1].slice(2):r[1])}</span></div>`}).join('')}</div>`:''})()}
       <div class="fmk"><button data-pc="no" class="no">✗ မသိသေး</button><button data-pc="star" class="sr" aria-pressed="${!!M.star[o.id]}">${M.star[o.id]?'★':'☆'}</button><button data-pc="ok" class="ok" aria-pressed="${!!M.learned[o.id]}">✓ သိပြီ</button></div>
       ${isG?'':(o.ex?`<div class="fx"><div class="fseg j" data-t="${esc(exSay(o))}">${esc(clean(o.ex[0]))}</div><div class="fseg m">${esc(clean(o.ex[1]))}</div></div>`:'<div class="fnoex">ဥပမာ ဝါကျ မရှိသေးပါ</div>')}
       ${isG?(()=>{const d=document.createElement('div');d.innerHTML=o.e||'';return [...d.querySelectorAll('.ex .my')].length?`<div class="fx">${[...d.querySelectorAll('.ex')].map(ex=>{const jp=ex.querySelector('.jp'),my=ex.querySelector('.my');if(jp)jp.querySelectorAll('.lab').forEach(x=>x.remove());return `<div class="fseg j" data-t="${esc(jp?clean(jp.innerHTML):'')}">${jp?jp.innerHTML:''}</div>${my?`<div class="fseg m">${my.innerHTML}</div>`:''}`}).join('')}</div>`:''})():''}
@@ -1310,7 +1310,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='49';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='50';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
