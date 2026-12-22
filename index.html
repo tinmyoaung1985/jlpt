@@ -419,6 +419,17 @@ button.rel b{min-width:6em;max-width:55%}
 #pbr.full .pbtn{max-width:520px;width:100%;margin:8px auto 0}#pbr.full .pbtn button{width:56px;height:56px;font-size:20px}#pbr.full .pbtn button.big{width:76px;height:76px;font-size:28px}
 #pbr.full .pbar{height:5px}#pbr.full #pcur{display:none}
 body.kan .playall,body.kan .gp{display:none!important}
+.ftl{display:flex;gap:6px;flex:none}#pbr .fhd{flex-wrap:wrap}.fhd span{flex:1 1 0!important}
+@media (orientation:portrait){.ftl{flex:1 0 100%}.ftl button{flex:1}}
+.ftl button[aria-pressed=true]{background:var(--hd);color:#fff}
+#pbr.full .fbody>*{zoom:var(--fz,1)}
+.ptop{align-items:center;gap:8px}.ptop>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ptop>span:last-child{flex:none}
+.pback{border:0;background:var(--hd);color:#fff;border-radius:12px;min-height:40px;padding:0 14px;font-size:14px;font-weight:700;margin-left:6px}
+.pw,.pcur{cursor:pointer}
+#plb{position:fixed;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:8;display:flex;max-width:calc(100vw - 24px);border-radius:26px;overflow:hidden;background:var(--hd);color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+#plb[hidden],body.plon #plb{display:none}#plb button{border:0;background:none;color:#fff;min-height:50px;font-size:14px}
+#plb .g{padding:0 4px 0 16px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#plb .c{flex:0 0 42px;opacity:.8}
+body:has(#plb:not([hidden])) main{padding-bottom:150px}body.plon main{padding-bottom:260px!important}
 .pnote{font-size:12.5px;color:var(--mut);margin:4px 0 0;line-height:1.7}.pnote button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:2px 8px;font-size:12px}
 </style>
 
@@ -708,7 +719,7 @@ const P={q:[],i:0,on:false,run:0,name:'',wl:null,full:true,
     try{const ms=navigator.mediaSession;if(!ms)return;ms.playbackState=v?'playing':'paused';
       if(!this.msInit){this.msInit=1;const h=(a,f)=>{try{ms.setActionHandler(a,f)}catch(e){}};h('play',()=>this.play());h('pause',()=>this.pause());h('stop',()=>this.stop());h('nexttrack',()=>this.go(1));h('previoustrack',()=>this.go(-1))}}catch(e){}},
   meta(o){try{if(!navigator.mediaSession||!o||typeof MediaMetadata==='undefined')return;navigator.mediaSession.metadata=new MediaMetadata({title:(o.sec==='gram'?clean(o.p):o.h)+'  '+clean(o.m).slice(0,40),artist:'JLPT 勉強 · '+(this.i+1)+'/'+this.q.length,album:(this.gn&&this.gn[this.q[this.i]])||this.name})}catch(e){}},
-  start(ids,name,gn,at){if(!ids.length)return;this.q=ids;this.i=at||0;this.name=name;this.gn=gn||{};this.bar(true);this.play()},
+  start(ids,name,gn,at){if(!ids.length)return;this.q=ids;this.i=at||0;this.name=name;this.gn=gn||{};this.full=true;LP.put();this.bar(true);this.play()},
   async play(){const me=++this.run;this.on=true;this.lock(true);this.keep(true);this.draw();
     sayGen++;try{speechSynthesis.cancel()}catch(e){}
     await new Promise(r=>setTimeout(r,150));if(!this.on||me!==this.run)return;
@@ -723,7 +734,7 @@ const P={q:[],i:0,on:false,run:0,name:'',wl:null,full:true,
   toast(t){const b=$('pbr');if(!b)return;let e=$('ptst');if(e)e.remove();e=document.createElement('div');e.id='ptst';e.className='ptst';e.textContent=t;b.appendChild(e);setTimeout(()=>e.remove(),1800)},
   pause(){this.hid=false;this.on=false;this.run++;sayGen++;try{speechSynthesis.cancel()}catch(e){}this.lock(false);this.keep(false);this.draw()},
   go(d){this.i=Math.max(0,Math.min(this.q.length-1,this.i+d));if(this.on)this.play();else this.draw()},
-  stop(){this.pause();this.bar(false)},
+  stop(){this.pause();LP.at();this.bar(false);LP.pill()},
   async lock(v){try{if(v&&'wakeLock' in navigator&&!this.wl)this.wl=await navigator.wakeLock.request('screen');if(!v&&this.wl){this.wl.release();this.wl=null}}catch(e){}},
   bar(v){if(!v){document.body.style.overflow='';const b0=$('pbr');if(b0){b0.classList.remove('full');b0.innerHTML=''}}let b=$('pbr');if(!b){b=document.createElement('div');b.id='pbr';document.body.appendChild(b)}b.hidden=!v;document.body.classList.toggle('plon',v);if(!v)$('pst')&&$('pst').remove()},
   show(t,l){const e=$('pcur');if(e){e.textContent=t;e.className='pcur '+(l==='my'?'m':'j')}document.querySelectorAll('#pbr .fseg').forEach(x=>x.classList.toggle('now',x.dataset.t===t));const n=document.querySelector('#pbr .fseg.now');if(n)try{n.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}},
@@ -732,16 +743,16 @@ const P={q:[],i:0,on:false,run:0,name:'',wl:null,full:true,
     if(this.full&&o){const gn=(this.gn&&this.gn[this.q[this.i]])||this.name;
       const sg=segs(o);const isG=o.sec==='gram';
       const word=isG?`<div class="gp2">${o.p}</div>`:`${o.k?`<div class="ry">${esc(o.y)}</div>`:''}<div class="wd">${esc(o.h)}</div>`;
-      b.innerHTML=`<div class="pin"><div class="fhd"><span>🎧 ${esc(gn)}</span><b>${this.i+1} / ${this.q.length}</b><button data-pc="min" aria-label="အသေးချ">⌄ အသေး</button></div>
+      b.innerHTML=`<div class="pin"><div class="fhd"><span>🎧 ${esc(gn)}</span><b>${this.i+1} / ${this.q.length}</b><button data-pc="min" aria-label="အသေးချ">⌄ အသေး</button><div class="ftl"><button data-pc="furi" aria-label="ふりがな ဖွင့်/ပိတ်" aria-pressed="${document.body.classList.contains('furi')}">ふ</button><button data-pc="fzd" aria-label="စာလုံး သေးမယ်">A−</button><button data-pc="fzu" aria-label="စာလုံး ကြီးမယ်">A＋</button><button data-pc="thm" aria-label="အရောင် ပြောင်းရန်">🎨</button></div></div>
       <div class="fbody${this.hid?' qh':''}"><div class="fw">${word}</div><div class="fm" data-pc="rev">${isG?o.m:esc(o.m)}</div>${isG?'':(()=>{const sy=SYN(o).slice(0,4),an=ANT(o).slice(0,3),rp=REL(o).slice(0,3),rl=(()=>{const hs=new Set([...SYN(o),...ANT(o),...REL(o)].map(x=>x.h.replace(/な$/,'')));return (o.rel||[]).filter(r=>!hs.has(r[0].replace(/な$/,'')))})().slice(0,4),f=(L,b)=>L.map(x=>`<div class="fsr"><b>${b}</b><button class="pj" data-pj="${x.id}">${esc(x.h)}</button><span>${esc(x.m)}</span></div>`).join('');return (sy.length||an.length||rp.length||rl.length)?`<div class="fsa">${f(sy,'≈')}${f(an,'↔')}${f(rp,'≒')}${rl.map(r=>{const A=r[1].startsWith('↔ ');return `<div class="fsr"><b>${A?'↔':'≒'}</b><button class="pj" data-rx="${esc(r[0])}" data-rm="${esc(A?r[1].slice(2):r[1])}">${esc(r[0])}</button><span>${esc(A?r[1].slice(2):r[1])}</span></div>`}).join('')}</div>`:''})()}
       <div class="fmk"><button data-pc="no" class="no">✗ မသိသေး</button><button data-pc="star" class="sr" aria-pressed="${!!M.star[o.id]}">${M.star[o.id]?'★':'☆'}</button><button data-pc="ok" class="ok" aria-pressed="${!!M.learned[o.id]}">✓ သိပြီ</button></div>
       ${isG?'':(o.ex?`<div class="fx"><div class="fseg j" data-t="${esc(exSay(o))}">${esc(clean(o.ex[0]))}</div><div class="fseg m">${esc(clean(o.ex[1]))}</div></div>`:'<div class="fnoex">ဥပမာ ဝါကျ မရှိသေးပါ</div>')}
       ${isG?(()=>{const d=document.createElement('div');d.innerHTML=o.e||'';return [...d.querySelectorAll('.ex .my')].length?`<div class="fx">${[...d.querySelectorAll('.ex')].map(ex=>{const jp=ex.querySelector('.jp'),my=ex.querySelector('.my');if(jp)jp.querySelectorAll('.lab').forEach(x=>x.remove());return `<div class="fseg j" data-t="${esc(jp?clean(jp.innerHTML):'')}">${jp?jp.innerHTML:''}</div>${my?`<div class="fseg m">${my.innerHTML}</div>`:''}`}).join('')}</div>`:''})():''}
       </div><div id="pcur" class="pcur"></div>
       <div class="pbtn"><button data-pc="set" aria-label="ဆက်တင်">⚙</button><button data-pc="prev" aria-label="ယခင်">⏮</button><button data-pc="pp" class="big" aria-label="${this.on?'ခဏရပ်':'ဖွင့်'}">${this.on?'⏸':'▶'}</button><button data-pc="next" aria-label="နောက်">⏭</button><button data-pc="x" aria-label="ပိတ်">✕</button></div></div>
-      <div class="pbar"><i style="width:${(this.i+1)/this.q.length*100}%"></i></div>`;return}
-    b.innerHTML=`<div class="pin"><div class="ptop"><span>🎧 ${esc((this.gn&&this.gn[this.q[this.i]])||this.name)}</span><span>${this.i+1} / ${this.q.length} <button data-pc="max" style="border:0;background:var(--bg);color:var(--ink);border-radius:8px;padding:2px 8px;font-size:12px">⛶ အပြည့်</button></span></div>
-    <div class="pw"><b class="${o&&o.sec!=='gram'?'jpf':''}">${esc(hd)}</b><small>${esc(o?clean(o.m).slice(0,60):'')}</small></div><div id="pcur" class="pcur"></div>
+      <div class="pbar"><i style="width:${(this.i+1)/this.q.length*100}%"></i></div>`;try{window.__furiP&&__furiP()}catch(e){}return}
+    b.innerHTML=`<div class="pin"><div class="ptop"><span>🎧 ${esc((this.gn&&this.gn[this.q[this.i]])||this.name)}</span><span>${this.i+1} / ${this.q.length} <button data-pc="max" class="pback">🎧 ပြန်သွား</button></span></div>
+    <div class="pw" data-pc="max"><b class="${o&&o.sec!=='gram'?'jpf':''}">${esc(hd)}</b><small>${esc(o?clean(o.m).slice(0,60):'')}</small></div><div id="pcur" class="pcur" data-pc="max"></div>
     <div class="pbtn"><button data-pc="set" aria-label="ဆက်တင်">⚙</button><button data-pc="prev" aria-label="ယခင်">⏮</button><button data-pc="pp" class="big" aria-label="${this.on?'ခဏရပ်':'ဖွင့်'}">${this.on?'⏸':'▶'}</button><button data-pc="next" aria-label="နောက်">⏭</button><button data-pc="x" aria-label="ပိတ်">✕</button></div></div>
     <div class="pbar"><i style="width:${(this.i+1)/this.q.length*100}%"></i></div>`},
   settings(){let p=$('pst');if(p){p.remove();return}const O=this.o;p=document.createElement('div');p.id='pst';
@@ -758,12 +769,24 @@ const P={q:[],i:0,on:false,run:0,name:'',wl:null,full:true,
     <p class="pnote">🔁 ✕ နဲ့ မပိတ်မချင်း အုပ်စုတစ်ခုပြီး တစ်ခု ဆက်ဖွင့်ပြီး အဆုံးရောက်ရင် အစက ပြန်စပါမယ်။</p>
     <p class="pnote">${IOS?'iPhone မှာ ဖန်သားပြင် ပိတ်လိုက်ရင် အသံ ရပ်သွားပါတယ်။ နားထောင်နေစဉ် ဖန်သားပြင် ဖွင့်ထားပေးပါ (အလိုအလျောက် မပိတ်အောင် ထိန်းထားပါတယ်)။':'ဖန်သားပြင် ပိတ်ထားလည်း ဆက်ဖွင့်အောင် ကြိုးစားထားပါတယ် (lock screen မှာ ⏯ ⏭ ထိန်းလို့ရ)။'} ဖုန်း/browser အလိုက် ရပ်သွားနိုင်ပါတယ် — ရပ်သွားရင် Safari/Chrome နဲ့ ဖွင့်ပြီး စမ်းကြည့်ပါ။</p></div>`;
     $('pbr').appendChild(p)}};
+/* last listening session: return to the same queue and word from anywhere, also after ✕ or a restart */
+const LP={K:'jlptg-lq',A:'jlptg-la',
+  put(){try{const g=[];P.q.forEach(i=>{const n=P.gn[i]||'',l=g[g.length-1];if(l&&l[0]===n)l[1]++;else g.push([n,1])});localStorage.setItem(this.K,JSON.stringify({q:P.q,g,n:P.name}))}catch(e){}this.at()},
+  at(){try{const i=P.q[P.i];if(i)localStorage.setItem(this.A,i)}catch(e){}},
+  get(){try{const d=JSON.parse(localStorage.getItem(this.K)||'null'),a=localStorage.getItem(this.A);if(!d||!BY[a])return null;const gn={};let k=0;d.g.forEach(([n,c])=>{while(c--)gn[d.q[k++]]=n});const q=d.q.filter(i=>BY[i]),at=q.indexOf(a);return at<0?null:{q,gn,at,name:d.n}}catch(e){return null}},
+  load(full){const d=this.get();if(!d)return false;P.q=d.q;P.i=d.at;P.gn=d.gn;P.name=d.name;P.full=full;P.on=false;P.bar(true);return true},
+  pill(){let b=$('plb');if(!b){b=document.createElement('div');b.id='plb';b.innerHTML='<button class="g"></button><button class="c" aria-label="ဖျောက်မယ်">✕</button>';document.body.appendChild(b);
+      b.addEventListener('click',e=>{e.stopPropagation();if(e.target.closest('.c')){try{localStorage.removeItem(this.K);localStorage.removeItem(this.A)}catch(x){}b.hidden=true;return}
+        try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='ja-JP';speechSynthesis.speak(u)}catch(x){}
+        if(this.load(true))P.play();else b.hidden=true})}
+    const d=this.get();b.hidden=!d;if(d){const o=BY[d.q[d.at]];b.querySelector('.g').textContent='🎧 ဆက်နားထောင် · '+(o.sec==='gram'?clean(o.p):o.h)}}};
+if(IOS)document.addEventListener('visibilitychange',()=>{if(!document.hidden&&P.on)setTimeout(()=>{if(P.on)P.play()},300)});
 document.addEventListener('touchstart',e=>{if(e.target.closest('#pbr'))P._touch=true},{passive:true,capture:true});
 ['touchend','touchcancel'].forEach(t=>document.addEventListener(t,()=>{if(!P._touch)return;P._touch=false;if(P._pend){P._pend=false;setTimeout(()=>P.draw(),350)}},{passive:true,capture:true}));
 document.addEventListener('click',e=>{const c=e.target.closest('[data-pj],[data-pc],[data-po],[data-pr],[data-prep],[data-pg],[data-pwr],[data-pvn],[data-pvt],[data-pvol]');if(!c||!c.closest('#pbr'))return;e.stopPropagation();const d=c.dataset,O=P.o;
   if(d.pj){if(P.on)P.pause();P._ret=!!P.full;P.full=false;P.draw();openD(d.pj);return}
   if(d.pc==='pp'&&!P.on){try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='ja-JP';speechSynthesis.speak(u)}catch(e){}}
-  if(d.pc){({pp:()=>P.on?P.pause():P.play(),prev:()=>P.go(-1),next:()=>P.go(1),x:()=>P.stop(),set:()=>P.settings(),min:()=>{P.full=false;P.draw()},max:()=>{P.full=true;P.draw()},myhelp:()=>sayMsg(MYMSG),no:()=>P.mark('no'),ok:()=>P.mark('ok'),star:()=>P.mark('star'),rev:()=>{P.hid=false;P.qh()}})[d.pc]();return}
+  if(d.pc){({pp:()=>P.on?P.pause():P.play(),prev:()=>P.go(-1),next:()=>P.go(1),x:()=>P.stop(),set:()=>P.settings(),min:()=>{P.full=false;P.draw()},max:()=>{P.full=true;P.draw()},myhelp:()=>sayMsg(MYMSG),no:()=>P.mark('no'),ok:()=>P.mark('ok'),star:()=>P.mark('star'),rev:()=>{P.hid=false;P.qh()},furi:()=>{$('fub').click();setTimeout(()=>P.draw(),0)},fzd:()=>{setFz(fzNow()-10);P.toast(fzNow()+'%')},fzu:()=>{setFz(fzNow()+10);P.toast(fzNow()+'%')},thm:()=>$('thb').click()})[d.pc]();return}
   if(d.pvt){const v=jaVoices().find(x=>x.name===d.pvt);sayGen++;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('パン、バン。きょう、ちょう。かき、かぎ。');u.lang='ja-JP';u.rate=O.wr||.7;u.volume=jaVol();if(v)u.voice=v;window._uq.push(u);speechSynthesis.speak(u)}catch(e){}return}
   if(d.pvn){try{localStorage.setItem('jlptg-vn',d.pvn)}catch(e){}pickV();$('pst').remove();P.settings();return}
   if(d.pwr)O.wr=+d.pwr;
@@ -1138,7 +1161,7 @@ const posKey=()=>S.sec+'|'+(S.sec==='voc'?S.vlv+S.vmode:S.sec==='kan'?S.klv:S.lv
 function savePos(){if(!G||!PX)return;try{const sh=$('sheet'),det=sh.classList.contains('on')&&cur?cur.id:null,pb=$('pbr');
   if(!sh.classList.contains('on'))PX.scroll[posKey()]=Math.round(scrollY);
   PX.det=det;PX.dseq=det?seq:null;PX.dsc=det?Math.round(sh.scrollTop):0;
-  PX.pl=(pb&&!pb.hidden&&P.q.length)?{id:P.q[P.i],full:!!P.full}:null;
+  if(pb&&!pb.hidden&&P.q.length)LP.at();PX.pl=(pb&&!pb.hidden&&P.q.length)?{id:P.q[P.i],full:!!P.full}:null;
   localStorage.setItem(POSK,JSON.stringify({open:S.open,f:S.f,view:S.view,scroll:PX.scroll,det:PX.det,dseq:PX.dseq,dsc:PX.dsc,pl:PX.pl}))}catch(e){}}
 function posPre(){try{PX=JSON.parse(localStorage.getItem(POSK)||'null')}catch(e){}PX=PX||{};PX.scroll=PX.scroll||{};
   if(PX.open)S.open=PX.open;if(PX.f)S.f=PX.f;if(PX.view)for(const k in PX.view)if(S.view[k]!==undefined)S.view[k]=PX.view[k]}
@@ -1147,7 +1170,9 @@ function playIds(){const gn={},ids=[];document.querySelectorAll('#lst .grp').for
 function posPost(){const y=PX.scroll[posKey()]||0;const go=()=>scrollTo(0,y);requestAnimationFrame(go);setTimeout(go,150);
   setTimeout(()=>{try{
     if(PX.det&&BY[PX.det]){openD(PX.det,(PX.dseq||[]).filter(i=>BY[i]));const d=PX.dsc||0;requestAnimationFrame(()=>{$('sheet').scrollTop=d})}
-    if(PX.pl&&BY[PX.pl.id]){const [ids,gn]=playIds();let at=ids.indexOf(PX.pl.id);if(at<0){ids.unshift(PX.pl.id);at=0}
+    LP.pill();
+    if(PX.pl&&BY[PX.pl.id]&&localStorage.getItem(LP.A)===PX.pl.id&&LP.load(PX.pl.full))P.draw();
+    else if(PX.pl&&BY[PX.pl.id]){const [ids,gn]=playIds();let at=ids.indexOf(PX.pl.id);if(at<0){ids.unshift(PX.pl.id);at=0}
       P.q=ids;P.i=at;P.name='အစအဆုံး';P.gn=gn;P.full=PX.pl.full;P.on=false;P.bar(true);P.draw()}
   }catch(e){}},200)}
 let posT=0;const posLater=()=>{clearTimeout(posT);posT=setTimeout(savePos,400)};
@@ -1158,7 +1183,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)savePos()})
 addEventListener('pagehide',savePos);setInterval(savePos,4000);
 
 /* ---------- resume per group ---------- */
-function remapLS(RR,GR){const mp=v=>{if(typeof v!=='string')return v;const m=v.match(/^(V[2345]?)-(\d+)$/);const t=(m&&RR&&RR[m[1]]&&RR[m[1]][m[2]])||(GR||{})[v];return t===undefined?v:(t==='-'?null:t)};const walk=o=>{if(Array.isArray(o))return o.map(walk).filter(x=>x!==null);if(o&&typeof o==='object'){const n={};for(const k in o){const w=walk(o[k]);if(w!==null)n[k]=w}return n}return mp(o)};for(const lk of ['jlptg-pos','jlptg-gp'])try{const t=localStorage.getItem(lk);if(t)localStorage.setItem(lk,JSON.stringify(walk(JSON.parse(t))))}catch(e){}}
+function remapLS(RR,GR){const mp=v=>{if(typeof v!=='string')return v;const m=v.match(/^(V[2345]?)-(\d+)$/);const t=(m&&RR&&RR[m[1]]&&RR[m[1]][m[2]])||(GR||{})[v];return t===undefined?v:(t==='-'?null:t)};const walk=o=>{if(Array.isArray(o))return o.map(walk).filter(x=>x!==null);if(o&&typeof o==='object'){const n={};for(const k in o){const w=walk(o[k]);if(w!==null)n[k]=w}return n}return mp(o)};for(const lk of ['jlptg-pos','jlptg-gp','jlptg-lq'])try{const t=localStorage.getItem(lk);if(t)localStorage.setItem(lk,JSON.stringify(walk(JSON.parse(t))))}catch(e){}}
 let GP={};try{GP=JSON.parse(localStorage.getItem('jlptg-gp')||'{}')}catch(e){}
 function gpKey(n){return S.sec+'|'+(S.sec==='voc'?S.vlv+S.vmode:S.sec==='kan'?S.klv:S.lv)+'|'+n}
 let gpT=0;function gpSet(id,n){if(!id||!BY[id])return;const k1=gpKey(n),k2=gpKey('*');if(GP[k1]===id&&GP[k2]===id)return;GP[k1]=id;GP[k2]=id;clearTimeout(gpT);gpT=setTimeout(()=>{try{localStorage.setItem('jlptg-gp',JSON.stringify(GP))}catch(e){}markResume()},300)}
@@ -1215,12 +1240,13 @@ function conv(t){const L=FD.L,F=FD.F;let o='',i=0,n=t.length,ch=false;
 function esc1(c){return c.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
 function walk(root){if(!FD||!root)return;const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{if(!/[一-鿿]/.test(n.nodeValue))return 2;const p=n.parentElement;if(!p||p.closest(SKIP))return 2;return 1}});const L=[];while(tw.nextNode())L.push(tw.currentNode);
  for(const n of L){const h=conv(n.nodeValue);if(h){const sp=document.createElement('span');sp.className='fuw';sp.innerHTML=h;n.replaceWith(sp)}}}
+window.__furiP=()=>{if(on&&FD)document.querySelectorAll('#pbr.full .fseg.j').forEach(walk)};
 const roots=()=>[document.querySelector('main'),document.querySelector('.sheet')].filter(Boolean);
 let pend=false;const mo=new MutationObserver(()=>{if(!on||!FD||pend)return;pend=true;requestAnimationFrame(()=>{pend=false;mo.disconnect();roots().forEach(walk);obs()})});
 function obs(){roots().forEach(r=>mo.observe(r,{childList:true,subtree:true,characterData:true}))}
 async function load(){if(FD)return;if(!loading)loading=fetch('furi.json').then(r=>r.json()).then(d=>{FD=d});await loading}
 async function set(v){on=v;const b=document.getElementById('fub');b.setAttribute('aria-pressed',v);document.body.classList.toggle('furi',v);try{localStorage.setItem('jlptg-furi',v?'1':'0')}catch(e){}
- if(v){b.style.opacity=.6;try{await load()}catch(e){}b.style.opacity='';mo.disconnect();roots().forEach(walk);obs()}}
+ if(v){b.style.opacity=.6;try{await load()}catch(e){}b.style.opacity='';mo.disconnect();roots().forEach(walk);obs();window.__furiP()}}
 document.getElementById('fub').addEventListener('click',e=>{e.stopPropagation();set(!on)});
 let v0=false;try{v0=localStorage.getItem('jlptg-furi')==='1'}catch(e){}if(v0)set(true);
 })();
@@ -1315,7 +1341,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='52';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='53';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
