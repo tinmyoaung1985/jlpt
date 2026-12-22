@@ -671,11 +671,12 @@ async function jaSpeak(text,rate,gen){const S2=window.speechSynthesis;if(!S2)ret
   for(const c of chunks(text)){if(gen!==undefined&&gen!==sayGen)return;
     await new Promise(res=>{const u=new SpeechSynthesisUtterance(c);u.lang='ja-JP';u.rate=rate||.9;u.volume=1;if(!jaV)pickV();if(jaV)u.voice=jaV;
       window._uq.push(u);if(window._uq.length>20)window._uq.shift();
-      let done=false,started=false;const fin=()=>{if(!done){done=true;clearTimeout(to);clearTimeout(st);res()}};
+      let done=false,started=false;const fin=()=>{if(!done){done=true;clearTimeout(to);clearInterval(st);res()}};
       u.onstart=()=>{started=true};u.onend=fin;u.onerror=fin;
       const to=setTimeout(fin,6000+c.length*400/(rate||.9));
-      const st=0;
-      try{if(S2.paused)S2.resume();S2.speak(u)}catch(e){fin()}})}}
+      let tries=0;const go=()=>{try{if(S2.paused)S2.resume();S2.speak(u)}catch(e){fin()}};
+      const st=setInterval(()=>{if(done||started){clearInterval(st);return}if(gen!==undefined&&gen!==sayGen){clearInterval(st);fin();return}if(++tries>2){clearInterval(st);fin();return}try{S2.cancel()}catch(e){}setTimeout(go,120)},1500);
+      go()})}}
 function relPop(w,m){document.getElementById('rxp')?.remove();const d=document.createElement('div');d.id='rxp';d.innerHTML=`<div class="rxc"><div class="rxw">${esc(w)}</div><div class="rxm">${esc(m)}</div><div class="rxn">ဒီစကားလုံးက app ရဲ့ စကားလုံးစာရင်းထဲ မပါလို့ အသေးစိတ်စာမျက်နှာ မရှိပါ</div><div class="rxa"><button class="rxs">🔊 အသံ</button><button class="rxx">ပိတ်မယ်</button></div></div>`;d.addEventListener('click',e=>{e.stopPropagation();if(e.target.closest('.rxs')){speak(w,'ja-JP');return}if(e.target.closest('.rxx')||e.target===d)d.remove()});document.body.appendChild(d);speak(w,'ja-JP')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rx]');if(!b)return;e.stopPropagation();e.preventDefault();relPop(b.dataset.rx,b.dataset.rm||'')},true);
 function speak(text,lang,rate){return new Promise(res=>{const S2=window.speechSynthesis;
@@ -708,6 +709,7 @@ const P={q:[],i:0,on:false,run:0,name:'',wl:null,full:true,
   start(ids,name,gn,at){if(!ids.length)return;this.q=ids;this.i=at||0;this.name=name;this.gn=gn||{};this.bar(true);this.play()},
   async play(){const me=++this.run;this.on=true;this.lock(true);this.keep(true);this.draw();
     sayGen++;try{speechSynthesis.cancel()}catch(e){}
+    await new Promise(r=>setTimeout(r,150));if(!this.on||me!==this.run)return;
     while(this.on&&me===this.run&&this.i<this.q.length){const o=BY[this.q[this.i]];this.draw();this.meta(o);
       if(o){const qz=this.o.quiz&&o.sec!=='kan';this.hid=qz;this.qh();let k=0;for(const [t,l,rr] of segs(o)){if(!this.on||me!==this.run)return;await speak(t,l,rr||this.o.rate);if(!this.on||me!==this.run)return;await new Promise(r=>setTimeout(r,(qz&&k===0)?3500:2000));if(qz&&k===0){this.hid=false;this.qh()}k++}this.hid=false;this.qh()}
       if(!this.on||me!==this.run)return;await new Promise(r=>setTimeout(r,this.o.gap*700));if(!this.on||me!==this.run)return;
@@ -723,7 +725,7 @@ const P={q:[],i:0,on:false,run:0,name:'',wl:null,full:true,
   async lock(v){try{if(v&&'wakeLock' in navigator&&!this.wl)this.wl=await navigator.wakeLock.request('screen');if(!v&&this.wl){this.wl.release();this.wl=null}}catch(e){}},
   bar(v){if(!v){document.body.style.overflow='';const b0=$('pbr');if(b0){b0.classList.remove('full');b0.innerHTML=''}}let b=$('pbr');if(!b){b=document.createElement('div');b.id='pbr';document.body.appendChild(b)}b.hidden=!v;document.body.classList.toggle('plon',v);if(!v)$('pst')&&$('pst').remove()},
   show(t,l){const e=$('pcur');if(e){e.textContent=t;e.className='pcur '+(l==='my'?'m':'j')}document.querySelectorAll('#pbr .fseg').forEach(x=>x.classList.toggle('now',x.dataset.t===t));const n=document.querySelector('#pbr .fseg.now');if(n)try{n.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}},
-  draw(){const b=$('pbr');if(!b||b.hidden)return;const o=BY[this.q[this.i]];gpSet(this.q[this.i],(this.gn&&this.gn[this.q[this.i]])||'');const hd=o?(o.sec==='gram'?clean(o.p):o.h):'';
+  draw(){const b=$('pbr');if(!b||b.hidden)return;if(this._touch){this._pend=true;return}const o=BY[this.q[this.i]];gpSet(this.q[this.i],(this.gn&&this.gn[this.q[this.i]])||'');const hd=o?(o.sec==='gram'?clean(o.p):o.h):'';
     b.classList.toggle('full',!!this.full);document.body.style.overflow=this.full?'hidden':'';
     if(this.full&&o){const gn=(this.gn&&this.gn[this.q[this.i]])||this.name;
       const sg=segs(o);const isG=o.sec==='gram';
@@ -752,8 +754,11 @@ const P={q:[],i:0,on:false,run:0,name:'',wl:null,full:true,
     <p class="pnote">🔁 ✕ နဲ့ မပိတ်မချင်း အုပ်စုတစ်ခုပြီး တစ်ခု ဆက်ဖွင့်ပြီး အဆုံးရောက်ရင် အစက ပြန်စပါမယ်။</p>
     <p class="pnote">${IOS?'iPhone မှာ ဖန်သားပြင် ပိတ်လိုက်ရင် အသံ ရပ်သွားပါတယ်။ နားထောင်နေစဉ် ဖန်သားပြင် ဖွင့်ထားပေးပါ (အလိုအလျောက် မပိတ်အောင် ထိန်းထားပါတယ်)။':'ဖန်သားပြင် ပိတ်ထားလည်း ဆက်ဖွင့်အောင် ကြိုးစားထားပါတယ် (lock screen မှာ ⏯ ⏭ ထိန်းလို့ရ)။'} ဖုန်း/browser အလိုက် ရပ်သွားနိုင်ပါတယ် — ရပ်သွားရင် Safari/Chrome နဲ့ ဖွင့်ပြီး စမ်းကြည့်ပါ။</p></div>`;
     $('pbr').appendChild(p)}};
+document.addEventListener('touchstart',e=>{if(e.target.closest('#pbr'))P._touch=true},{passive:true,capture:true});
+['touchend','touchcancel'].forEach(t=>document.addEventListener(t,()=>{if(!P._touch)return;P._touch=false;if(P._pend){P._pend=false;setTimeout(()=>P.draw(),350)}},{passive:true,capture:true}));
 document.addEventListener('click',e=>{const c=e.target.closest('[data-pj],[data-pc],[data-po],[data-pr],[data-prep],[data-pg],[data-pwr],[data-pvn],[data-pvt]');if(!c||!c.closest('#pbr'))return;e.stopPropagation();const d=c.dataset,O=P.o;
   if(d.pj){if(P.on)P.pause();P._ret=!!P.full;P.full=false;P.draw();openD(d.pj);return}
+  if(d.pc==='pp'&&!P.on){try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='ja-JP';speechSynthesis.speak(u)}catch(e){}}
   if(d.pc){({pp:()=>P.on?P.pause():P.play(),prev:()=>P.go(-1),next:()=>P.go(1),x:()=>P.stop(),set:()=>P.settings(),min:()=>{P.full=false;P.draw()},max:()=>{P.full=true;P.draw()},myhelp:()=>sayMsg(MYMSG),no:()=>P.mark('no'),ok:()=>P.mark('ok'),star:()=>P.mark('star'),rev:()=>{P.hid=false;P.qh()}})[d.pc]();return}
   if(d.pvt){const v=jaVoices().find(x=>x.name===d.pvt);sayGen++;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('パン、バン。きょう、ちょう。かき、かぎ。');u.lang='ja-JP';u.rate=O.wr||.7;if(v)u.voice=v;window._uq.push(u);speechSynthesis.speak(u)}catch(e){}return}
   if(d.pvn){try{localStorage.setItem('jlptg-vn',d.pvn)}catch(e){}pickV();$('pst').remove();P.settings();return}
@@ -1304,7 +1309,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='45';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='46';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
