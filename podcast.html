@@ -40,6 +40,7 @@ textarea{width:100%;min-height:160px;background:var(--card);color:var(--ink);bor
 .dlg{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
 .dlg>div{background:var(--card);width:100%;max-width:640px;border-radius:18px 18px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
 .dlg h3{margin:0 0 8px;font-size:16px}
+.ln .my.wait{opacity:.5}.trs{font-size:13px;color:var(--mut);margin:6px 0}.trs b{color:var(--hl)}
 .toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#222a40;color:#fff;padding:10px 16px;border-radius:12px;z-index:30;font-size:14px;max-width:90vw}
 .fol{position:fixed;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:6;background:var(--acc);color:#fff;border:0;border-radius:24px;padding:10px 14px;font:inherit;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 .fol[aria-pressed=false]{background:var(--card);color:var(--ink);border:1px solid var(--line)}
@@ -69,7 +70,7 @@ function home(){
   $('vid').hidden=true;$('fol').hidden=true;cur=null;
   const L=lib(),w=LS.get('jlpt-pw','');
   $('main').innerHTML=`${w?'':`<div class="msg"><b>စတင်ဖို့ တစ်ခါပဲ လုပ်ရပါမယ်</b><br>YouTube စာတန်းတွေကို ဆွဲယူဖို့ ⚙ ထဲမှာ Cloudflare Worker link ထည့်ပေးပါ။ မထည့်ရသေးလည်း YouTube ရဲ့ "Show transcript" စာသားကို ကိုယ်တိုင် ကူးထည့်ပြီး သုံးလို့ရပါတယ်။</div>`}
-  <div class="msg"><b>သုံးပုံ</b><ol><li>YouTube app မှာ Share › Copy link</li><li>အပေါ်က အကွက်ထဲ ကူးထည့်ပြီး "ဖွင့်" နှိပ်</li><li>စာကြောင်းကို နှိပ်ရင် အဲဒီနေရာက စဖွင့်ပါမယ်</li><li>"📋 Claude အတွက် copy" နှိပ်ပြီး Claude ဆီ ပို့ → ပြန်ရလာတဲ့ ဘာသာပြန်ကို "📥 ဘာသာပြန် ထည့်" မှာ ကူးထည့်</li></ol></div>
+  <div class="msg"><b>သုံးပုံ</b><ol><li>YouTube app မှာ Share › Copy link</li><li>အပေါ်က အကွက်ထဲ ကူးထည့်ပြီး "ဖွင့်" နှိပ်</li><li>စာကြောင်းကို နှိပ်ရင် အဲဒီနေရာက စဖွင့်ပါမယ်</li><li>စာကြောင်းတိုင်းအောက်မှာ မြန်မာဘာသာပြန် အလိုအလျောက် ပေါ်လာပါမယ်</li></ol></div>
   ${L.length?`<h3>သိမ်းထားတာ</h3><div class="lib">${L.map(x=>{const d=LS.get(key(x.id),null);const n=d?d.lines.length:0,m=d?Object.keys(d.my||{}).length:0;return `<a href="#${x.id}">${esc(x.title||x.id)}<br><small>${n} ကြောင်း · မြန်မာ ${m}/${n}</small></a>`}).join('')}</div>`:''}`;
 }
 
@@ -109,16 +110,38 @@ function parseManual(t){
 function draw(){
   const d=cur,n=d.lines.length,m=Object.keys(d.my||{}).length;
   const chunks=[];for(let i=0;i<n;i+=120)chunks.push([i,Math.min(n,i+120)]);
-  $('main').innerHTML=`<div class="ttl">${esc(d.title)}</div><div style="color:var(--mut);font-size:13px">${n} ကြောင်း · မြန်မာ ${m}/${n}${d.auto?' · YouTube အလိုအလျောက် စာတန်း (အမှား ပါနိုင်)':''}</div>
-  <div class="bar">${chunks.map(([a,b])=>`<button class="btn2" data-cp="${a}">📋 Claude အတွက် copy ${chunks.length>1?`(${a+1}–${b})`:''}</button>`).join('')}<button class="btn2" id="paste">📥 ဘာသာပြန် ထည့်</button><button class="btn2" id="del">🗑</button></div>
+  $('main').innerHTML=`<div class="ttl">${esc(d.title)}</div><div style="color:var(--mut);font-size:13px">${n} ကြောင်း · မြန်မာ <span id="mc">${m}</span>/${n}${d.auto?' · YouTube အလိုအလျောက် စာတန်း (အမှား ပါနိုင်)':''}</div>
+  <div class="trs" id="trs"></div>
+  <div class="bar">${chunks.map(([a,b])=>`<button class="btn2" data-cp="${a}">📋 Claude အတွက် copy ${chunks.length>1?`(${a+1}–${b})`:''}</button>`).join('')}<button class="btn" id="tr"></button><button class="btn2" id="paste">📥 ဘာသာပြန် ထည့်</button><button class="btn2" id="del">🗑</button></div>
   <div id="lines">${d.lines.map((l,i)=>`<div class="ln" data-i="${i}"><span class="ts">${fmt(l.t)}</span><div class="tx"><div class="jp">${esc(l.x)}</div>${d.my&&d.my[i]?`<div class="my">${esc(d.my[i])}</div>`:''}</div></div>`).join('')}</div>`;
   $('fol').hidden=false;
   document.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>copyFor(+b.dataset.cp));
   $('paste').onclick=pasteDlg;
   $('del').onclick=()=>{if(!confirm('ဒီ podcast ကို ဖျက်မလား?'))return;try{localStorage.removeItem(key(d.id))}catch(e){}LS.set('jlpt-pc-lib',lib().filter(x=>x.id!==d.id));location.hash='';home()};
   $('lines').onclick=e=>{const r=e.target.closest('.ln');if(!r)return;const i=+r.dataset.i;if(player&&player.seekTo){player.seekTo(Math.max(0,d.lines[i].t-.3),true);player.playVideo()}};
-  onIdx=-1;
+  $('tr').onclick=()=>{if(TR.on)TR.stop();else TR.start(true)};
+  onIdx=-1;TR.ui();if(LS.get('jlpt-pc-auto',1))TR.start(false);
 }
+/* automatic Burmese translation: small batches, starting from the line now playing */
+const TR={on:false,run:0,note:'',
+  left(d){return d.lines.reduce((n,l,i)=>n+(d.my&&d.my[i]?0:1),0)},
+  ui(){const b=$('tr'),s=$('trs');if(!b||!cur)return;const l=this.left(cur),n=cur.lines.length;b.hidden=!l;if($('mc'))$('mc').textContent=n-l;b.textContent=this.on?'⏸ ဘာသာပြန် ရပ်':'🇲🇲 ဘာသာပြန်မယ်';
+    s.innerHTML=this.note?esc(this.note):this.on?`ဘာသာပြန်နေပါတယ်… <b>${n-l} / ${n}</b>`:''},
+  stop(){this.on=false;this.run++;LS.set('jlpt-pc-auto',0);this.ui()},
+  next(d,skip){const n=d.lines.length,s=Math.max(0,onIdx);const f=(a,b)=>{for(let i=a;i<b;i++)if(!(d.my&&d.my[i])&&!skip.has(i))return i;return -1};let a=f(s,n);if(a<0)a=f(0,s);if(a<0)return null;
+    const ix=[];for(let i=a;i<n&&ix.length<15;i++){if((d.my&&d.my[i])||skip.has(i))break;ix.push(i)}return ix},
+  async start(byUser){const w=LS.get('jlpt-pw',''),d=cur;if(!d||!this.left(d))return;if(byUser)LS.set('jlpt-pc-auto',1);
+    if(!w){this.note=byUser?'⚙ ထဲမှာ Cloudflare Worker link အရင် ထည့်ပေးပါ။':'';this.ui();return}
+    const me=++this.run;this.on=true;this.note='';this.ui();const skip=new Set(),tries={};let bad=0;
+    while(this.on&&me===this.run&&cur===d){const ix=this.next(d,skip);if(!ix)break;let j={};
+      try{const r=await fetch(w.replace(/\/?$/,'/'),{method:'POST',body:JSON.stringify({title:d.title,before:d.lines.slice(Math.max(0,ix[0]-3),ix[0]).map(l=>l.x),lines:ix.map(i=>d.lines[i].x)})});j=await r.json()}catch(e){j={error:'net'}}
+      if(me!==this.run||cur!==d)return;
+      if(j.my){bad=0;d.my=d.my||{};ix.forEach((i,k)=>{if(j.my[k]){d.my[i]=j.my[k];this.put(i,j.my[k])}else if((tries[i]=(tries[i]||0)+1)>1)skip.add(i)});save();this.ui();continue}
+      const M={no_ai:'ဘာသာပြန်ဖို့ Cloudflare မှာ AI ချိတ်ပေးဖို့ လိုပါတယ် — ⚙ ထဲက အဆင့်တွေကို ကြည့်ပါ။',quota:'ဒီနေ့အတွက် အခမဲ့ ဘာသာပြန်ခွင့် ကုန်သွားပါပြီ။ မနက် ၉ နာရီ (ဂျပန်) မှာ ပြန်ရပါမယ်။',forbidden:'ဒီနေရာကနေ Worker ကို သုံးခွင့် မရှိပါ။'};
+      if(M[j.error]||j.ok||++bad>2){this.on=false;this.note=M[j.error]||(j.ok||j.msg?'Worker က code အဟောင်း ဖြစ်နေပါတယ် — ⚙ ထဲက code အသစ်ကို ထည့်ပေးပါ။':'ဘာသာပြန်လို့ မရသေးပါ။ ခဏနေ ပြန်နှိပ်ကြည့်ပါ။'+(j.detail?' ('+j.detail+')':''));this.ui();return}
+      await new Promise(r=>setTimeout(r,2500*bad))}
+    if(me===this.run){this.on=false;this.note=this.left(d)?'စာကြောင်း တချို့ မရသေးပါ — ခလုတ်ကို ပြန်နှိပ်ကြည့်ပါ။':'';this.ui()}},
+  put(i,t){const x=document.querySelector(`.ln[data-i="${i}"] .tx`);if(!x)return;let m=x.querySelector('.my');if(!m){m=document.createElement('div');m.className='my';x.appendChild(m)}m.textContent=t}};
 async function copyFor(a){
   const d=cur,b=Math.min(d.lines.length,a+120);
   const t=`Podcast: ${d.title} (${d.id})\nအောက်က ဂျပန်စာကြောင်းတွေကို မြန်မာလို တစ်ကြောင်းချင်း ဘာသာပြန်ပေးပါ။ နံပါတ်မပြောင်းဘဲ "နံပါတ်. ဘာသာပြန်" ပုံစံနဲ့ code block ထဲမှာ ပြန်ပေးပါ။\n\n`+d.lines.slice(a,b).map((l,k)=>`${a+k+1}. ${l.x}`).join('\n');
@@ -135,11 +158,12 @@ function pasteDlg(){
 }
 function settings(){
   const g=document.createElement('div');g.className='dlg';const w=LS.get('jlpt-pw','');
-  g.innerHTML=`<div><h3>⚙ Cloudflare Worker link</h3><input id="wu" style="width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit" placeholder="https://xxxx.workers.dev" value="${esc(w)}"><div class="bar"><button class="btn" id="wok">သိမ်းမယ်</button><button class="btn2" id="wt">စမ်းကြည့်</button><button class="btn2" id="wno">ပိတ်မယ်</button></div><div class="msg" style="margin:0">YouTube စာတန်း အလိုအလျောက် ယူဖို့ပါ။ Worker code က <a style="color:#c4b5fd" href="cloudflare-worker.js" target="_blank">cloudflare-worker.js</a> ပါ။</div></div>`;
+  g.innerHTML=`<div><h3>⚙ Cloudflare Worker link</h3><input id="wu" style="width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit" placeholder="https://xxxx.workers.dev" value="${esc(w)}"><div class="bar"><button class="btn" id="wok">သိမ်းမယ်</button><button class="btn2" id="wt">စမ်းကြည့်</button><button class="btn2" id="wno">ပိတ်မယ်</button></div><div class="msg" style="margin:0"><b>ဘာသာပြန် ဖွင့်ဖို့ (တစ်ခါပဲ)</b><ol><li><button class="btn2" id="wc">📋 Worker code အသစ် copy</button></li><li>Cloudflare › Workers › ကိုယ့် Worker › <b>Edit code</b> › အဟောင်းကို အကုန်ဖျက်ပြီး paste › <b>Deploy</b></li><li>Worker › <b>Bindings</b> › Add › <b>Workers AI</b> › နာမည်နေရာမှာ <b>AI</b> လို့ ရေးပြီး Deploy</li><li>ဒီမှာ "စမ်းကြည့်" နှိပ်</li></ol></div></div>`;
   document.body.appendChild(g);
+  g.querySelector('#wc').onclick=async()=>{try{const t=await (await fetch('cloudflare-worker.js',{cache:'no-store'})).text();await navigator.clipboard.writeText(t);toast('Copy ပြီးပါပြီ')}catch(e){window.open('cloudflare-worker.js')}};
   g.querySelector('#wno').onclick=()=>g.remove();
   g.querySelector('#wok').onclick=()=>{LS.set('jlpt-pw',g.querySelector('#wu').value.trim());g.remove();toast('သိမ်းပြီးပါပြီ');if(!cur)home()};
-  g.querySelector('#wt').onclick=async()=>{const u=g.querySelector('#wu').value.trim();try{const r=await fetch(u.replace(/\/?$/,'/'));const j=await r.json();toast(j.ok?'✓ Worker အလုပ်လုပ်ပါတယ်':'Worker က ပြန်ဖြေတာ မမှန်ပါ')}catch(e){toast('✗ ဆက်သွယ်လို့ မရပါ')}};
+  g.querySelector('#wt').onclick=async()=>{const u=g.querySelector('#wu').value.trim();try{const r=await fetch(u.replace(/\/?$/,'/'));const j=await r.json();toast(j.ok?(j.ai?'✓ စာတန်းရော ဘာသာပြန်ပါ အဆင်သင့်ပါ':j.ai===false?'စာတန်း ရပြီ — ဘာသာပြန်ဖို့ AI ချိတ်ရန် ကျန်ပါသေးတယ်':'Worker က code အဟောင်းပါ — အသစ် ထည့်ပေးပါ'):'Worker က ပြန်ဖြေတာ မမှန်ပါ')}catch(e){toast('✗ ဆက်သွယ်လို့ မရပါ')}};
 }
 function showVideo(id){
   $('vid').hidden=false;
