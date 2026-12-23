@@ -157,13 +157,13 @@ function pasteDlg(){
     if(!k){toast('နံပါတ်ပါတဲ့ စာကြောင်း မတွေ့ပါ');return}save();g.remove();draw();toast(k+' ကြောင်း ထည့်ပြီးပါပြီ')};
 }
 function settings(){
-  const g=document.createElement('div');g.className='dlg';const w=LS.get('jlpt-pw','');
+  const g=document.createElement('div');g.className='dlg';const isU=u=>/^https:\/\/[^\s\/]+\.[^\s]+$/.test(u),BAD='ဒီအကွက်မှာ code မဟုတ်ဘဲ https:// နဲ့ စတဲ့ Worker link ကိုပဲ ထည့်ပါ။ Code ကို Cloudflare ထဲမှာ ထည့်ရပါမယ်။';let w=LS.get('jlpt-pw','');if(w&&!isU(w)){w='';LS.set('jlpt-pw','')}
   g.innerHTML=`<div><h3>⚙ Cloudflare Worker link</h3><input id="wu" style="width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit" placeholder="https://xxxx.workers.dev" value="${esc(w)}"><div class="bar"><button class="btn" id="wok">သိမ်းမယ်</button><button class="btn2" id="wt">စမ်းကြည့်</button><button class="btn2" id="wno">ပိတ်မယ်</button></div><div class="msg" style="margin:0"><b>ဘာသာပြန် ဖွင့်ဖို့ (တစ်ခါပဲ)</b><ol><li><button class="btn2" id="wc">📋 Worker code အသစ် copy</button></li><li>Cloudflare › Workers › ကိုယ့် Worker › <b>Edit code</b> › အဟောင်းကို အကုန်ဖျက်ပြီး paste › <b>Deploy</b></li><li>Worker › <b>Bindings</b> › Add › <b>Workers AI</b> › နာမည်နေရာမှာ <b>AI</b> လို့ ရေးပြီး Deploy</li><li>ဒီမှာ "စမ်းကြည့်" နှိပ်</li></ol></div></div>`;
   document.body.appendChild(g);
   g.querySelector('#wc').onclick=async()=>{try{const t=await (await fetch('cloudflare-worker.js',{cache:'no-store'})).text();await navigator.clipboard.writeText(t);toast('Copy ပြီးပါပြီ')}catch(e){window.open('cloudflare-worker.js')}};
   g.querySelector('#wno').onclick=()=>g.remove();
-  g.querySelector('#wok').onclick=()=>{LS.set('jlpt-pw',g.querySelector('#wu').value.trim());g.remove();toast('သိမ်းပြီးပါပြီ');if(!cur)home()};
-  g.querySelector('#wt').onclick=async()=>{const u=g.querySelector('#wu').value.trim();try{const r=await fetch(u.replace(/\/?$/,'/'));const j=await r.json();toast(j.ok?(j.ai?'✓ စာတန်းရော ဘာသာပြန်ပါ အဆင်သင့်ပါ':j.ai===false?'စာတန်း ရပြီ — ဘာသာပြန်ဖို့ AI ချိတ်ရန် ကျန်ပါသေးတယ်':'Worker က code အဟောင်းပါ — အသစ် ထည့်ပေးပါ'):'Worker က ပြန်ဖြေတာ မမှန်ပါ')}catch(e){toast('✗ ဆက်သွယ်လို့ မရပါ')}};
+  g.querySelector('#wok').onclick=()=>{const u=g.querySelector('#wu').value.trim();if(u&&!isU(u)){alert(BAD);return}LS.set('jlpt-pw',u);g.remove();toast('သိမ်းပြီးပါပြီ');if(!cur)home()};
+  g.querySelector('#wt').onclick=async()=>{const u=g.querySelector('#wu').value.trim();if(!isU(u)){alert(BAD);return}try{const r=await fetch(u.replace(/\/?$/,'/'));const j=await r.json();toast(j.ok?(j.ai?'✓ စာတန်းရော ဘာသာပြန်ပါ အဆင်သင့်ပါ':j.ai===false?'စာတန်း ရပြီ — ဘာသာပြန်ဖို့ AI ချိတ်ရန် ကျန်ပါသေးတယ်':'Worker က code အဟောင်းပါ — အသစ် ထည့်ပေးပါ'):'Worker က ပြန်ဖြေတာ မမှန်ပါ')}catch(e){toast('✗ ဆက်သွယ်လို့ မရပါ')}};
 }
 function showVideo(id){
   $('vid').hidden=false;
