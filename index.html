@@ -144,10 +144,10 @@ main{max-width:760px;margin:0 auto;padding:12px 12px calc(env(safe-area-inset-bo
 .kbig{font:700 96px/1.15 "Noto Sans JP",sans-serif;text-align:center;margin:6px 0 0}
 .kmeta{text-align:center;color:var(--mut);font-size:13px}
 .krd{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:6px 12px;font-family:"Noto Sans JP",sans-serif;font-size:18px;align-items:baseline}
-.krd span{font:500 14.5px/1.6 "Noto Sans Myanmar",sans-serif;color:var(--ink);opacity:.85;text-align:right}.krd b{overflow-wrap:anywhere}
-.kex{display:flex;gap:10px;align-items:baseline;width:100%;border:0;border-bottom:1px dashed var(--line);background:none;text-align:start;padding:8px 0;min-height:44px}
-.kex b{font-family:"Noto Sans JP",sans-serif;font-size:19px;min-width:5.5em}.kex b small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
-.kex span{color:var(--mut);flex:1;min-width:0;overflow-wrap:anywhere}.kex b{flex:none}.kex span.say{flex:none;width:34px;min-width:34px;align-self:center;color:var(--ink)}.kex .lvb{font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-inline-start:auto;flex:none}
+.krd span{font:500 14.5px/1.6 "Noto Sans Myanmar",sans-serif;color:var(--ink);opacity:.85;text-align:right}.krd b{overflow-wrap:break-word;word-break:keep-all}.dbody .krd{grid-template-columns:minmax(0,1fr);gap:0}.dbody .krd span{text-align:start;margin-bottom:8px}.chip small{font-family:"Noto Sans Myanmar",sans-serif}
+.kex{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:2px 10px;align-items:center;width:100%;border:0;border-bottom:1px dashed var(--line);background:none;text-align:start;padding:8px 0;min-height:44px}
+.kex b{font-family:"Noto Sans JP",sans-serif;font-size:19px;grid-area:1/2;min-width:0}.kex b small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
+.kex span{color:var(--mut);grid-area:2/2/3/4;min-width:0;line-height:1.75;overflow-wrap:break-word}.kex span.say{grid-area:1/1;width:34px;min-width:34px;color:var(--ink)}.kex .lvb{font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 4px;grid-area:1/3;align-self:start;margin-top:6px}
 .qs .kq{font:700 72px/1.2 "Noto Sans JP",sans-serif;display:block;text-align:center}
 .chip.sm{border-color:var(--red);color:light-dark(var(--red),color-mix(in srgb,var(--red) 42%,#fff));color:light-dark(var(--red),oklch(from var(--red) max(l,.82) max(c,.09) h));font-weight:700}
 .grp.open .ar{transform:rotate(90deg)}
@@ -205,7 +205,7 @@ nav button[aria-pressed=true]{color:light-dark(var(--hd),color-mix(in srgb,var(-
 .sec.mean .v{font-size:17px;font-weight:700;line-height:1.8}
 .v .m{font-weight:700}
 .sec.form .v{font-family:"Noto Sans JP","Noto Sans Myanmar",sans-serif;font-size:15px}
-.rel{display:flex;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.rel{display:flex;flex-wrap:wrap;gap:2px 10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px}
 .rel:last-child{border:0}
 @keyframes vkf{0%{background:color-mix(in srgb,var(--hd) 28%,transparent)}100%{background:transparent}}
 .vk.flash{animation:vkf 1.2s ease-out;border-radius:14px}
@@ -214,7 +214,7 @@ button.rel{width:100%;border:0;border-bottom:1px dashed var(--line);background:n
 button.rel:last-child{border-bottom:0}
 button.rel b{min-width:6em;max-width:55%}
 .rel b small{display:block;font-weight:400;font-size:.72em;color:var(--mut);line-height:1.2}
-.rel span{color:var(--mut)}
+.rel>span{color:var(--mut);flex:1 1 10em;min-width:0;overflow-wrap:break-word}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .chip{border:1px solid var(--line);background:var(--bg);border-radius:20px;padding:4px 12px;min-height:38px;font-family:"Noto Sans JP",sans-serif;font-size:15px}
 .chip.me{background:var(--c);color:#fff;border-color:var(--c)}
@@ -1399,7 +1399,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='65';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='66';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
