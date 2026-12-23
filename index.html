@@ -112,7 +112,7 @@ header.mini #hdc{flex-basis:44px}
     <button data-sec="voc" aria-pressed="false">文字・語彙<small>ဝေါဟာရ</small></button>
     <button data-sec="gram" aria-pressed="true">文法<small>သဒ္ဒါ</small></button>
     <button data-sec="kan" aria-pressed="false">漢字<small>ကန်ဂျီ</small></button>
-  </div><button id="thb" aria-label="Theme ပြောင်းရန်"><b>🎨</b></button><button id="hdc" aria-label="Header ချုံ့/ချဲ့"><b>▲</b>ချုံ့</button><button id="gsb" aria-label="အားလုံးထဲမှာ ရှာမယ်"><b>🔍</b></button><a id="pcb" href="podcast.html" aria-label="Podcast"><b>🎙</b></a><button id="fub" aria-label="ふりがな ဖွင့်/ပိတ်" aria-pressed="false"><b>ふ</b></button><button id="fzb" aria-label="စာလုံးအရွယ် ချိန်ရန်" aria-expanded="false"><span>A</span><b>A</b></button></div>
+  </div><button id="thb" aria-label="Theme ပြောင်းရန်"><b>🎨</b></button><button id="hdc" aria-label="Header ချုံ့/ချဲ့"><b>▲</b>ချုံ့</button><button id="gsb" aria-label="အားလုံးထဲမှာ ရှာမယ်"><b>🔍</b></button><button id="fub" aria-label="ふりがな ဖွင့်/ပိတ်" aria-pressed="false"><b>ふ</b></button><button id="fzb" aria-label="စာလုံးအရွယ် ချိန်ရန်" aria-expanded="false"><span>A</span><b>A</b></button></div>
   <div id="fzp" class="fzp" hidden>
     <div class="fzt">စာလုံးအရွယ်</div>
     <div class="fzr"><button id="fzm" aria-label="စာလုံး သေးမယ်">A−</button><input id="fzs" type="range" min="80" max="160" step="10" aria-label="စာလုံးအရွယ်"><button id="fzl" aria-label="စာလုံး ကြီးမယ်">A＋</button></div>
@@ -1399,7 +1399,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='59';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='60';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
