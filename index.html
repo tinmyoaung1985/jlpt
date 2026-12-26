@@ -153,6 +153,11 @@ main{max-width:760px;margin:0 auto;padding:12px 12px calc(env(safe-area-inset-bo
 .grp.open .ar{transform:rotate(90deg)}
 .items{display:none;border-top:1px solid var(--line)}
 .grp.open .items{display:block}
+@supports(overflow:clip){#lst .grp{overflow:clip}}
+.gnav{display:none;position:sticky;top:calc(var(--hh,150px) / var(--fz,1));z-index:3;background:var(--card);border-top:1px solid var(--line);box-shadow:0 8px 14px -12px rgba(0,0,0,.6)}.grp.open .gnav{display:flex}
+.gnav button{flex:1;min-width:0;min-height:44px;border:0;background:none;color:var(--ink);font-size:13.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:9px;padding:4px 6px}.gnav button+button{border-inline-start:1px solid var(--line)}#lst .grp:last-child .gnav [data-gn=nx]{display:none}
+.gnav i{flex:none;width:9px;height:9px;border:solid currentColor;border-width:2.5px 0 0 2.5px;transform:translateY(2px) rotate(45deg)}.gnav i.gd{transform:translateY(-2px) rotate(225deg)}
+@media(min-width:900px){.gnav{top:calc(var(--hh,150px) / (var(--fz,1) * 1.2))}}
 .gnote{font-size:13px;color:var(--mut);padding:8px 14px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--hd) 6%,var(--card))}
 .it{display:flex;gap:10px;align-items:flex-start;width:100%;border:0;border-bottom:1px solid var(--line);background:none;text-align:start;padding:10px 14px;min-height:56px}
 .it:last-child{border-bottom:0}
@@ -604,7 +609,7 @@ function render(){
 function grpHTML(key,name,color,items,total,note){
   if(!items.length)return '';
   const op=S.open[key]||S.f!=='all',dn=total.filter(o=>M.learned[o.id]).length;
-  return `<div class="grp${op?' open':''}" data-k="${key}"><div class="ghw"><button class="gh"><span class="sw" style="background:${color}"></span><b>${esc(name)}</b><em>${dn}/${total.length}</em><span class="ar">›</span></button><button class="gp" data-play="grp" aria-label="ဒီအုပ်စု နားထောင်မယ်">▶</button></div><div class="items">${note?`<div class="gnote">${esc(note)}</div>`:''}${items.map(o=>row(o,0,'',total.indexOf(o)+1)).join('')}</div></div>`}
+  return `<div class="grp${op?' open':''}" data-k="${key}"><div class="ghw"><button class="gh"><span class="sw" style="background:${color}"></span><b>${esc(name)}</b><em>${dn}/${total.length}</em><span class="ar">›</span></button><button class="gp" data-play="grp" aria-label="ဒီအုပ်စု နားထောင်မယ်">▶</button></div><div class="gnav"><button data-gn="up"><i class="gu"></i>ချုံ့မယ်</button><button data-gn="nx" aria-label="နောက်ခေါင်းစဉ်ကို ကျော်မယ်">နောက်တစ်ခု<i class="gd"></i></button></div><div class="items">${note?`<div class="gnote">${esc(note)}</div>`:''}${items.map(o=>row(o,0,'',total.indexOf(o)+1)).join('')}</div></div>`}
 function list(){
   const q=S.q[S.sec].trim().toLowerCase(),l=$('lst');
   if(S.sec==='kan'){const A=KD[S.klv];
@@ -1161,6 +1166,8 @@ document.addEventListener('click',e=>{
   if(d.f){S.f=d.f;render();return}
   if(d.vm){S.vmode=d.vm;save();render();return}
   if(d.fs){S.fset=d.fs;buildFq();render();return}
+  if(d.gn){const g=t.closest('.grp'),to=d.gn==='nx'&&g.nextElementSibling||g;g.classList.remove('open');S.open[g.dataset.k]=false;save();
+    scrollTo(0,Math.max(0,scrollY+to.getBoundingClientRect().top-document.querySelector('header').offsetHeight-8));to.querySelector('.gh').focus({preventScroll:true});return}
   if(t.classList.contains('gh')){const g=t.closest('.grp');g.classList.toggle('open');S.open[g.dataset.k]=g.classList.contains('open');return}
   if(t.classList.contains('it')){const ids=[...new Set([...(t.closest('#lst')||t.closest('.grp, #main')).querySelectorAll('.it')].map(b=>b.dataset.id))];openD(d.id,ids);return}
   if(t.classList.contains('chip')||t.classList.contains('chip0')){if(d.id!==cur.id&&BY[d.id]){XB.push([cur.id,seq]);cur=BY[d.id];seq=[...new Set([...seq,d.id])];drawD();jumpTop();try{history.pushState({d:1,x:1},'')}catch(e){}}return}
@@ -1184,6 +1191,7 @@ document.addEventListener('click',e=>{
   }
 });
 document.addEventListener('input',e=>{if(e.target.id==='q'){S.q[S.sec]=e.target.value;list()}});
+{const hd=document.querySelector('header'),f=()=>document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px');f();try{new ResizeObserver(f).observe(hd)}catch(e){addEventListener('resize',f)}}
 /* home screen */
 (()=>{const H=$('home'),lvOf=()=>S.sec==='voc'?S.vlv:S.sec==='kan'?S.klv:S.lv;let L='N1';
   const shut=()=>{H.hidden=true;document.body.style.overflow=$('sheet').classList.contains('on')?'hidden':''};
@@ -1436,7 +1444,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='75';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='76';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
