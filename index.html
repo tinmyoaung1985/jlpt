@@ -894,6 +894,7 @@ function renderFlash(){
 function pickIds(ids,n){const T=today();
   const due=shuf(ids.filter(id=>M.srs[id]&&M.srs[id].d<=T)),neu=shuf(ids.filter(id=>!M.srs[id])),rest=shuf(ids.filter(id=>M.srs[id]&&M.srs[id].d>T));
   return [...due,...neu,...rest].slice(0,n)}
+const npr=r=>r.replace(/[()（）\-]/g,''),npl=a=>[...new Set(a.map(npr))].join('・');
 function mkq(o){o.pick=null;const ord=shuf(o.opts.map((t,i)=>i));o.opts=ord.map(i=>o.opts[i]);if(o.om)o.om=ord.map(i=>o.om[i]);o.ans=ord.indexOf(0);return o}
 const I={
   yomi:['＿＿の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。','ကန်ဂျီရဲ့ ဖတ်သံ မှန်ကို ရွေးပါ'],
@@ -953,12 +954,12 @@ const B={
     const seen=new Set([o.h]),d=[];for(const x of [...conf,...samePos(o,same)])if(!seen.has(x.h)&&d.length<3){seen.add(x.h);d.push(x)}
     const sent=f=>`<div class="qs">${esc(m[1])}<span class="blank${f?' f':''}">${f?esc(m[2]):'\u3000'}</span>${esc(m[3])}</div>`;
     return mkq({t:'bun',id,body:sent(0),fillB:sent(1),opts:[o.h,...d.map(x=>x.h)],om:[o.m,...d.map(x=>x.m)],tr:my,note:''})},
-  kyomi(id){const o=BY[id],rs=[...o.on,...o.kun],a=shuf(o.vr.length?o.vr:[o.on[0]||o.kun[0]])[0],isOn=o.on.includes(a),mine=new Set(rs.map(r=>r.replace(/\(.*\)/,'')));
-    const pool=shuf(KD[o.kl].filter(x=>x!==o)).flatMap(x=>isOn?x.on:x.kun).filter(r=>!mine.has(r.replace(/\(.*\)/,''))&&!rs.includes(r));
+  kyomi(id){const o=BY[id],rs=[...o.on,...o.kun],a0=shuf(o.vr.length?o.vr:[o.on[0]||o.kun[0]])[0],a=npr(a0),isOn=o.on.includes(a0),own=new Set(rs.map(npr)),mine=new Set(rs.map(r=>r.replace(/\(.*\)/,'')));
+    const pool=shuf(KD[o.kl].filter(x=>x!==o)).flatMap(x=>isOn?x.on:x.kun).filter(r=>!mine.has(r.replace(/\(.*\)/,''))&&!own.has(npr(r))).map(npr);
     const d=[...new Set([...pool.filter(r=>Math.abs(r.length-a.length)<=1),...pool])].slice(0,3);
-    return mkq({t:'kyomi',id,body:`<div class="qs"><span class="kq">${esc(o.k)}</span></div>`,opts:[a,...d],note:`${esc(o.k)} — 音: ${esc(o.on.join('・')||'—')} ／ 訓: ${esc(o.kun.join('・')||'—')} · ${esc(o.m)}`})},
+    return mkq({t:'kyomi',id,body:`<div class="qs"><span class="kq">${esc(o.k)}</span></div>`,opts:[a,...d],note:`${esc(o.k)} — 音: ${esc(npl(o.on)||'—')} ／ 訓: ${esc(npl(o.kun)||'—')} · ${esc(o.m)}`})},
   kimi(id){const o=BY[id],d=[...new Set(shuf(KD[o.kl].filter(x=>x!==o)).map(x=>x.m))].filter(m=>m!==o.m).slice(0,3);
-    return mkq({t:'kimi',id,my:1,body:`<div class="qs"><span class="kq">${esc(o.k)}</span></div>`,opts:[o.m,...d],note:`${esc(o.on.join('・'))} ${esc(o.kun.join('・'))}`})},
+    return mkq({t:'kimi',id,my:1,body:`<div class="qs"><span class="kq">${esc(o.k)}</span></div>`,opts:[o.m,...d],note:`${esc(npl(o.on))} ${esc(npl(o.kun))}`})},
   kword(id){const o=BY[id],c=shuf(o.ex.filter(e=>/^[ぁ-ゖー]+$/.test(e[1])&&e[0].length>1))[0]||shuf(o.ex.filter(e=>/^[ぁ-ゖー]+$/.test(e[1])))[0];
     const w=c[3]&&BY[c[3]],seen=new Set([c[1]]),d=[];const add=r=>{if(r&&!seen.has(r)&&d.length<3){seen.add(r);d.push(r)}};
     if(w&&w.rd)shuf(w.rd).forEach(add);
@@ -1479,7 +1480,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='78';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='79';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
