@@ -654,9 +654,14 @@ function list(){
 
 /* ---------- detail ---------- */
 let cur=null,seq=[];
-function openD(id,s){cur=BY[id];if(!cur)return;seq=s||pool(cur.sec).map(x=>x.id);if(!seq.includes(id))seq=[id];drawD();$('sheet').classList.add('on');$('sheet').scrollTop=0;document.body.style.overflow='hidden';try{history.pushState({d:1},'')}catch(e){}}
+function openD(id,s){cur=BY[id];if(!cur)return;if(!$('sheet').classList.contains('on'))openY=scrollY;seq=s||pool(cur.sec).map(x=>x.id);if(!seq.includes(id))seq=[id];drawD();$('sheet').classList.add('on');$('sheet').scrollTop=0;document.body.style.overflow='hidden';try{history.pushState({d:1},'')}catch(e){}}
 const XB=[];
-function closeD(){KSO.stop();XB.length=0;if(typeof P!=='undefined'&&P._ret){P._ret=false;P.full=true;setTimeout(()=>P.draw(),0)}const was=cur&&cur.id;$('sheet').classList.remove('on');document.body.style.overflow='';const y=scrollY;render();scrollTo(0,y);if(was){const b=document.querySelector(`#lst .it[data-id="${was}"]`);if(b){const g=b.closest('.grp');if(g&&!g.classList.contains('open')){g.classList.add('open');S.open[g.dataset.k]=true}const r=b.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-140)b.scrollIntoView({block:'center'});b.classList.add('flash')}}setTimeout(savePos,50)}
+/* restore a scroll position, again after furigana changes the height, unless the reader has moved */
+function keepAt(el,y){const w=el===window,g=()=>w?scrollY:el.scrollTop,set=()=>w?scrollTo({top:y,behavior:'instant'}):(el.scrollTop=y);let live=true;const off=()=>{live=false};
+  ['touchstart','wheel','keydown','pointerdown'].forEach(t=>addEventListener(t,off,{once:true,passive:true,capture:true}));
+  set();requestAnimationFrame(()=>live&&set());[60,180,400].forEach(ms=>setTimeout(()=>{if(live&&Math.abs(g()-y)>2)set()},ms))}
+let openY=0;
+function closeD(){KSO.stop();XB.length=0;if(typeof P!=='undefined'&&P._ret){P._ret=false;P.full=true;setTimeout(()=>P.draw(),0)}const was=cur&&cur.id;$('sheet').classList.remove('on');document.body.style.overflow='';const y=openY;render();if(view()==='list')scrollTo(0,y);else keepAt(window,y);if(was){const b=document.querySelector(`#lst .it[data-id="${was}"]`);if(b){const g=b.closest('.grp');if(g&&!g.classList.contains('open')){g.classList.add('open');S.open[g.dataset.k]=true}const r=b.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-140)b.scrollIntoView({block:'center'});b.classList.add('flash')}}setTimeout(savePos,50)}
 const linkify=(h,lv)=>h.replace(/(N[1-5]\s*)?#(\d+)/g,(m,p,n)=>{const L=p?p.trim():lv;return BY[L+'-'+n]?`<span class="xr" data-id="${L}-${n}">${L} #${n}</span>`:m});
 let SYNI=null,SYNP=null,SYNP2=null;const synCore=(m,n)=>String(m||'').replace(/[（(][^)）]*[)）]/g,'').split(/[／/၊;、]/).map(x=>x.replace(/^[～〜\s]+|\s+$/g,'').replace(/\s+/g,'')).filter(x=>x.length>=n);
 function SYN(o){if(!SYNI){SYNI={};VA.forEach(x=>synCore(x.m,6).forEach(c=>(SYNI[c]=SYNI[c]||[]).push(x)))}
@@ -774,7 +779,7 @@ async function jaSpeak(text,rate,gen,vo){const S2=window.speechSynthesis;if(!S2)
       let tries=0;const go=()=>{try{if(S2.paused)S2.resume();S2.speak(u)}catch(e){fin()}};
       const st=setInterval(()=>{if(done||started){clearInterval(st);return}if(gen!==undefined&&gen!==sayGen){clearInterval(st);fin();return}if(++tries>2){clearInterval(st);fin();return}try{S2.cancel()}catch(e){}setTimeout(go,120)},1500);
       go()})}}
-function rxGo(id){const pb=$('pbr');if(pb&&!pb.hidden&&P.full){if(P.on)P.pause();P._ret=true;P.full=false;P.draw()}if($('sheet').classList.contains('on')&&cur){XB.push([cur.id,seq]);cur=BY[id];seq=[...new Set([...seq,id])];drawD();jumpTop();try{history.pushState({d:1,x:1},'')}catch(e){}}else openD(id)}
+function rxGo(id){const pb=$('pbr');if(pb&&!pb.hidden&&P.full){if(P.on)P.pause();P._ret=true;P.full=false;P.draw()}if($('sheet').classList.contains('on')&&cur){XB.push([cur.id,seq,$('sheet').scrollTop]);cur=BY[id];seq=[...new Set([...seq,id])];drawD();jumpTop();try{history.pushState({d:1,x:1},'')}catch(e){}}else openD(id)}
 function relPop(w,m){document.getElementById('rxp')?.remove();const d=document.createElement('div');d.id='rxp';const rd=(VD.N1&&VD.N1.relr||{})[w]||'';d.innerHTML=`<div class="rxc">${rd?`<div class="rxr">${esc(rd)}</div>`:''}<div class="rxw">${esc(w)}</div><div class="rxm">${esc(m)}</div><div class="rxn">${(L=>L.length?`ဒီထဲမှာ ပါတဲ့ စကားလုံးတွေ —</div><div class="rxl">${L.map(x=>`<button data-rxo="${x.id}"><em>${x.vl}</em> ${esc(x.h)} <small>${esc(x.m)}</small></button>`).join('')}`:'N5–N1 စကားလုံးစာရင်းထဲ သီးသန့် မပါသေးတဲ့ ဆက်စပ်စကားပါ')(RXP(w))}</div><div class="rxa"><button class="rxs">🔊 အသံ</button><a class="rxd" href="https://jisho.org/search/${encodeURIComponent(w)}" target="_blank" rel="noopener">📖 အဘိဓာန်</a><button class="rxx">ပိတ်မယ်</button></div></div>`;d.addEventListener('click',e=>{e.stopPropagation();const go=e.target.closest('[data-rxo]');if(go){d.remove();rxGo(go.dataset.rxo);return}if(e.target.closest('.rxs')){speak(w,'ja-JP');return}if(e.target.closest('.rxx')||e.target===d)d.remove()});document.body.appendChild(d);speak(w,'ja-JP')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rx]');if(!b)return;e.stopPropagation();e.preventDefault();relPop(b.dataset.rx,b.dataset.rm||'')},true);
 function speak(text,lang,rate){return new Promise(res=>{const S2=window.speechSynthesis;
@@ -1220,8 +1225,8 @@ document.addEventListener('click',e=>{
     scrollTo(0,Math.max(0,scrollY+to.getBoundingClientRect().top-document.querySelector('header').offsetHeight-8));to.querySelector('.gh').focus({preventScroll:true});return}
   if(t.classList.contains('gh')){const g=t.closest('.grp');g.classList.toggle('open');S.open[g.dataset.k]=g.classList.contains('open');return}
   if(t.classList.contains('it')){const ids=[...new Set([...(t.closest('#lst')||t.closest('.grp, #main')).querySelectorAll('.it')].map(b=>b.dataset.id))];openD(d.id,ids);return}
-  if(t.classList.contains('chip')||t.classList.contains('chip0')){if(d.id!==cur.id&&BY[d.id]){XB.push([cur.id,seq]);cur=BY[d.id];seq=[...new Set([...seq,d.id])];drawD();jumpTop();try{history.pushState({d:1,x:1},'')}catch(e){}}return}
-  if(t.classList.contains('xr')){if($('sheet').classList.contains('on')&&BY[d.id]){XB.push([cur.id,seq]);cur=BY[d.id];seq=pool(cur.sec).map(x=>x.id);if(!seq.includes(d.id))seq=[d.id];drawD();jumpTop();try{history.pushState({d:1,x:1},'')}catch(e){}}else openD(d.id);return}
+  if(t.classList.contains('chip')||t.classList.contains('chip0')){if(d.id!==cur.id&&BY[d.id]){XB.push([cur.id,seq,$('sheet').scrollTop]);cur=BY[d.id];seq=[...new Set([...seq,d.id])];drawD();jumpTop();try{history.pushState({d:1,x:1},'')}catch(e){}}return}
+  if(t.classList.contains('xr')){if($('sheet').classList.contains('on')&&BY[d.id]){XB.push([cur.id,seq,$('sheet').scrollTop]);cur=BY[d.id];seq=pool(cur.sec).map(x=>x.id);if(!seq.includes(d.id))seq=[d.id];drawD();jumpTop();try{history.pushState({d:1,x:1},'')}catch(e){}}else openD(d.id);return}
   if(t.classList.contains('my')){if(S.hideTr)t.style.filter='none';return}
   switch(t.id){
     case 'hm':S.hideM=!S.hideM;t.setAttribute('aria-pressed',S.hideM);$('lst').classList.toggle('hidem',S.hideM);break;
@@ -1243,15 +1248,16 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{if(e.target.id==='q'){S.q[S.sec]=e.target.value;list()}});
 {const hd=document.querySelector('header'),f=()=>document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px');f();try{new ResizeObserver(f).observe(hd)}catch(e){addEventListener('resize',f)}}
 /* reading and listening practice: original items in exam.json */
-const EX=(()=>{const X=$('exm');let D=null,L='N1',K='R',x=null,pk=[],od=[],on=false,rate=1,nt=0,R={};try{R=JSON.parse(localStorage.getItem('jlptg-exam')||'{}')||{}}catch(e){}
+const EX=(()=>{const X=$('exm');let D=null,L='N1',K='R',x=null,pk=[],od=[],on=false,rate=1,nt=0,R={},LY={},last='';try{R=JSON.parse(localStorage.getItem('jlptg-exam')||'{}')||{}}catch(e){}
   const NM={R:'読解',L:'聴解'},blind=()=>x.s==='L'&&/概要|即時/.test(x.t),all=()=>pk.every(p=>p!==null);
   const TY={'課題理解':'ဘာလုပ်ရမလဲ နားထောင်ပါ','ポイント理解':'အကြောင်းရင်း၊ အချက်ကို နားထောင်ပါ','概要理解':'လိုရင်းကို နားထောင်ပါ · ရွေးစရာက အသံနဲ့ပဲ','即時応答':'သင့်တော်တဲ့ အဖြေစကား ရွေးပါ · အသံနဲ့ပဲ'};
   const halt=()=>{on=false;sayGen++;try{speechSynthesis.cancel()}catch(e){}};
   const top=(t,b)=>`<div class="exh"><button data-e="${b}" aria-label="နောက်သို့">←</button><b>${t}</b><button data-e="close" aria-label="ပိတ်မယ်">✕</button></div>`;
-  const list=()=>{x=null;const A=D.filter(o=>o.lv===L&&o.s===K);
+  const list=back=>{x=null;const A=D.filter(o=>o.lv===L&&o.s===K);
     X.innerHTML=top('読解・聴解','close')+`<div class="exw"><div class="hml">${LV.map(l=>`<button data-el="${l}" aria-pressed="${l===L}">${l}</button>`).join('')}</div><div class="exk">${['R','L'].map(k=>`<button data-ek="${k}" aria-pressed="${k===K}">${NM[k]}<small>${k==='R'?'စာပိုဒ်ဖတ်':'နားထောင်'}</small></button>`).join('')}</div>
     ${A.map((o,i)=>`<button class="exi" data-ei="${o.id}"><i>${i+1}</i><span><b class="jpf">${o.s==='L'&&/概要|即時/.test(o.t)?o.t+' '+(A.filter((q,j)=>q.t===o.t&&j<=i).length):esc(o.n)}</b><small>${esc(o.t)} · ${o.q.length} ပုဒ်</small></span>${R[o.id]?`<em class="${R[o.id][0]===R[o.id][1]?'ok':''}">${R[o.id][0]}/${R[o.id][1]}</em>`:''}</button>`).join('')}
-    <p class="exn">JLPT ပုံစံအတိုင်း App အတွက် အသစ်ရေးထားတဲ့ မေးခွန်းတွေပါ။ စာမေးပွဲဟောင်း မဟုတ်ပါ။</p></div>`;X.scrollTop=0};
+    <p class="exn">JLPT ပုံစံအတိုင်း App အတွက် အသစ်ရေးထားတဲ့ မေးခွန်းတွေပါ။ စာမေးပွဲဟောင်း မဟုတ်ပါ။</p></div>`;
+    if(!back){X.scrollTop=0;return}X.scrollTop=LY[L+K]||0;const b=X.querySelector(`[data-ei="${last}"]`);if(!b)return;const see=()=>{const q=b.getBoundingClientRect();if(q.top<70||q.bottom>innerHeight-20)b.scrollIntoView({block:'center'})};see();requestAnimationFrame(see);b.classList.add('flash')};
   const seq=()=>{const s=[];const q=x.q[0];if(x.i)s.push(['N',x.i],700);if(/課題|ポイント/.test(x.t))s.push(900);x.p.forEach(l=>s.push([l[0],l[1]],260));
     if(x.t!=='即時応答')s.push(600,['N',q.q]);if(blind()){s.push(500);const w=x.t==='即時応答'?(x.p[0][0]==='M'?'F':'M'):'N';od[0].forEach((k,i)=>s.push(['N',(i+1)+'番。'],[w,q.o[k]],500))}return s};
   const vo=w=>{const V=jaVoices(),f=V.find(v=>/Kyoko|O-ren|Nanami|Haruka|Ayumi|Sayaka|Mayu|Shiori|Aoi/i.test(v.name)),m=V.find(v=>/Otoya|Hattori|Ichiro|Keita|Daichi|Naoki/i.test(v.name));
@@ -1269,17 +1275,17 @@ const EX=(()=>{const X=$('exm');let D=null,L='N1',K='R',x=null,pk=[],od=[],on=fa
     ${x.q.map((q,qi)=>{const p=pk[qi],d=p!==null,hide=B&&!d&&!nt;return `<section class="exq">${(q.q&&(!hide))?`<h3 class="jpf">${x.q.length>1?`問${qi+1}　`:''}${esc(q.q)}</h3>`:`<h3>အသံနားထောင်ပြီး နံပါတ် ရွေးပါ</h3>`}<div class="exo${hide?' hz':''}">${od[qi].map((k,n)=>`<button data-eo="${qi},${k}" ${d?'disabled':''} class="${d?(k===0?'ok':k===p?'no':''):''}"><i>${n+1}</i>${hide?'':`<span class="jpf">${esc(q.o[k])}</span>`}${d&&k===0?'<em>✓</em>':d&&k===p?'<em>✕</em>':''}</button>`).join('')}</div>${d?`<div class="exe ${p===0?'ok':'no'}"><b>${p===0?'✓ မှန်ပါတယ်':'✕ မှားပါတယ် — အဖြေ: '+(od[qi].indexOf(0)+1)}</b><p>${esc(q.e)}</p></div>`:''}</section>`}).join('')}
     ${dn&&x.m?`<div class="exe"><b>စာပိုဒ် အနှစ်ချုပ်</b><p>${esc(x.m)}</p></div>`:''}
     ${dn?`<div class="exf"><button data-e="again">ပြန်ဖြေမယ်</button><button data-e="${i<A.length-1?'next':'list'}" class="exb">${i<A.length-1?'နောက်တစ်ပုဒ် ›':'စာရင်းကို ပြန်မယ်'}</button></div>`:''}</div>`;pbtn()};
-  const start=o=>{halt();x=o;nt=0;pk=o.q.map(()=>null);od=o.q.map(q=>shuf(q.o.map((_,i)=>i)));item();X.scrollTop=0};
+  const start=o=>{halt();x=o;last=o.id;nt=0;pk=o.q.map(()=>null);od=o.q.map(q=>shuf(q.o.map((_,i)=>i)));item();X.scrollTop=0};
   const close=()=>{halt();X.hidden=true;X.innerHTML='';document.body.style.overflow=(!$('home').hidden||$('sheet').classList.contains('on'))?'hidden':''};
   const open=async(l,k)=>{L=l||L;K=k||K;X.hidden=false;document.body.style.overflow='hidden';
     if(!D){X.innerHTML=top('読解・聴解','close')+'<div class="exw"><p class="exn">ဖွင့်နေပါတယ်…</p></div>';try{const r=await fetch('exam.json');if(!r.ok)throw 0;D=await r.json()}catch(e){X.innerHTML=top('読解・聴解','close')+'<div class="exw"><p class="exn">ဖွင့်မရပါ။ အင်တာနက် စစ်ပြီး ပြန်ဖွင့်ပါ။</p></div>';return}}if(!X.hidden)list()};
   document.addEventListener('click',e=>{const h=e.target.closest('[data-exq]');if(h){e.stopPropagation();open(S.sec==='voc'?S.vlv:S.sec==='kan'?S.klv:S.lv,'R');return}
     const b=e.target.closest('#exm button');if(!b)return;e.stopPropagation();const d=b.dataset;
-    if(d.el){L=d.el;list()}else if(d.ek){K=d.ek;list()}else if(d.ei)start(D.find(o=>o.id===d.ei));
+    if(d.el){L=d.el;list()}else if(d.ek){K=d.ek;list()}else if(d.ei){LY[L+K]=X.scrollTop;start(D.find(o=>o.id===d.ei))}
     else if(d.er){rate=+d.er;const w=on;halt();X.querySelectorAll('[data-er]').forEach(q=>q.setAttribute('aria-pressed',+q.dataset.er===rate));pbtn();if(w)play()}
     else if(d.eo){const [q,k]=d.eo.split(',').map(Number);if(pk[q]!==null)return;pk[q]=k;if(x.s==='L')halt();if(all()){R[x.id]=[pk.filter(p=>p===0).length,pk.length];try{localStorage.setItem('jlptg-exam',JSON.stringify(R))}catch(z){}}const y=X.scrollTop;item();X.scrollTop=y}
-    else({close,list:()=>{halt();list()},play,text:()=>{nt=1;const w=on;item();on=w;pbtn()},again:()=>start(x),next:()=>{const A=D.filter(o=>o.lv===L&&o.s===K);start(A[A.indexOf(x)+1])}})[d.e]?.()},true);
-  document.addEventListener('keydown',e=>{if(X.hidden)return;if(e.key==='Escape')x?(halt(),list()):close();if(!['Enter','Tab',' '].includes(e.key))e.stopImmediatePropagation();else if(e.key===' ')e.stopPropagation()},true);
+    else({close,list:()=>{halt();list(1)},play,text:()=>{nt=1;const w=on;item();on=w;pbtn()},again:()=>start(x),next:()=>{const A=D.filter(o=>o.lv===L&&o.s===K);start(A[A.indexOf(x)+1])}})[d.e]?.()},true);
+  document.addEventListener('keydown',e=>{if(X.hidden)return;if(e.key==='Escape')x?(halt(),list(1)):close();if(!['Enter','Tab',' '].includes(e.key))e.stopImmediatePropagation();else if(e.key===' ')e.stopPropagation()},true);
   return {open}})();
 /* home screen */
 (()=>{const H=$('home'),lvOf=()=>S.sec==='voc'?S.vlv:S.sec==='kan'?S.klv:S.lv;let L='N1';
@@ -1295,7 +1301,7 @@ const EX=(()=>{const X=$('exm');let D=null,L='N1',K='R',x=null,pk=[],od=[],on=fa
     const b=e.target.closest('#home button');if(!b)return;e.stopPropagation();const d=b.dataset;if(d.ex){EX.open(L,d.ex);return}
     if(d.hl){L=d.hl;draw();H.querySelector(`[data-hl="${L}"]`).focus({preventScroll:true})}else if(d.hs)go(d.hs,d.ht);else if(d.hv==='back')shut();else if(d.hv==='find'){shut();$('gsb').click()}},true);
   document.addEventListener('keydown',e=>{if(H.hidden)return;if(e.key==='Escape')shut();if(!['Enter','Tab',' '].includes(e.key))e.stopImmediatePropagation()},true)})();
-addEventListener('popstate',()=>{if(!$('sheet').classList.contains('on'))return;if(XB.length){const [id,s]=XB.pop();cur=BY[id];seq=s;drawD();jumpTop()}else closeD()});
+addEventListener('popstate',()=>{if(!$('sheet').classList.contains('on'))return;if(XB.length){const [id,s,y]=XB.pop();cur=BY[id];seq=s;drawD();keepAt($('sheet'),y||0)}else closeD()});
 /* keyboard: player, flashcards, quiz */
 let kSp=false;
 addEventListener('keydown',e=>{
@@ -1522,7 +1528,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='83';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='84';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
