@@ -194,12 +194,12 @@ main{max-width:760px;margin:0 auto;padding:12px 12px calc(env(safe-area-inset-bo
 <style>
 nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
 nav button{flex:1;border:0;background:none;min-height:60px;font-size:12.5px;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-#home{position:fixed;inset:0;z-index:60;overflow-y:auto;background:var(--bg);padding:calc(env(safe-area-inset-top) + 28px) 16px calc(env(safe-area-inset-bottom) + 28px)}#home[hidden]{display:none}
+#home{position:fixed;inset:0;z-index:60;overflow-y:auto;background:var(--bg);padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 28px)}#home[hidden]{display:none}
 .hmw{max-width:560px;margin:0 auto}.hmt{text-align:center}.hmt img{width:84px;height:84px;border-radius:20px;box-shadow:0 10px 28px -12px rgba(0,0,0,.6)}.hmt h1{font:700 30px/1.3 "Noto Sans JP",sans-serif;margin:12px 0 2px}.hmt p{margin:0;color:var(--mut);font-size:15px}
 .hml{display:flex;gap:6px;margin:22px 0 12px}.hml button{flex:1;min-width:0;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);font:700 17px "Noto Sans JP",sans-serif}.hml button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.hmc{display:flex;align-items:center;gap:14px;width:100%;border:0;border-radius:18px;padding:16px 18px;margin-bottom:10px;color:#fff;text-align:start;min-height:84px}.hmc b{display:block;font:700 23px/1.35 "Noto Sans JP",sans-serif}.hmc span{flex:1;min-width:0}.hmc small{display:block;font-size:14.5px;line-height:1.6}.hmc em{font:700 16px sans-serif;flex:none}
-.hmr{display:flex;gap:8px;margin:4px 0 10px}.hmr button,.hmq{flex:1;min-width:0;min-height:56px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:15px;font-weight:600;padding:6px 8px;color:var(--ink)}.hmr small{display:block;font-weight:500;font-size:13px;color:var(--mut)}.hmq{width:100%;border:0;background:none;color:var(--mut);font-weight:500}
-#bye{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}#bye[hidden]{display:none}.byw{max-width:420px}.byi{font-size:52px;color:var(--mut)}.byw h2{font-size:22px;margin:14px 0 8px}.byw p{font-size:16px;line-height:1.9;margin:0 0 24px}#byb{border:0;border-radius:14px;min-height:52px;padding:0 26px;background:var(--hd);color:#fff;font-weight:700;font-size:16px}
+.hmc{border-radius:20px;margin-bottom:12px;color:#fff;overflow:hidden}.hmc button{border:0;background:none;color:#fff}.hmm{display:flex;align-items:center;gap:12px;width:100%;padding:16px 20px 14px;text-align:start}.hmm span{flex:1;min-width:0}.hmm b{display:block;font:700 25px/1.35 "Noto Sans JP",sans-serif}.hmm small{display:block;font-size:15px;line-height:1.6}.hmm i{flex:none;width:11px;height:11px;border:solid #fff;border-width:3px 3px 0 0;transform:rotate(45deg)}
+.hma{display:flex;border-top:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.14)}.hma button{flex:1;min-width:0;min-height:48px;font:600 15px "Noto Sans JP",sans-serif}.hma button+button{border-inline-start:1px solid rgba(255,255,255,.22)}.hmc button:active{background:rgba(0,0,0,.18)}#home .hmc button:focus-visible{outline-offset:-4px;outline-color:#fff}
+.hmx{display:flex;justify-content:space-between}.hmx button{width:46px;height:46px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-size:18px}.hmx+.hmt{margin-top:-26px}
 .qx{border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:36px;padding:0 12px;font-size:13px;color:var(--ink);flex:none}.qtop{align-items:center}
 nav button{min-width:0}nav button b{font-size:20px;line-height:1;font-family:"Noto Sans JP",sans-serif}
 nav button[aria-pressed=true]{color:light-dark(var(--hd),color-mix(in srgb,var(--hd) 42%,#fff));color:light-dark(var(--hd),oklch(from var(--hd) max(l,.82) max(c,.09) h));font-weight:700}
@@ -213,7 +213,7 @@ nav button[aria-pressed=true]{color:light-dark(var(--hd),color-mix(in srgb,var(-
   <button data-home="1" aria-label="ပင်မစာမျက်နှာ (Home) ကို သွားမယ်"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>ပင်မ</button>
 </nav>
 <div id="home" role="dialog" aria-modal="true" aria-label="JLPT 勉強 ပင်မစာမျက်နှာ" hidden></div>
-<div id="bye" role="dialog" aria-modal="true" aria-label="App ကနေ ထွက်ခြင်း" hidden><div class="byw"><b class="byi"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="display:block;margin:auto"><path d="M12 3v9M6.3 7a8 8 0 1 0 11.4 0"/></svg></b><h2>သိမ်းပြီးပါပြီ</h2><p id="byt"></p><button id="byb">App ထဲ ပြန်ဝင်မယ်</button></div></div>
+
 
 <style>
 .sheet{position:fixed;inset:0;z-index:10;background:var(--bg);overflow-y:auto;display:none;padding:0 0 calc(env(safe-area-inset-bottom) + 80px)}
@@ -1233,28 +1233,17 @@ document.addEventListener('input',e=>{if(e.target.id==='q'){S.q[S.sec]=e.target.
 /* home screen */
 (()=>{const H=$('home'),lvOf=()=>S.sec==='voc'?S.vlv:S.sec==='kan'?S.klv:S.lv;let L='N1';
   const shut=()=>{H.hidden=true;document.body.style.overflow=$('sheet').classList.contains('on')?'hidden':''};
-  const draw=()=>{const T0=today(),due=Object.keys(M.srs).filter(id=>BY[id]&&M.srs[id].d<=T0).length,td=(M.log[T0]||[0])[0];
-    const sets={voc:[VD[L].arr,'文字・語彙','ဝေါဟာရ','語','var(--red)'],gram:[GA.filter(o=>o.lv===L),'文法','သဒ္ဒါ','ခု','var(--ind)'],kan:[KD[L],'漢字','ကန်ဂျီ','字','var(--kan)']};
-    H.innerHTML=`<div class="hmw"><div class="hmt"><img src="icon-192.png" alt=""><h1>JLPT 勉強</h1><p>ယနေ့ ဖြေပြီး ${td} ပုဒ် · ${streak()} ရက် ဆက်တိုက်</p></div>
-    <div class="hml">${LV.map(l=>`<button data-hl="${l}" aria-pressed="${l===L}">${l}</button>`).join('')}</div>
-    ${Object.entries(sets).map(([k,[a,t,m,u,c]])=>`<button class="hmc" data-hs="${k}" style="background:${c}"><span><b>${t}</b><small>${m} · မှတ်မိပြီ ${a.filter(o=>M.learned[o.id]).length} / ${a.length}</small></span><em>${L}</em></button>`).join('')}
-    <div class="hmr"><button data-hv="due">ယနေ့ ပြန်လေ့ကျင့်ရန်<small>${due} ခု</small></button><button data-hv="rec">မှတ်တမ်း<small>記録</small></button></div>
-    <button class="hmq" data-hv="back">← ခုနက နေရာကို ပြန်သွားမယ်</button><button class="hmq" data-hv="exit">App ပိတ်မယ်</button></div>`};
-  const go=(sec,v)=>{if($('sheet').classList.contains('on'))closeD();S.sec=sec;S.f='all';if(v==='list'){if(sec==='voc'){S.vlv=L;if(L!=='N1'&&S.vmode==='unit')S.vmode='topic';V=VD[L]}else if(sec==='kan')S.klv=L;else S.lv=L}QZ=null;fkey='';S.view[sec]=v;save();shut();render();scrollTo(0,0)};
+  const draw=()=>{const sets={voc:[VD[L].arr.length,'文字・語彙','ဝေါဟာရ','လုံး','var(--red)'],gram:[GA.filter(o=>o.lv===L).length,'文法','သဒ္ဒါ','ခု','var(--ind)'],kan:[KD[L].length,'漢字','ကန်ဂျီ','လုံး','var(--kan)']};
+    H.innerHTML=`<div class="hmw"><div class="hmx"><button data-hv="find" aria-label="အားလုံးထဲမှာ ရှာမယ်">🔍</button><button data-hv="back" aria-label="ခုနက နေရာကို ပြန်သွားမယ်">✕</button></div>
+    <div class="hmt"><img src="icon-192.png" alt=""><h1>JLPT 勉強</h1></div>
+    <div class="hml" role="group" aria-label="အဆင့် ရွေးရန်">${LV.map(l=>`<button data-hl="${l}" aria-pressed="${l===L}">${l}</button>`).join('')}</div>
+    ${Object.entries(sets).map(([k,[n,t,m,u,c]])=>`<section class="hmc" style="background:${c}"><button class="hmm" data-hs="${k}" data-ht="list"><span><b>${t}</b><small>${m} · ${n.toLocaleString('en')} ${u}</small></span><i></i></button><div class="hma"><button data-hs="${k}" data-ht="quiz">問 Quiz</button><button data-hs="${k}" data-ht="flash">札 Flashcard</button></div></section>`).join('')}</div>`};
+  const go=(sec,v)=>{if($('sheet').classList.contains('on'))closeD();S.sec=sec;S.f='all';{if(sec==='voc'){S.vlv=L;if(L!=='N1'&&S.vmode==='unit')S.vmode='topic';V=VD[L]}else if(sec==='kan')S.klv=L;else S.lv=L}QZ=null;fkey='';S.view[sec]=v;save();shut();render();scrollTo(0,0)};
   window.openHome=()=>{if(!G)return;L=lvOf();if(P.full){P.full=false;P.draw()}draw();H.hidden=false;H.scrollTop=0;document.body.style.overflow='hidden'};
   document.addEventListener('click',e=>{const h=e.target.closest('[data-home]');if(h){e.preventDefault();e.stopPropagation();openHome();return}
     const b=e.target.closest('#home button');if(!b)return;e.stopPropagation();const d=b.dataset;
-    if(d.hl){L=d.hl;draw();H.querySelector(`[data-hl="${L}"]`).focus({preventScroll:true})}else if(d.hs)go(d.hs,'list');else if(d.hv==='back')shut();else if(d.hv==='exit')appExit();else go(S.sec,'rec')},true);
-  document.addEventListener('keydown',e=>{if(H.hidden||!$('bye').hidden)return;if(e.key==='Escape')shut();if(!['Enter','Tab',' '].includes(e.key))e.stopImmediatePropagation()},true)})();
-/* exit: browsers may refuse window.close(), so a closing screen is the fallback */
-(()=>{const bye=$('bye'),ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),and=/Android/.test(navigator.userAgent);let left=false;
-  const hide=()=>{bye.hidden=true;left=false};
-  window.appExit=()=>{try{P.stop()}catch(x){}try{speechSynthesis.cancel()}catch(x){}save();
-    $('byt').textContent=ios?'မျက်နှာပြင် အောက်ခြေကနေ အပေါ်ကို ပွတ်ဆွဲလိုက်ရင် App အပြင်ကို ရောက်ပါပြီ။':and?'ဖုန်းရဲ့ Home ခလုတ် နှိပ် (ဒါမှမဟုတ် အောက်ခြေကနေ အပေါ်ကို ပွတ်ဆွဲ) ပြီး ထွက်ပါ။':'ဒီ window ကို ပိတ်လို့ရပါပြီ။';
-    bye.hidden=false;$('byb').focus();try{window.close()}catch(x){}};
-  $('byb').addEventListener('click',e=>{e.stopPropagation();hide()});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)left=true;else if(left)hide()});
-  document.addEventListener('keydown',e=>{if(bye.hidden)return;if(e.key==='Escape')hide();if(e.key!=='Enter'&&e.key!=='Tab')e.stopImmediatePropagation()},true)})();
+    if(d.hl){L=d.hl;draw();H.querySelector(`[data-hl="${L}"]`).focus({preventScroll:true})}else if(d.hs)go(d.hs,d.ht);else if(d.hv==='back')shut();else if(d.hv==='find'){shut();$('gsb').click()}},true);
+  document.addEventListener('keydown',e=>{if(H.hidden)return;if(e.key==='Escape')shut();if(!['Enter','Tab',' '].includes(e.key))e.stopImmediatePropagation()},true)})();
 addEventListener('popstate',()=>{if(!$('sheet').classList.contains('on'))return;if(XB.length){const [id,s]=XB.pop();cur=BY[id];seq=s;drawD();jumpTop()}else closeD()});
 /* keyboard: player, flashcards, quiz */
 let kSp=false;
@@ -1482,7 +1471,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='81';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='82';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
