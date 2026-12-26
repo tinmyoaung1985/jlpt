@@ -1351,6 +1351,7 @@ let v0=false;try{v0=localStorage.getItem('jlptg-furi')==='1'}catch(e){}if(v0)set
 html.prem header{background:linear-gradient(140deg,color-mix(in srgb,var(--hd) 82%,#fff),var(--hd) 45%,color-mix(in srgb,var(--hd) 68%,#000));box-shadow:0 12px 30px -16px color-mix(in srgb,var(--hd) 85%,#000)}
 html.prem .shd{background:linear-gradient(140deg,color-mix(in srgb,var(--c) 84%,#fff),var(--c) 50%,color-mix(in srgb,var(--c) 70%,#000));box-shadow:0 10px 26px -16px rgba(0,0,0,.55)}
 html.prem .secs,html.prem #hdc,html.prem #gsb,html.prem #fub,html.prem #fzb,html.prem #thb{background:rgba(255,255,255,.13);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+html.prem #fub[aria-pressed=true],html.prem #fzb[aria-expanded=true]{background:#fff;color:var(--hd);box-shadow:0 4px 14px -6px rgba(0,0,0,.45)}#fub b{font-size:16px;font-weight:700}.toprow #fzb{align-items:center}
 html.prem .secs button[aria-pressed=true],html.prem .lv button[aria-pressed=true]{box-shadow:0 4px 14px -6px rgba(0,0,0,.45)}
 html.prem .prog i{background:linear-gradient(90deg,#ffe08a,#ffb84d)}
 html.prem :is(.grp,.sec,.card,.qs,.fb,.qstat div,.rec .rtop div,.goal,.rsec,.hl2,.secres,.grade div,.chart,.psl button,.qbtn.alt,.fx,.opt,.acts button){box-shadow:var(--sh);border-color:color-mix(in srgb,var(--line) 75%,transparent)}
@@ -1435,7 +1436,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='74';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='75';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
