@@ -149,6 +149,11 @@ main{max-width:760px;margin:0 auto;padding:12px 12px calc(env(safe-area-inset-bo
 .it .kk{flex:0 0 auto;font:700 34px/1.2 "Noto Sans JP",sans-serif;min-width:1.2em;text-align:center}
 .it .kr{display:block;font-family:"Noto Sans JP",sans-serif;font-size:13px;color:var(--mut);line-height:1.6}
 .kbig{font:700 96px/1.15 "Noto Sans JP",sans-serif;text-align:center;margin:6px 0 0}
+.kso{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:120px}.ksv{width:min(230px,64vw);height:auto;aspect-ratio:1;touch-action:manipulation;cursor:pointer}
+.kgr{fill:none;stroke:var(--line);stroke-width:.7}.kgr path{stroke-dasharray:3 3}.kgr rect{fill:var(--card)}
+.kgh,.kst{fill:none;stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round}.kgh{stroke:color-mix(in srgb,var(--mut) 24%,transparent)}.kst{stroke:var(--ink)}.kst .now{stroke:var(--acc)}
+.ksn{font:700 7px sans-serif;fill:var(--mut)}.ksn .now{fill:var(--acct)}
+.ksb{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}.ksb button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;min-height:44px;min-width:44px;padding:0 14px;font-size:14px;font-weight:600}.ksb button:disabled{opacity:.35}.ksb .ksp{background:var(--c);border-color:var(--c);color:#fff}.ksb button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.ksc{min-width:58px;font-size:14px;font-weight:600;white-space:nowrap}
 .kmeta{text-align:center;color:var(--mut);font-size:13px}
 .krd{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:6px 12px;font-family:"Noto Sans JP",sans-serif;font-size:18px;align-items:baseline}
 .krd span{font:500 14.5px/1.6 "Noto Sans Myanmar",sans-serif;color:var(--ink);opacity:.85;text-align:right}.krd b{overflow-wrap:break-word;word-break:keep-all}.dbody .krd{grid-template-columns:minmax(0,1fr);gap:0}.dbody .krd span{text-align:start;margin-bottom:8px}.chip small{font-family:"Noto Sans Myanmar",sans-serif}
@@ -638,7 +643,7 @@ function list(){
 let cur=null,seq=[];
 function openD(id,s){cur=BY[id];if(!cur)return;seq=s||pool(cur.sec).map(x=>x.id);if(!seq.includes(id))seq=[id];drawD();$('sheet').classList.add('on');$('sheet').scrollTop=0;document.body.style.overflow='hidden';try{history.pushState({d:1},'')}catch(e){}}
 const XB=[];
-function closeD(){XB.length=0;if(typeof P!=='undefined'&&P._ret){P._ret=false;P.full=true;setTimeout(()=>P.draw(),0)}const was=cur&&cur.id;$('sheet').classList.remove('on');document.body.style.overflow='';const y=scrollY;render();scrollTo(0,y);if(was){const b=document.querySelector(`#lst .it[data-id="${was}"]`);if(b){const g=b.closest('.grp');if(g&&!g.classList.contains('open')){g.classList.add('open');S.open[g.dataset.k]=true}const r=b.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-140)b.scrollIntoView({block:'center'});b.classList.add('flash')}}setTimeout(savePos,50)}
+function closeD(){KSO.stop();XB.length=0;if(typeof P!=='undefined'&&P._ret){P._ret=false;P.full=true;setTimeout(()=>P.draw(),0)}const was=cur&&cur.id;$('sheet').classList.remove('on');document.body.style.overflow='';const y=scrollY;render();scrollTo(0,y);if(was){const b=document.querySelector(`#lst .it[data-id="${was}"]`);if(b){const g=b.closest('.grp');if(g&&!g.classList.contains('open')){g.classList.add('open');S.open[g.dataset.k]=true}const r=b.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-140)b.scrollIntoView({block:'center'});b.classList.add('flash')}}setTimeout(savePos,50)}
 const linkify=(h,lv)=>h.replace(/(N[1-5]\s*)?#(\d+)/g,(m,p,n)=>{const L=p?p.trim():lv;return BY[L+'-'+n]?`<span class="xr" data-id="${L}-${n}">${L} #${n}</span>`:m});
 let SYNI=null,SYNP=null,SYNP2=null;const synCore=(m,n)=>String(m||'').replace(/[（(][^)）]*[)）]/g,'').split(/[／/၊;、]/).map(x=>x.replace(/^[～〜\s]+|\s+$/g,'').replace(/\s+/g,'')).filter(x=>x.length>=n);
 function SYN(o){if(!SYNI){SYNI={};VA.forEach(x=>synCore(x.m,6).forEach(c=>(SYNI[c]=SYNI[c]||[]).push(x)))}
@@ -671,14 +676,37 @@ function RXP(t){RX(t);const out=[];let i=0;while(i<t.length){let hit=null;for(le
 function RLS(o){const L=[...SYN(o),...ANT(o),...REL(o)],hs=new Set(L.map(x=>x.h.replace(/な$/,''))),ids=new Set([o.id,...L.map(x=>x.id)]);
   return (o.rel||[]).filter(r=>!hs.has(r[0].replace(/な$/,''))).map(r=>[r[0],r[1],RX(r[0])]).filter(r=>{if(!r[2])return true;if(ids.has(r[2].id))return false;ids.add(r[2].id);return true})}
 const relSec=(t,L)=>L.length?`<div class="sec"><h3>${t}</h3>${L.map(x=>`<button class="rel xr syn" data-id="${x.id}"><b>${esc(x.h)}${x.k?`<small>${esc(x.y)}</small>`:''}</b><span><em class="vno">${vno(x)}</em> ${esc(x.m)}</span></button>`).join('')}</div>`:'';
-function drawD(){drawD0();addSay()}
+function drawD(){drawD0();addSay();KSO.show(cur&&cur.sec==='kan'?cur:null)}
+/* stroke order animation (KanjiVG data, loaded per level on first use) */
+const KSO=(()=>{const D={},NS='http://www.w3.org/2000/svg';let run=0,P=[],T=[],at=0,play=false,slow=false,num=true,box=null,o=null;
+  const load=l=>D[l]||(D[l]=fetch('strokes_'+l.toLowerCase()+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete D[l];throw e}));
+  const ui=()=>{if(!box)return;const c=box.querySelector('.ksc');if(c)c.textContent=at+' / '+P.length;const b=box.querySelector('[data-ks=play]');if(b)b.innerHTML=play?'■ ရပ်မယ်':'▶ ရေးပြမယ်';
+    const g=(k,v)=>{const e=box.querySelector(`[data-ks=${k}]`);if(e)e.disabled=v};g('prev',at<=0);g('next',at>=P.length);
+    box.querySelectorAll('[data-ks=slow],[data-ks=num]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.ks==='slow'?slow:num))};
+  const put=()=>{P.forEach((p,i)=>{p.style.visibility=i<at?'visible':'hidden';p.style.strokeDasharray='none';p.style.strokeDashoffset=0;p.classList.toggle('now',i===at-1&&at<P.length)});T.forEach((t,i)=>{t.style.display=num&&i<at?'':'none';t.classList.toggle('now',i===at-1&&at<P.length)});ui()};
+  /* draw stroke number at+1, then resolve */
+  const one=id=>new Promise(res=>{const p=P[at],t=T[at];if(!p)return res(false);const L=p.getTotalLength()+1,ms=Math.max(260,Math.min(900,L*9))*(slow?2.2:1);let t0=0;at++;put();p.classList.add('now');if(T[at-1])T[at-1].classList.add('now');p.style.strokeDasharray=L+' '+L;p.style.strokeDashoffset=L;
+    const f=n=>{if(id!==run)return res(false);if(!t0)t0=n;const k=Math.min(1,(n-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;p.style.strokeDashoffset=L*(1-e);k<1?requestAnimationFrame(f):res(true)};requestAnimationFrame(f)});
+  const wait=(ms,id)=>new Promise(r=>setTimeout(()=>r(id===run),ms));
+  const go=async()=>{const id=++run;if(at>=P.length)at=0;put();play=true;ui();if(!await wait(250,id))return;while(at<P.length){if(!await one(id))return;if(!await wait(slow?420:170,id))return}play=false;put()};
+  const halt=()=>{run++;play=false;put()};
+  const show=async x=>{run++;play=false;P=[];T=[];at=0;o=x;box=x?$('kso'):null;if(!x)return;const b=box;let d;try{d=(await load(x.kl))[x.k]}catch(e){return}if(!d||b!==box||!b.isConnected)return;
+    const ps=d[0].split('|'),ns=d[1].split(',').map(v=>v.split(' '));
+    b.innerHTML=`<svg class="ksv" viewBox="0 0 109 109" role="img" aria-label="${esc(x.k)} ရေးပုံအစဉ် ${ps.length} ချက်"><g class="kgr"><rect x="1" y="1" width="107" height="107" rx="5"/><path d="M54.5 1V108M1 54.5H108"/></g><g class="kgh">${ps.map(p=>`<path d="${p}"/>`).join('')}</g><g class="kst">${ps.map(p=>`<path d="${p}"/>`).join('')}</g><g class="ksn">${ns.map(([a,c],i)=>`<text x="${a}" y="${c}">${i+1}</text>`).join('')}</g></svg>
+    <div class="ksb"><button data-ks="prev" aria-label="ရှေ့တစ်ချက် ပြန်ဆုတ်မယ်">‹</button><span class="ksc"></span><button data-ks="next" aria-label="နောက်တစ်ချက် ရေးမယ်">›</button><button data-ks="play" class="ksp"></button></div><div class="ksb"><button data-ks="slow">ဖြည်းဖြည်း</button><button data-ks="num">နံပါတ်</button></div>`;
+    P=[...b.querySelectorAll('.kst path')];T=[...b.querySelectorAll('.ksn text')];
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches){at=P.length;put()}else go()};
+  document.addEventListener('click',e=>{const t=e.target.closest('[data-ks]');if(!t){if(e.target.closest('.ksv')&&P.length)play?halt():go();return}e.stopPropagation();const k=t.dataset.ks;
+    if(k==='play')play?halt():go();else if(k==='prev'){run++;play=false;at=Math.max(0,at-1);put()}else if(k==='next'){run++;play=false;const id=run;put();one(id).then(ok=>{if(ok)ui()})}
+    else if(k==='slow'){slow=!slow;ui()}else{num=!num;T.forEach((x,i)=>x.style.display=num&&i<at?'':'none');ui()}},true);
+  return {show,stop:()=>{run++;play=false}}})();
 function drawD0(){
   const o=cur,i=seq.indexOf(o.id),sh=$('sheet'),isV=o.sec==='voc';
   if(o.sec==='kan'){sh.style.setProperty('--c','var(--kan)');const secK=(cls,t,v)=>v?`<div class="sec ${cls}"><h3>${t}</h3><div class="v">${v}</div></div>`:'';
     const acts=`<div class="acts"><button id="lb" class="${M.learned[o.id]?'on':''}">${M.learned[o.id]?'✓ မှတ်မိပြီ':'မှတ်မိပြီလို့ မှတ်မယ်'}</button><button id="sb" class="${M.star[o.id]?'son':''}">${M.star[o.id]?'★ သိမ်းထားပြီ':'☆ သိမ်းမယ်'}</button></div><div class="fcount">${i+1} / ${seq.length}</div>`;
     const top=`<div class="shd"><button id="bk" aria-label="နောက်သို့">←</button><div class="gt">${o.kl} 漢字 · ${esc(o.m)}</div><button id="pv" aria-label="ယခင်" ${i<=0?'disabled':''}>‹</button><button id="nx" aria-label="နောက်" ${i>=seq.length-1?'disabled':''}>›</button><button data-home="1" aria-label="ပင်မစာမျက်နှာ (Home) ကို သွားမယ်">✕</button></div>`;
     const same=[...new Set(o.on)].flatMap(r=>KD[o.kl].filter(x=>x!==o&&x.on.includes(r))).filter((x,j,a)=>a.indexOf(x)===j).slice(0,16);
-    sh.innerHTML=top+`<div class="dbody"><div class="vk"><div class="kbig">${esc(o.k)}</div><div class="kmeta">${o.st} ချက် · ${o.kl}${o.bl==='name'?' · 人名用 (နာမည်သုံး)':''}</div></div>
+    sh.innerHTML=top+`<div class="dbody"><div class="vk"><div class="kso" id="kso"><div class="kbig">${esc(o.k)}</div></div><div class="kmeta">${o.st} ချက် · ${o.kl}${o.bl==='name'?' · 人名用 (နာမည်သုံး)':''}</div></div>
     ${secK('mean','အဓိပ္ပါယ်',esc(o.m))}
     <div class="sec"><h3>ဖတ်သံ</h3><div class="krd">${o.on.length?`<b>${rdH(o,o.on)}</b><span>音読み (တရုတ်ဖတ်သံ)</span>`:''}${o.kun.length?`<b>${rdH(o,o.kun)}</b><span>訓読み (ဂျပန်ဖတ်သံ)</span>`:''}</div>${o.vr.length&&o.vr.length<o.on.length+o.kun.length?'<div class="my" style="font-size:12.5px;margin-top:6px">မှိန်နေတဲ့ ဖတ်သံ = အသုံးနည်း (JLPT မှာ သိပ်မထွက်)</div>':''}</div>
     ${o.ex.length?`<div class="sec"><h3>ပေါင်းစပ်စကားလုံးများ</h3>${o.ex.map(e=>{const w=e[3]&&BY[e[3]];return `<${w?'button class="kex chip0" data-id="'+e[3]+'"':'div class="kex"'}><span class="say sm" data-say="${esc(e[1])}" role="button" aria-label="အသံဖွင့်">🔊</span><b>${esc(e[0])}<small>${esc(e[1])}</small></b><span>${esc(e[2])}</span>${w?`<em class="lvb">${w.vl}</em>`:''}</${w?'button':'div'}>`}).join('')}</div>`:''}
@@ -1102,7 +1130,7 @@ function renderRec(){
   <div class="lgd"><span><i class="a"></i>မှတ်မိပြီ</span><span><i class="c"></i>လေ့ကျင့်ဖူးပြီ</span></div>
   ${hist.length?`<h3 class="qh3">模擬テスト ရလဒ်</h3><div class="hl2">${hist.map(h=>{const r=h.s/h.n,g=r>=.67?'A':r>=.34?'B':'C';return `<div class="hr"><span>${h.d.slice(5).replace('-','/')}</span><b>${esc(h.t)}</b><span>${h.s}/${h.n}</span><em class="${g}">${g}</em></div>`}).join('')}</div>`:''}
   <p class="note">ဖြေတိုင်း မှတ်တမ်းထဲ အလိုအလျောက် ဝင်ပါတယ်။ မှန်ရင် ၁၊ ၃၊ ၇၊ ၁၄၊ ၃၀ ရက်ခြားပြီး ပြန်မေးပါမယ်။ ဒီဖုန်း browser ထဲမှာပဲ သိမ်းထားလို့ ဖုန်းပြောင်းရင် မပါသွားပါ။</p>
-  <details style="margin-top:18px;font-size:11px;color:var(--mut);line-height:1.5"><summary style="cursor:pointer;min-height:32px">ⓘ Credits</summary>漢字 — KANJIDIC (EDRDG, CC BY-SA) · N2〜N5 語彙・N4/N5 漢字 — Jonathan Waller (tanos.co.uk, CC BY), stephenmk/yomichan-jlpt-vocab (CC BY-SA 4.0) · davidluzgouveia/kanji-data · 非公式の学習アプリ</details></div>`}
+  <details style="margin-top:18px;font-size:11px;color:var(--mut);line-height:1.5"><summary style="cursor:pointer;min-height:32px">ⓘ Credits</summary>漢字 — KANJIDIC (EDRDG, CC BY-SA) · 筆順 — KanjiVG © Ulrich Apel (kanjivg.tagaini.net, CC BY-SA 3.0 creativecommons.org/licenses/by-sa/3.0/、座標を丸めて使用) · N2〜N5 語彙・N4/N5 漢字 — Jonathan Waller (tanos.co.uk, CC BY), stephenmk/yomichan-jlpt-vocab (CC BY-SA 4.0) · davidluzgouveia/kanji-data · 非公式の学習アプリ</details></div>`}
 
 function results(){
   const L=QZ.list,ok=L.filter(x=>x.pick===x.ans).length,min=Math.round((Date.now()-QZ.t0)/60000);
@@ -1338,7 +1366,7 @@ B.addEventListener('click',e=>{e.stopPropagation();set(!H.classList.contains('mi
 (function(){
 let FD=null,loading=null,on=false;
 const isK=c=>/[一-鿿々〆ヶ]/.test(c),isR=c=>/[\u4e00-\u9fff]/.test(c),isH=c=>/[ぁ-ゟ]/.test(c);
-const SKIP='script,style,textarea,input,ruby,rt,header,nav,.fhd,.gt,.shd,.rel b,.kr,.vk,.kk,.kex b,.kq,.ul,[data-opt],.opt,.fc,.chip0,[data-nf],.kbig,#fzp,.say,.nofu';
+const SKIP='script,style,textarea,input,ruby,rt,header,nav,.fhd,.gt,.shd,.rel b,.kr,.vk,.kk,.kex b,.kq,.ul,[data-opt],.opt,.fc,.chip0,[data-nf],.kbig,.kso,#fzp,.say,.nofu';
 function conv(t){const L=FD.L,F=FD.F;let o='',i=0,n=t.length,ch=false;
  while(i<n){const c=t[i];if(!isK(c)){o+=esc1(c);i++;continue}
   let hit=null;for(let l=Math.min(10,n-i);l>=1;l--){const sfx=t.substr(i,l),e=L[sfx];if(e&&(!e[1]||!isK(t[i+l]||''))){if(l===1&&!e[1]&&(isR(t[i-1]||'')||isR(t[i+1]||''))&&F[c])break;hit=[sfx,e[0]];break}}
@@ -1451,7 +1479,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='77';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='78';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
