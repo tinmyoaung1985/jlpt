@@ -1,4 +1,4 @@
-const C='jlpt-v79';
+const C='jlpt-v80';
 const SC='jlpt-strokes-1',SF=['n5','n4','n3','n2','n1'].map(l=>'strokes_'+l+'.json');
 const FILES=['./','index.html','data.json','quiz.json','furi.json','kanji.json','vocab.json','vocab_n2.json','vocab_n3.json','vocab_n4.json','vocab_n5.json','silence.mp3','manifest.json','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).catch(()=>{}))});
