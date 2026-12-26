@@ -457,7 +457,7 @@ body:has(#plb:not([hidden])) main{padding-bottom:150px}body.plon main{padding-bo
 {
 const LV=['N1','N2','N3','N4','N5'],POS={n:'နာမ်',v:'ကြိယာ',a:'နာမဝိသေသန',d:'ကြိယာဝိသေသန',c:'သမ္ဗန္ဓ',r:'ရှေ့ထား'};
 const GN={topic:'အကြောင်းအရာတူ',confuse:'သတိ · မှားတတ်သော',same:'အဓိပ္ပာယ်တူ',sound:'သတိ · အသံဆင်ပြီး မှားနိုင်'};
-let G=null,GA=[],BY={},V=null,VD=null,VA=[],Q=null,QZ=null,KD={N1:[],N2:[],N3:[],N4:[],N5:[]},KC={},KSRC='';
+let G=null,GA=[],BY={},V=null,VD=null,VA=[],Q=null,QZ=null,KD={N1:[],N2:[],N3:[],N4:[],N5:[]},KC={},KSRC='',KALT={};
 let S={sec:'gram',lv:'N1',vlv:'N1',view:{gram:'list',voc:'list',kan:'list'},q:{gram:'',voc:'',kan:''},f:'all',open:{},klv:'N3',vmode:'topic',hideM:false,fset:'todo',hideTr:false};
 let M={learned:{},star:{},srs:{},wrong:{},log:{},hist:[],goal:30};
 try{const x=JSON.parse(localStorage.getItem('jlptg-v1')||'null');if(x){M.learned=x.learned||{};M.star=x.star||{};M.srs=x.srs||{};M.wrong=x.wrong||{};M.log=x.log||{};M.hist=x.hist||[];M.goal=x.goal||30;M.n1o=x.n1open;M.dd1=x.dedup1;M.dd2=x.dedup2;M.dd3=x.dedup3;M.dd4=x.dedup4;M.dd5=x.dedup5;M.dd6=x.dedup6;M.dd7=x.dedup7;M.dd8=x.dedup8;M.dd9=x.dedup9;M.dd10=x.dedup10;M.dd11=x.dedup11;M.dd12=x.dedup12;M.dd13=x.dedup13;M.dd14=x.dedup14;M.dd15=x.dedup15;M.dd16=x.dedup16;M.dd17=x.dedup17;M.dd18=x.dedup18;M.dd19=x.dedup19;M.dd20=x.dedup20;M.dd21=x.dedup21;M.dd22=x.dedup22||x.dedup21;M.dd23=x.dedup23||x.dedup21;M.dd24=x.dedup24;M.dd25=x.dedup25;M.dd26=x.dedup26;M.dd27=x.dedup27;M.dd28=x.dedup28;M.dd29=x.dedup29;M.dd30=x.dedup30;if(x.lv)S.lv=x.lv;if(x.sec)S.sec=x.sec;if(x.vmode&&x.tp1&&x.vmode!=='same')S.vmode=x.vmode;if(x.vlv)S.vlv=x.vlv;if(x.klv)S.klv=x.klv;if(!x.n3full){for(const o of [M.srs,M.wrong,M.learned,M.star])for(const k in o)if(k.startsWith('V3-'))delete o[k]}if(!x.n2full){for(const o of [M.srs,M.wrong,M.learned,M.star])for(const k in o)if(k.startsWith('V2-'))delete o[k]}}}catch(e){}
@@ -490,7 +490,7 @@ Promise.all(['data.json','quiz.json','vocab.json','vocab_n2.json','vocab_n3.json
     X.w.forEach((w,i)=>{const o={sec:'voc',vl,id:pre+i,i,k:w[0],y:w[1],h:w[0]||w[1],m:w[2],u:w[3],rel:w[4],pos:w[5],rd:X.rd[i]||[],grp:[],ex:w[6]||null,low:LOW.has(i)};
       o.s=[w[0],w[1],w[2],...w[4].flat()].join(' ').toLowerCase();X.arr.push(o);VA.push(o);BY[o.id]=o;X.head[o.h]=o.id});
     X.g.forEach(([gid,gname,list])=>list.forEach(([nm,ids],gi)=>ids.forEach(i=>X.arr[i]&&X.arr[i].grp.push({gid,nm,ids:ids.map(j=>X.arr[j]),key:gid+gi}))));X.arr.forEach(o=>{const t=o.grp.find(g=>g.gid==='topic');o.tn=t?t.nm.replace(/\s*\(.*$/,''):''})}
-  KSRC=kj.src;kj.k.forEach(([k,kl,m,on,kun,st,fr,ex,vr,bl])=>{const o={sec:'kan',kl,id:'K-'+k,k,h:k,m,on,kun,st,fr,ex,vr:vr||[],bl:bl||''};
+  KSRC=kj.src;KALT=kj.alt||{};kj.k.forEach(([k,kl,m,on,kun,st,fr,ex,vr,bl])=>{const o={sec:'kan',kl,id:'K-'+k,k,h:k,m,on,kun,st,fr,ex,vr:vr||[],bl:bl||''};
     o.s=[k,m,...on,...kun,...ex.map(e=>e[0]+' '+e[1]+' '+e[2])].join(' ').toLowerCase();KD[kl].push(o);KC[k]=o;BY[o.id]=o});
   for(const l in KD)KD[l].sort((a,b)=>a.fr-b.fr);
   V=VD[S.vlv]||VD.N1;
@@ -851,7 +851,7 @@ const I={
   iikae:['＿＿の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。','အဓိပ္ပါယ် အနီးစပ်ဆုံး စကားလုံးကို ရွေးပါ'],
   yoho:['次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。','ဒီစကားလုံးကို မှန်မှန်ကန်ကန် သုံးထားတဲ့ စာကြောင်းကို ရွေးပါ'],
   kword:['＿＿の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。','ကန်ဂျီစကားလုံးရဲ့ ဖတ်သံ မှန်ကို ရွေးပါ'],
-  khyo:['□に入る漢字として最もよいものを、1・2・3・4から一つ選びなさい。','ဖတ်သံနဲ့ အဓိပ္ပါယ်ကို ကြည့်ပြီး □ ထဲ ဝင်မယ့် ကန်ဂျီကို ရွေးပါ'],
+  khyo:['□に入る漢字として最もよいものを、1・2・3・4から一つ選びなさい。','□ ထဲ ထည့်ရင် စကားလုံးမှန် ဖြစ်မယ့် ကန်ဂျီကို ရွေးပါ'],
   kyomi:['この漢字の読み方として正しいものを、1・2・3・4から一つ選びなさい。','ဒီကန်ဂျီရဲ့ ဖတ်သံ (音/訓) မှန်ကို ရွေးပါ'],
   kimi:['この漢字の意味として最もよいものを選びなさい。','ဒီကန်ဂျီရဲ့ မြန်မာ အဓိပ္ပါယ်ကို ရွေးပါ'],
   hyo:['＿＿の言葉を漢字で書くとき、最もよいものを、1・2・3・4から一つ選びなさい。','ဟိရဂနာနဲ့ရေးထားတဲ့ စကားလုံးကို ကန်ဂျီ မှန်မှန် ရေးထားတာ ရွေးပါ'],
@@ -884,14 +884,14 @@ const uname=(u,vl=S.vlv)=>true?(['','あ行','か行','さ行','た行','な行'
 const B={
   yomi(id){const o=BY[id];return mkq({t:'yomi',id,body:`<div class="qs big"><span class="ul">${esc(o.k)}</span></div>`,opts:[o.y,...shuf(o.rd).slice(0,3)],note:`${esc(o.k)}（${esc(o.y)}）= ${esc(o.m)}`})},
   imi(id){const o=BY[id],ex=new Set([id]);const d=samePos(o,ex).filter(x=>x.m!==o.m).slice(0,3);
-    return mkq({t:'imi',id,my:1,body:`<div class="qs big">${esc(o.h)}${o.k?`<small class="jpf">${esc(o.y)}</small>`:''}</div>`,opts:[o.m,...d.map(x=>x.m)],om:[o.h,...d.map(x=>x.h)],note:''})},
+    return mkq({t:'imi',id,my:1,body:`<div class="qs big"><span class="kq0">${esc(o.h)}</span></div>`,fillB:`<div class="qs big">${esc(o.h)}${o.k?`<small class="jpf">${esc(o.y)}</small>`:''}</div>`,opts:[o.m,...d.map(x=>x.m)],om:[o.h,...d.map(x=>x.h)],note:''})},
   kon(id){const o=BY[id],g=o.grp.find(x=>x.gid==='confuse');let mates=g?g.ids.filter(x=>x&&x.id!==id&&x.h!==o.h):[];
     mates=shuf(mates).slice(0,3);const ex=new Set([id,...mates.map(x=>x.id)]);mates=[...mates,...samePos(o,ex)].slice(0,3);
     return mkq({t:'kon',id,body:`<div class="qs mym">${esc(o.m)}<small>${POS[o.pos]||''}</small></div>`,opts:[o.h,...mates.map(x=>x.h)],om:[o.m,...mates.map(x=>x.m)],note:''})},
   doon(id){const o=BY[id],g=o.grp.find(x=>x.gid==='sound');let mates=g?g.ids.filter(x=>x&&x.id!==id&&x.k&&x.k!==o.k):[];
     mates=shuf(mates).slice(0,3);const ex=new Set([id,...mates.map(x=>x.id)]);
     if(mates.length<3)mates=[...mates,...shuf(VD[o.vl].arr.filter(x=>x.k&&!ex.has(x.id)&&x.y.slice(0,2)===o.y.slice(0,2))),...samePos(o,ex).filter(x=>x.k)].slice(0,3);
-    return mkq({t:'doon',id,body:`<div class="qs mym">${esc(o.m)}<small>${esc(o.y)}</small></div>`,opts:[o.k,...mates.map(x=>x.k)],om:[o.y,...mates.map(x=>x.y)],note:''})},
+    return mkq({t:'doon',id,body:`<div class="qs mym">${esc(o.m)}</div>`,fillB:`<div class="qs mym">${esc(o.m)}<small>${esc(o.y)}</small></div>`,opts:[o.k,...mates.map(x=>x.k)],om:[o.y,...mates.map(x=>x.y)],note:''})},
   iikae(id){const o=BY[id],g=o.grp.find(x=>x.gid==='same');const mates=g.ids.filter(x=>x&&x.id!==id);const a=shuf(mates)[0];
     const ex=new Set(g.ids.filter(Boolean).map(x=>x.id));const d=samePos(o,ex).slice(0,3);
     return mkq({t:'iikae',id,body:`<div class="qs big"><span class="ul">${esc(o.h)}</span></div>`,opts:[a.h,...d.map(x=>x.h)],om:[a.m,...d.map(x=>x.m)],note:`${esc(o.h)} = ${esc(o.m)}`})},
@@ -915,12 +915,13 @@ const B={
     const hk=s=>s.replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96));
     for(const on of o.on){const h=on.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));if(c[1].includes(h))for(const x of shuf(KD[o.kl]).slice(0,40))for(const r of x.on){const rh=r.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));if(rh!==h)add(c[1].replace(h,rh))}}
     for(const v of kanaMut(c[1]))add(v);
-    return mkq({t:'kword',id,body:`<div class="qs big"><span class="ul">${esc(c[0])}</span><small>${esc(c[2])}</small></div>`,opts:[c[1],...d],note:`${esc(c[0])}（${esc(c[1])}）= ${esc(c[2])}`})},
-  khyo(id){const o=BY[id],c=shuf(o.ex.filter(e=>e[0].length>1))[0]||o.ex[0];const words=new Set(VA.map(x=>x.k));
-    const cand=[...new Set(o.on.flatMap(r=>Object.values(KC).filter(x=>x!==o&&x.on.includes(r))))].filter(x=>!words.has(c[0].replace(o.k,x.k)));
+    return mkq({t:'kword',id,body:`<div class="qs big"><span class="ul">${esc(c[0])}</span></div>`,opts:[c[1],...d],note:`${esc(c[0])}（${esc(c[1])}）= ${esc(c[2])}`})},
+  khyo(id){const o=BY[id],kc=w=>(w.match(/[一-鿿]/g)||[]).length,c=shuf(o.ex.filter(e=>kc(e[0])>1))[0]||shuf(o.ex.filter(e=>e[0].length>1))[0]||o.ex[0],bad=new Set(KALT[c[0].replace(o.k,'□')]||'');
+    const cand=[...new Set(o.on.flatMap(r=>Object.values(KC).filter(x=>x!==o&&x.on.includes(r))))].filter(x=>!bad.has(x.k));
     const d=[...shuf(cand.filter(x=>x.kl===o.kl)),...shuf(cand)].filter((x,j,a)=>a.indexOf(x)===j).slice(0,3);
-    if(d.length<3)d.push(...shuf(KD[o.kl].filter(x=>x!==o&&!d.includes(x)&&Math.abs(x.st-o.st)<=1)).slice(0,3-d.length));
-    const sent=f=>`<div class="qs big">${esc(c[0]).replace(esc(o.k),f?`<span class="ul">${esc(o.k)}</span>`:'<span class="ul">□</span>')}<small>${esc(c[1])} · ${esc(c[2])}</small></div>`;
+    if(d.length<3)d.push(...shuf(KD[o.kl].filter(x=>x!==o&&!d.includes(x)&&!bad.has(x.k)&&Math.abs(x.st-o.st)<=3)).slice(0,3-d.length));
+    if(d.length<3)d.push(...shuf(Object.values(KC).filter(x=>x!==o&&!d.includes(x)&&!bad.has(x.k)&&x.bl!=='name')).slice(0,3-d.length));
+    const sent=f=>`<div class="qs big">${esc(c[0]).replace(esc(o.k),f?`<span class="ul">${esc(o.k)}</span>`:'<span class="ul">□</span>')}${f?`<small>${esc(c[1])} · ${esc(c[2])}</small>`:''}</div>`;
     return mkq({t:'khyo',id,body:sent(0),fillB:sent(1),opts:[o.k,...d.map(x=>x.k)],om:[o.m,...d.map(x=>x.m)],note:`${esc(c[0])}（${esc(c[1])}）`})},
   hyo(it){const id=V.head[it.w]||null,m=it.s.match(/^(.*?)〔(.*?)〕(.*)$/);
     const sent=f=>`<div class="qs">${esc(m[1])}<span class="ul">${f?esc(it.o[0]):esc(m[2])}</span>${esc(m[3])}</div>`;
@@ -958,7 +959,7 @@ function kanaMut(r){const out=new Set(),D='かがきぎくぐけげこごさざ�
   out.add(r.replace(/([おこそとのほもよろごぞどぼぽょ])う/,'$1'));out.add(r.replace(/([おこそとのほもよろごぞどぼぽょ])(?!う)/,'$1う'));
   out.add(r.replace(/っ/,''));out.add(r.replace(/^(.)([かきくけこさしすせそたちつてとぱぴぷぺぽ])/,'$1っ$2'));out.add(r.replace(/ん/,''));
   out.delete(r);return shuf([...out].filter(x=>x.length>1))}
-const KCAND={kyomi:o=>o.on.length+o.kun.length>0,kimi:()=>true,kword:o=>o.ex.some(e=>/^[ぁ-ゖー]+$/.test(e[1])),khyo:o=>o.ex.length&&o.on.length};
+const KCAND={kyomi:o=>o.on.length+o.kun.length>0,kimi:()=>true,kword:o=>o.ex.some(e=>/^[ぁ-ゖー]+$/.test(e[1])),khyo:o=>o.ex.some(e=>e[0].length>1)&&o.on.length};
 const kids=t=>KD[S.klv].filter(o=>o.bl!=='name').filter(KCAND[t]).map(o=>o.id);
 const CAND={
   yomi:()=>vids(o=>o.rd.length>=3),
@@ -1110,7 +1111,7 @@ function renderQuiz(){
   const optCls=my?'opt ymo':'opt';
   m.innerHTML=`<div class="qz" style="--c:${c}"><div class="qtop"><span>${QZ.mock?'模擬テスト · ':''}${T[x.t]}${x.num?` · (${x.num})`:''}</span><span>${QZ.i+1} / ${L.length}</span></div>
   <div class="qbar"><i style="width:${QZ.i/L.length*100}%"></i></div>
-  <div class="inst">${it[0]}<small>${it[1]}</small></div>${body}
+  <div class="inst">${it[0]}<small>${it[1]}</small></div>${done?body:`<div class="nofu">${body}</div>`}
   <div class="opts">${x.opts.map((a,i)=>`<button class="${optCls}${done&&i===x.ans?' ok':''}${done&&i===x.pick&&!isOk?' ng':''}" data-opt="${i}" ${done?'disabled':''} ${x.small?'style="font-size:15px"':''}><i>${i+1}</i><span>${esc(a)}${done&&x.om&&x.om[i]?`<em>${esc(x.om[i])}</em>`:''}</span></button>`).join('')}</div>
   ${done?`<div class="fb"><div class="r ${isOk?'y':'n'}">${isOk?'✓ မှန်ပါတယ်':'✗ မှားသွားတယ် — အဖြေ: '+(x.ans+1)}</div>
    ${x.tr?`<div class="my">${esc(x.tr)}</div>`:''}${x.note?`<div class="pt">${x.note}</div>`:''}
@@ -1287,7 +1288,7 @@ B.addEventListener('click',e=>{e.stopPropagation();set(!H.classList.contains('mi
 (function(){
 let FD=null,loading=null,on=false;
 const isK=c=>/[一-鿿々〆ヶ]/.test(c),isR=c=>/[\u4e00-\u9fff]/.test(c),isH=c=>/[ぁ-ゟ]/.test(c);
-const SKIP='script,style,textarea,input,ruby,rt,header,nav,.fhd,.gt,.shd,.rel b,.kr,.vk,.kk,.kex b,.kq,.ul,[data-opt],.opt,.fc,.chip0,[data-nf],.kbig,#fzp,.say';
+const SKIP='script,style,textarea,input,ruby,rt,header,nav,.fhd,.gt,.shd,.rel b,.kr,.vk,.kk,.kex b,.kq,.ul,[data-opt],.opt,.fc,.chip0,[data-nf],.kbig,#fzp,.say,.nofu';
 function conv(t){const L=FD.L,F=FD.F;let o='',i=0,n=t.length,ch=false;
  while(i<n){const c=t[i];if(!isK(c)){o+=esc1(c);i++;continue}
   let hit=null;for(let l=Math.min(10,n-i);l>=1;l--){const sfx=t.substr(i,l),e=L[sfx];if(e&&(!e[1]||!isK(t[i+l]||''))){if(l===1&&!e[1]&&(isR(t[i-1]||'')||isR(t[i+1]||''))&&F[c])break;hit=[sfx,e[0]];break}}
@@ -1399,7 +1400,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='71';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='72';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
