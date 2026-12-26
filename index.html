@@ -42,7 +42,14 @@ window.TPAL={
  sakura:{n:'Sakura',j:'桜',ind:'#8c3a5e',red:'#6a4a8c',kan:'#3a6f6a',acc:'#e0708a',bg:['#fbf4f6','#171216'],card:['#ffffff','#221a20'],line:['#efdde3','#3a2c35']},
  ocean:{n:'Ocean',j:'海',ind:'#0f4c75',red:'#3d4f8f',kan:'#11706a',acc:'#f08a4b',bg:['#eef4f8','#0d1419'],card:['#ffffff','#17212a'],line:['#d6e3ec','#283846']},
  matcha:{n:'Matcha',j:'抹茶',ind:'#3e5c3a',red:'#7a5a34',kan:'#2c6260',acc:'#c4683f',bg:['#f3f2e8','#121510'],card:['#fffef8','#1c2019'],line:['#e1dfcf','#2f3529']},
- twilight:{n:'Twilight',j:'夕',ind:'#3d2c75',red:'#7a2f62',kan:'#1f5f73',acc:'#ef7b5c',bg:['#f4f2fa','#110f1a'],card:['#ffffff','#1c1928'],line:['#e0dcef','#302b45']}
+ twilight:{n:'Twilight',j:'夕',ind:'#3d2c75',red:'#7a2f62',kan:'#1f5f73',acc:'#ef7b5c',bg:['#f4f2fa','#110f1a'],card:['#ffffff','#1c1928'],line:['#e0dcef','#302b45']},
+ persimmon:{n:'Persimmon',j:'柿',ind:'#9a3412',red:'#86306b',kan:'#3f6212',acc:'#f59e0b',bg:['#fcf5ef','#150d08'],card:['#fffdfa','#211610'],line:['#f0dfd1','#3d2a1f']},
+ vermilion:{n:'Vermilion',j:'朱',ind:'#b3261e',red:'#1f4e79',kan:'#5b4636',acc:'#e8a33d',bg:['#fbf4f2','#140b0a'],card:['#fffefd','#201413'],line:['#f0dcd8','#3c2623']},
+ yamabuki:{n:'Yamabuki',j:'山吹',ind:'#7c5200',red:'#9a3b26',kan:'#4d5d16',acc:'#eab308',bg:['#fbf7ea','#12100a'],card:['#fffef9','#1d1a11'],line:['#ebe2c8','#38321f']},
+ sky:{n:'Sky',j:'空',ind:'#0369a1',red:'#4f46b8',kan:'#0f7a5f',acc:'#f472b6',bg:['#f0f8fd','#07111a'],card:['#ffffff','#101d29'],line:['#d2e6f2','#203547']},
+ wisteria:{n:'Wisteria',j:'藤',ind:'#6550ad',red:'#a23d7c',kan:'#3b6ea5',acc:'#d8a3f0',bg:['#f8f5fd','#110e19'],card:['#ffffff','#1c1828'],line:['#e6dff4','#332c47']},
+ cocoa:{n:'Cocoa',j:'焦茶',ind:'#5b3a29',red:'#7d4a5c',kan:'#4a5a3c',acc:'#d99a6c',bg:['#f7f1ea','#120e0b'],card:['#fffcf8','#1e1814'],line:['#e7dacb','#382e27']},
+ sumi:{n:'Sumi',j:'墨',ind:'#2b2d33',red:'#4a4458',kan:'#3a4a4a',acc:'#e5484d',bg:['#f5f5f5','#0a0a0b'],card:['#ffffff','#161618'],line:['#dedee0','#303034']}
 };
 window.TGET=function(){var t={};try{t=JSON.parse(localStorage.getItem('jlpt-theme')||'{}')||{}}catch(e){}return {mode:t.mode||'auto',pal:TPAL[t.pal]&&!(t.pal==='indigo'&&!t.v2)?t.pal:'sapphire',gcol:t.gcol||'group',fx:t.fx!==false,v2:1}};
 window.TAPPLY=function(t){var r=document.documentElement,p=TPAL[t.pal];
@@ -1444,7 +1451,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='76';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='77';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
