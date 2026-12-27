@@ -1438,7 +1438,7 @@ let FD=null,loading=null,on=false;
 const isK=c=>/[一-鿿々〆ヶ]/.test(c),isR=c=>/[\u4e00-\u9fff]/.test(c),isH=c=>/[ぁ-ゟ]/.test(c);
 const SKIP='script,style,textarea,input,ruby,rt,header,nav,.fhd,.gt,.shd,.rel b,.kr,.vk,.kk,.kex b,.kq,.ul,[data-opt],.opt,.fc,.chip0,[data-nf],.kbig,.kso,#fzp,.say,.nofu';
 /* readings that depend on the words before them: [text before, kanji, reading, text after] */
-const CTX=[[/(窓|ドア)が$/,'開','あ',/^い/],[/、$/,'開','あ',/^いていた/],[/あの$/,'方','かた',/^は/],[/年配の$/,'方','かた',/^/],[/カレーは$/,'辛','から',/^/],[/^|./,'辛','から',/^い物/],[/この$/,'角','かく',/^は直角/],[/^$/,'下','くだ',/^り/],[/(あっと|という)$/,'間','ま',/^/],[/(和室|束)の$/,'間','ま',/^/],[/^|./,'瞬','またた',/^く間/],[/瞬く$/,'間','ま',/^/],[/^|./,'生','なま',/^の魚/],[/紙の$/,'表','おもて',/^/],[/^$/,'金','きん',/^の/]];
+const CTX=[[/(損害|被害|影響|迷惑)を$/,'被','こうむ',/^[っるり]/],[/(窓|ドア)が$/,'開','あ',/^い/],[/、$/,'開','あ',/^いていた/],[/あの$/,'方','かた',/^は/],[/年配の$/,'方','かた',/^/],[/カレーは$/,'辛','から',/^/],[/^|./,'辛','から',/^い物/],[/この$/,'角','かく',/^は直角/],[/^$/,'下','くだ',/^り/],[/(あっと|という)$/,'間','ま',/^/],[/(和室|束)の$/,'間','ま',/^/],[/^|./,'瞬','またた',/^く間/],[/瞬く$/,'間','ま',/^/],[/^|./,'生','なま',/^の魚/],[/紙の$/,'表','おもて',/^/],[/^$/,'金','きん',/^の/]];
 function conv(t){const L=FD.L,F=FD.F;let o='',i=0,n=t.length,ch=false;
  while(i<n){const c=t[i];if(!isK(c)){o+=esc1(c);i++;continue}
   const cx=CTX.find(x=>x[1]===c&&x[3].test(t.slice(i+1))&&x[0].test(t.slice(0,i)));if(cx){o+=`<ruby class="fu">${c}<rt>${cx[2]}</rt></ruby>`;ch=true;i++;continue}
@@ -1554,7 +1554,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='99';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='100';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
