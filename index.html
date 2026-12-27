@@ -546,10 +546,12 @@ Promise.all(['data.json','quiz.json','vocab.json','vocab_n2.json','vocab_n3.json
   Q={byF:{},byS:{}};q.fill.forEach(x=>(Q.byF[x.id]=Q.byF[x.id]||[]).push(x));q.star.forEach(x=>(Q.byS[x.id]=Q.byS[x.id]||[]).push(x));
   VD={N1:v,N2:v2,N3:v3,N4:v4,N5:v5};
   for(const [vl,X] of Object.entries(VD)){const pre={N1:'V-',N2:'V2-',N3:'V3-',N4:'V4-',N5:'V5-'}[vl];X.arr=[];X.head={};const LOW=new Set(X.low||[]);
-    const NO={};let nn=0;X.g[0][2].forEach(t=>t[1].forEach(i=>{NO[i]=++nn}));
-    X.w.forEach((w,i)=>{const o={sec:'voc',vl,id:pre+i,i,no:NO[i]||i+1,k:w[0],y:w[1],h:w[0]||w[1],m:w[2],u:w[3],rel:w[4],pos:w[5],rd:X.rd[i]||[],grp:[],ex:w[6]||null,low:LOW.has(i)};
+    const NO={};let nn=0;/* the hard-to-read kanji words live in the 漢字 section, not in the vocabulary topics */
+    const isN=t=>/^ဖတ်ရခက်/.test(t[0]),NS=new Set(X.g[0][2].filter(isN).flatMap(t=>t[1]));X.nan=[];
+    [...X.g[0][2].filter(t=>!isN(t)),...X.g[0][2].filter(isN)].forEach(t=>t[1].forEach(i=>{NO[i]=++nn}));
+    X.w.forEach((w,i)=>{const o={sec:'voc',vl,id:pre+i,i,no:NO[i]||i+1,k:w[0],y:w[1],h:w[0]||w[1],m:w[2],u:w[3],rel:w[4],pos:w[5],rd:X.rd[i]||[],grp:[],ex:w[6]||null,low:LOW.has(i),nan:NS.has(i)};
       o.s=[w[0],w[1],w[2],...w[4].flat()].join(' ').toLowerCase();X.arr.push(o);VA.push(o);BY[o.id]=o;X.head[o.h]=o.id});
-    X.g.forEach(([gid,gname,list])=>list.forEach(([nm,ids],gi)=>ids.forEach(i=>X.arr[i]&&X.arr[i].grp.push({gid,nm,ids:ids.map(j=>X.arr[j]),key:gid+gi}))));X.arr.forEach(o=>{const t=o.grp.find(g=>g.gid==='topic');o.tn=t?t.nm.replace(/\s*\(.*$/,''):''})}
+    X.g.forEach(([gid,gname,list])=>list.forEach(([nm,ids],gi)=>ids.forEach(i=>X.arr[i]&&X.arr[i].grp.push({gid,nm,ids:ids.map(j=>X.arr[j]),key:gid+gi}))));X.arr.forEach(o=>{const t=o.grp.find(g=>g.gid==='topic');o.tn=t?t.nm.replace(/\s*\(.*$/,''):''});X.g[0][2].filter(isN).forEach(t=>t[1].forEach(i=>X.nan.push(X.arr[i])))}
   KSRC=kj.src;KALT=kj.alt||{};kj.k.forEach(([k,kl,m,on,kun,st,fr,ex,vr,bl])=>{const o={sec:'kan',kl,id:'K-'+k,k,h:k,m,on,kun,st,fr,ex,vr:vr||[],bl:bl||''};
     o.s=[k,m,...on,...kun,...ex.map(e=>e[0]+' '+e[1]+' '+e[2])].join(' ').toLowerCase();KD[kl].push(o);KC[k]=o;BY[o.id]=o});
   for(const l in KD)KD[l].sort((a,b)=>a.fr-b.fr);
@@ -618,14 +620,15 @@ Promise.all(['data.json','quiz.json','vocab.json','vocab_n2.json','vocab_n3.json
     remapLS(RR,G._gremap30);M.dd30=1;save()}
   posPre();render();posPost();window.__spl&&__spl()}).catch(()=>{window.__spl&&__spl();$('main').innerHTML='<div class="empty">Data ဖွင့်လို့ မရပါ။ ပြန်ဖွင့်ကြည့်ပါ။</div>'});
 
-const pool=sec=>sec==='voc'?V.arr:sec==='kan'?KD[S.klv]:GA.filter(o=>o.lv===S.lv);
+const pool=sec=>sec==='voc'?V.arr.filter(o=>!o.nan):sec==='kan'?[...VD[S.klv].nan,...KD[S.klv]]:GA.filter(o=>o.lv===S.lv);
+const poolOf=o=>o.nan?VD[o.vl].nan:o.sec==='kan'?KD[S.klv]:pool(o.sec);
 const VL=()=>V.arr;
 const view=()=>S.view[S.sec];
 function header(){
   document.body.classList.toggle('voc',S.sec==='voc');document.body.classList.toggle('kan',S.sec==='kan');
   document.querySelectorAll('#secs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sec===S.sec));
   $('sub').innerHTML=S.sec==='kan'?`<div class="lv">${LV.map(l=>`<button data-klv="${l}" aria-pressed="${S.klv===l}">${l}<span>${KD[l].length} 字</span></button>`).join('')}</div>`:S.sec==='gram'?`<div class="lv">${LV.map(l=>`<button data-lv="${l}" aria-pressed="${S.lv===l}">${l}<span>${GA.filter(o=>o.lv===l).length} ခု</span></button>`).join('')}</div>`
-    :`<div class="lv">${LV.map(l=>`<button data-vlv="${l}" aria-pressed="${S.vlv===l}">${l}<span>${VD[l].arr.length} 語</span></button>`).join('')}</div>`;
+    :`<div class="lv">${LV.map(l=>`<button data-vlv="${l}" aria-pressed="${S.vlv===l}">${l}<span>${VD[l].arr.length-VD[l].nan.length} 語</span></button>`).join('')}</div>`;
   const its=pool(S.sec),n=its.filter(o=>M.learned[o.id]).length,du=its.filter(o=>isDue(o.id)).length;
   $('pbar').style.width=(its.length?n/its.length*100:0)+'%';
   $('ptxt').textContent=`${S.sec==='gram'?S.lv+' · ':S.sec==='kan'?S.klv+' 漢字 · ':''}မှတ်မိပြီ ${n} / ${its.length}`+(du?` · ယနေ့ ပြန်လေ့ကျင့်ရန် ${du}`:'');
@@ -659,12 +662,13 @@ function list(){
   const q=S.q[S.sec].trim().toLowerCase(),l=$('lst');
   if(S.sec==='kan'){const A=KD[S.klv];
     if(q){const r=Object.values(KC).filter(o=>o.s.includes(q)&&pass(o)).sort((a,b)=>(a.kl===S.klv?0:1)-(b.kl===S.klv?0:1));l.innerHTML=r.length?`<div class="grp open"><div class="items">${r.slice(0,200).map(o=>row(o,o.kl!==S.klv)).join('')}</div></div>`:'<div class="empty">ရှာမတွေ့ပါ</div>';return}
-    let h='';const PT=S.klv==='N1'?[['',''],['name','人名用漢字 · နာမည်မှာ သုံး (JLPT မှာ ထွက်ခဲ၊ テスト မပါ)']]:[['','']];for(const [b,lab] of PT){const B=A.filter(o=>o.bl===b);for(let i=0;i<B.length;i+=50){const all=B.slice(i,i+50);h+=grpHTML(S.klv+'k'+b+i,`${lab?lab+' · ':''}${i+1}–${i+all.length} · ${all.slice(0,6).map(o=>o.k).join('')}…`,'var(--hd)',all.filter(pass),all)}}
+    let h='';{const X=VD[S.klv];X.g[0][2].forEach(([nm,ids],gi)=>{if(!/^ဖတ်ရခက်/.test(nm))return;const all=ids.map(i=>X.arr[i]);h+=grpHTML(S.klv+'nan'+gi,nm,'var(--kan)',all.filter(pass),all,X.n[nm])})}
+    const PT=S.klv==='N1'?[['',''],['name','人名用漢字 · နာမည်မှာ သုံး (JLPT မှာ ထွက်ခဲ၊ テスト မပါ)']]:[['','']];for(const [b,lab] of PT){const B=A.filter(o=>o.bl===b);for(let i=0;i<B.length;i+=50){const all=B.slice(i,i+50);h+=grpHTML(S.klv+'k'+b+i,`${lab?lab+' · ':''}${i+1}–${i+all.length} · ${all.slice(0,6).map(o=>o.k).join('')}…`,'var(--hd)',all.filter(pass),all)}}
     l.innerHTML=h||'<div class="empty">ဒီစစ်ထုတ်ချက်နဲ့ ကိုက်တာ မရှိပါ</div>';return}
   if(S.sec==='voc'){
     if(q){const r=VL().filter(o=>o.s.includes(q)&&pass(o));l.innerHTML=r.length?`<div class="grp open"><div class="items">${r.map(o=>row(o)).join('')}</div></div>`:'<div class="empty">ရှာမတွေ့ပါ</div>';return}
     let h='';
-    {const g=V.g[0],isK=o=>!o.k&&/^[\u30A1-\u30FA\u30FC]/.test(o.y||''),KK=[],KS=new Set();g[2].forEach(([nm,ids],gi)=>{const a0=ids.map(i=>VL()[i]).filter(Boolean);a0.filter(isK).forEach(o=>{if(!KS.has(o.id)){KS.add(o.id);KK.push(o)}});const all=a0.filter(o=>!isK(o));h+=grpHTML(S.vlv+'topic'+gi,nm,'var(--red)',all.filter(pass),all,V.n[nm])});if(KK.length)h+=grpHTML(S.vlv+'kata','カタカナ語 · ခတခန စကားလုံးများ','var(--red)',KK.filter(pass),KK)}
+    {const g=V.g[0],isK=o=>!o.k&&/^[\u30A1-\u30FA\u30FC]/.test(o.y||''),KK=[],KS=new Set();g[2].forEach(([nm,ids],gi)=>{if(/^ဖတ်ရခက်/.test(nm))return;const a0=ids.map(i=>VL()[i]).filter(Boolean);a0.filter(isK).forEach(o=>{if(!KS.has(o.id)){KS.add(o.id);KK.push(o)}});const all=a0.filter(o=>!isK(o));h+=grpHTML(S.vlv+'topic'+gi,nm,'var(--red)',all.filter(pass),all,V.n[nm])});if(KK.length)h+=grpHTML(S.vlv+'kata','カタカナ語 · ခတခန စကားလုံးများ','var(--red)',KK.filter(pass),KK)}
     l.innerHTML=h||'<div class="empty">ဒီစစ်ထုတ်ချက်နဲ့ ကိုက်တာ မရှိပါ</div>';return}
   if(q){const r=GA.filter(o=>o.k.includes(q)&&pass(o));
     l.innerHTML=r.length?`<div class="grp open"><div class="items">${r.map(o=>row(o,1)).join('')}</div></div>`:'<div class="empty">ရှာမတွေ့ပါ</div>';return}
@@ -673,7 +677,7 @@ function list(){
 
 /* ---------- detail ---------- */
 let cur=null,seq=[];
-function openD(id,s){cur=BY[id];if(!cur)return;if(!$('sheet').classList.contains('on'))openY=scrollY;seq=s||pool(cur.sec).map(x=>x.id);if(!seq.includes(id))seq=[id];drawD();$('sheet').classList.add('on');$('sheet').scrollTop=0;document.body.style.overflow='hidden';try{history.pushState({d:1},'')}catch(e){}}
+function openD(id,s){cur=BY[id];if(!cur)return;if(!$('sheet').classList.contains('on'))openY=scrollY;seq=s||poolOf(cur).map(x=>x.id);if(!seq.includes(id))seq=[id];drawD();$('sheet').classList.add('on');$('sheet').scrollTop=0;document.body.style.overflow='hidden';try{history.pushState({d:1},'')}catch(e){}}
 const XB=[];
 /* restore a scroll position, again after furigana changes the height, unless the reader has moved */
 function keepAt(el,y){const w=el===window,g=()=>w?scrollY:el.scrollTop,set=()=>w?scrollTo({top:y,behavior:'instant'}):(el.scrollTop=y);let live=true;const off=()=>{live=false};
@@ -753,7 +757,7 @@ function drawD0(){
   sh.style.setProperty('--c',isV?'var(--red)':GC(o.g.color));
   const sec=(cls,t,v)=>v?`<div class="sec ${cls}"><h3>${t}</h3><div class="v">${v}</div></div>`:'';
   const acts=`<div class="acts"><button id="lb" class="${M.learned[o.id]?'on':''}">${M.learned[o.id]?'✓ မှတ်မိပြီ':'မှတ်မိပြီလို့ မှတ်မယ်'}</button><button id="sb" class="${M.star[o.id]?'son':''}">${M.star[o.id]?'★ သိမ်းထားပြီ':'☆ သိမ်းမယ်'}</button></div><div class="fcount">${i+1} / ${seq.length}</div>`;
-  const top=`<div class="shd"><button id="bk" aria-label="နောက်သို့">←</button><div class="gt">${isV?`${o.vl} 語彙 · ${esc(o.tn)}`:`${o.lv} · ${esc(o.g.name)}`}</div><button id="pv" aria-label="ယခင်" ${i<=0?'disabled':''}>‹</button><button id="nx" aria-label="နောက်" ${i>=seq.length-1?'disabled':''}>›</button><button data-home="1" aria-label="ပင်မစာမျက်နှာ (Home) ကို သွားမယ်">✕</button></div>`;
+  const top=`<div class="shd"><button id="bk" aria-label="နောက်သို့">←</button><div class="gt">${isV?`${o.vl} ${o.nan?'漢字':'語彙'} · ${esc(o.tn)}`:`${o.lv} · ${esc(o.g.name)}`}</div><button id="pv" aria-label="ယခင်" ${i<=0?'disabled':''}>‹</button><button id="nx" aria-label="နောက်" ${i>=seq.length-1?'disabled':''}>›</button><button data-home="1" aria-label="ပင်မစာမျက်နှာ (Home) ကို သွားမယ်">✕</button></div>`;
   if(isV){
     const SM=new Set(o.grp.filter(g=>g.gid==='same').flatMap(g=>g.ids.filter(Boolean).map(x=>x.id)));SM.delete(o.id);
     const gr=o.grp.filter(g=>g.gid!=='same').sort((a,b)=>(a.gid==='topic'?0:1)-(b.gid==='topic'?0:1)).map(g=>`<div class="sec"><h3>${GN[g.gid]} · ${esc(g.nm)}</h3>${VD[o.vl].n[g.nm]?`<div class="my" style="font-size:13.5px">${esc(VD[o.vl].n[g.nm])}</div>`:''}<div class="chips">${(g.gid==='topic'?[...g.ids.filter(x=>x&&SM.has(x.id)),...g.ids.filter(x=>x&&!SM.has(x.id)&&x.pos===o.pos)]:g.ids.filter(Boolean)).map(x=>`<button class="chip${x.id===o.id?' me':''}${SM.has(x.id)&&g.gid==='topic'?' sm':''}" data-id="${x.id}">${SM.has(x.id)&&g.gid==='topic'?'≈ ':''}${esc(x.h)}${x.k&&g.ids.some(z=>z&&z!==x&&z.h===x.h)?`<small> ${esc(x.y)}</small>`:''}</button>`).join('')}</div>
@@ -950,7 +954,7 @@ function renderFlash(){
   else if(isV){front=esc(o.h);back=`${o.k?`<div class="jpf" style="font-size:20px;text-align:center">${esc(o.y)}</div>`:''}<div class="mean">${esc(o.m)}</div>${o.ex?`<div class="jp" style="font-size:16px">${exHL(o.ex[0])}</div><div class="my">${esc(o.ex[1])}</div>`:''}${o.rel.slice(0,2).map(r=>`<div class="rel"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join('')}`}
   else{const d=document.createElement('div');d.innerHTML=o.e;const e=d.querySelector('.ex');front=o.p;back=`<div class="mean">${o.m}</div><div style="--c:${c}">${e?e.outerHTML:''}</div>`}
   m.innerHTML=`<div class="fc"><div class="fset">${sets}</div>
-  <div class="card" style="--c:${c}"><div class="meta">${isK?`${o.kl} 漢字 · ${o.st} ချက်`:isV?`${o.vl} 語彙 · ${esc(o.tn)} · ${POS[o.pos]||''}`:`${o.lv} #${o.no} · ${esc(o.g.name)}`}</div>
+  <div class="card" style="--c:${c}"><div class="meta">${isK?`${o.kl} 漢字 · ${o.st} ချက်`:isV?`${o.vl} ${o.nan?'漢字':'語彙'} · ${esc(o.tn)} · ${POS[o.pos]||''}`:`${o.lv} #${o.no} · ${esc(o.g.name)}`}</div>
   <div class="big">${front}</div>${shown?`<div class="ans">${back}</div>`:''}</div>
   ${shown?`<div class="judge"><button class="no" id="jn">မမှတ်မိသေး</button><button class="yes" id="jy">မှတ်မိတယ် ✓</button></div><button class="more" id="fdet" data-id="${o.id}">အသေးစိတ် ကြည့်မယ်</button>`:`<button class="reveal" id="rv">${isV||isK?'ဖတ်သံ・အဓိပ္ပါယ် ကြည့်မယ်':'အဓိပ္ပါယ် ကြည့်မယ်'}</button>`}
   <div class="fcount">${fi+1} / ${fq.length}</div></div>`;
@@ -1094,7 +1098,8 @@ function startQuiz(code){
   const voc=(t,n)=>pickIds(CAND[t](),n).map(id=>B[t](id));
   switch(code){
     case 'k-kword':case 'k-khyo':case 'k-kyomi':case 'k-kimi':{const t=code.slice(2);list=pickIds(kids(t),10).map(id=>B[t](id));qlv=S.klv;break}
-    case 'k-due':{qlv=S.klv;list=KD[S.klv].filter(o=>o.bl!=='name'&&isDue(o.id)).slice(0,20).map(o=>KCAND.kword(o)&&Math.random()<.5?B.kword(o.id):B.kimi(o.id));break}
+    case 'k-nan':{qlv=S.klv;list=shuf(VD[S.klv].nan.filter(o=>o.rd.length>=3)).slice(0,10).map(o=>B.yomi(o.id));title='ဖတ်ရခက်တဲ့ ကန်ဂျီ · '+S.klv;break}
+    case 'k-due':{qlv=S.klv;list=[...VD[S.klv].nan,...KD[S.klv]].filter(o=>o.bl!=='name'&&isDue(o.id)).slice(0,20).map(o=>o.nan?(o.rd.length>=3?B.yomi(o.id):B.imi(o.id)):KCAND.kword(o)&&Math.random()<.5?B.kword(o.id):B.kimi(o.id));break}
     case 'k-mock':{mock=true;qlv=S.klv;title=S.klv+' 漢字テスト';list=[...pickIds(kids('kword'),8).map(B.kword),...pickIds(kids('khyo'),6).map(B.khyo),...pickIds(kids('kyomi'),3).map(B.kyomi),...pickIds(kids('kimi'),3).map(B.kimi)];break}
     case 'v-yomi':list=voc('yomi',10);break;
     case 'v-iikae':{const a=ap('iikae',6,B.iix);list=shuf([...a,...voc('iikae',10-a.length)]);break}
@@ -1105,7 +1110,7 @@ function startQuiz(code){
     case 'v-doon':list=voc('doon',10);break;
     case 'v-bun':list=A.bunmyaku.length?authPick(A.bunmyaku,10).map(B.bun):voc('bunx',10);break;
     case 'v-yoho':list=authPick(A.yoho,6).map(B.yoho);break;
-    case 'v-due':{const d=VL().filter(o=>!o.low&&isDue(o.id)).slice(0,20);list=d.map(o=>o.rd.length>=3&&Math.random()<.5?B.yomi(o.id):B.imi(o.id));break}
+    case 'v-due':{const d=VL().filter(o=>!o.low&&!o.nan&&isDue(o.id)).slice(0,20);list=d.map(o=>o.rd.length>=3&&Math.random()<.5?B.yomi(o.id):B.imi(o.id));break}
     case 'g-fill':list=pickIds(gramIds('fill',S.lv),10).map(B.fill);break;
     case 'g-star':list=pickIds(gramIds('star',S.lv),5).map(B.star);break;
     case 'g-due':list=GA.filter(o=>o.lv===S.lv&&isDue(o.id)&&Q.byF[o.id]).slice(0,20).map(o=>B.fill(o.id));break;
@@ -1131,12 +1136,13 @@ function startQuiz(code){
 
 function kanHome(p,du,nw,wr,btn){const n=t=>kids(t).length;
   return `<div class="qz"><div class="qstat"><div class="due"><b>${du}</b>ယနေ့ ပြန်လေ့ကျင့်ရန်</div><div><b>${nw}</b>မလေ့ကျင့်ရသေးတာ</div></div>
-  <button class="mock" data-q="k-mock" style="background:linear-gradient(120deg,var(--kan),var(--ind))"><b>${S.klv} 漢字テスト</b><span>熟語の読み 8 · 漢字表記 6 · 読み方 3 · 意味 3 = ၂၀ ပုဒ်<br>${S.klv} ကန်ဂျီ ${p.length} လုံးထဲက · A/B/C အဆင့်နဲ့ ရလဒ်ပြ</span></button>
+  <button class="mock" data-q="k-mock" style="background:linear-gradient(120deg,var(--kan),var(--ind))"><b>${S.klv} 漢字テスト</b><span>熟語の読み 8 · 漢字表記 6 · 読み方 3 · 意味 3 = ၂၀ ပုဒ်<br>${S.klv} ကန်ဂျီ ${KD[S.klv].length} လုံးထဲက · A/B/C အဆင့်နဲ့ ရလဒ်ပြ</span></button>
   <div class="qgrid">
     ${btn('k-kword','問題1 熟語の読み','ကန်ဂျီစကားလုံး ဖတ်သံ · ၁၀ ပုဒ်','',!n('kword'))}
     ${btn('k-khyo','問題2 漢字表記','□ ထဲ ကန်ဂျီ ရွေး · ၁၀ ပုဒ်','',!n('khyo'))}
     ${btn('k-kyomi','問題3 漢字の読み方','音・訓 ဖတ်သံ · ၁၀ ပုဒ်')}
     ${btn('k-kimi','問題4 漢字の意味','မြန်မာ အဓိပ္ပါယ် · ၁၀ ပုဒ်','alt')}
+    ${btn('k-nan','難しい読み方','ဖတ်ရခက်တဲ့ စကားလုံး ဖတ်သံ · ၁၀ ပုဒ်','wide',VD[S.klv].nan.filter(o=>o.rd.length>=3).length<4)}
     ${btn('k-due','ပြန်လေ့ကျင့်ရန်',du?`ယနေ့ ${Math.min(du,20)} ပုဒ်`:'ယနေ့ မရှိသေး','alt wide',!du)}</div>
   ${wr.length?`<h3 class="qh3">မကြာခဏ မှားတာတွေ</h3><div class="grp open rl"><div class="items">${wr.map(o=>row(o,0,`<span class="mk n">✗${M.wrong[o.id]}</span>`)).join('')}</div></div>`:''}
   <p class="note">漢字表記 — ဖတ်သံတူ ကန်ဂျီ (ဥပမာ 確認・確任) တွေကို မှားအဖြေအဖြစ် ထည့်ထားလို့ တကယ့် JLPT ပုံစံနဲ့ တူပါတယ်။ ကန်ဂျီတစ်လုံးကို ဖွင့်ရင် ဖတ်သံတူ ကန်ဂျီတွေကိုပါ တွဲပြပါတယ်။</p></div>`}
@@ -1180,7 +1186,7 @@ function renderRec(){
   const days=[];for(let i=13;i>=0;i--){const d=today(-i),v=M.log[d]||[0,0];days.push([d,v[0],v[1]])}
   const mx=Math.max(M.goal,...days.map(d=>d[1]));
   const tot=Object.values(M.log).reduce((a,v)=>a+v[0],0),act=Object.keys(M.log).length;
-  const rows=[['文法',l=>GA.filter(o=>o.lv===l)],['語彙',l=>VD[l].arr],['漢字',l=>KD[l].filter(o=>o.bl!=='name')]];
+  const rows=[['文法',l=>GA.filter(o=>o.lv===l)],['語彙',l=>VD[l].arr.filter(o=>!o.nan)],['漢字',l=>[...VD[l].nan,...KD[l].filter(o=>o.bl!=='name')]]];
   const prog=rows.map(([nm,f])=>`<div class="rsec"><h4>${nm}</h4>${LV.map(l=>{const a=f(l),n=a.filter(o=>M.learned[o.id]).length,s=a.filter(o=>M.srs[o.id]).length,du=a.filter(o=>isDue(o.id)).length,p=a.length?n/a.length*100:0;
     return `<div class="rrow"><b>${l}</b><span class="rbar"><i style="width:${p}%"></i><u style="width:${a.length?s/a.length*100:0}%"></u></span><span class="rnum">${n}/${a.length}${du?`<em>復習 ${du}</em>`:''}</span></div>`}).join('')}</div>`).join('');
   const hist=M.hist.slice(-8).reverse();
@@ -1273,7 +1279,7 @@ document.addEventListener('click',e=>{
   if(t.classList.contains('gh')){const g=t.closest('.grp');g.classList.toggle('open');S.open[g.dataset.k]=g.classList.contains('open');return}
   if(t.classList.contains('it')){const ids=[...new Set([...(t.closest('#lst')||t.closest('.grp, #main')).querySelectorAll('.it')].map(b=>b.dataset.id))];openD(d.id,ids);return}
   if(t.classList.contains('chip')||t.classList.contains('chip0')){if(d.id!==cur.id&&BY[d.id]){XB.push([cur.id,seq,$('sheet').scrollTop]);cur=BY[d.id];seq=[...new Set([...seq,d.id])];drawD();jumpTop();try{history.pushState({d:1,x:1},'')}catch(e){}}return}
-  if(t.classList.contains('xr')){if($('sheet').classList.contains('on')&&BY[d.id]){XB.push([cur.id,seq,$('sheet').scrollTop]);cur=BY[d.id];seq=pool(cur.sec).map(x=>x.id);if(!seq.includes(d.id))seq=[d.id];drawD();jumpTop();try{history.pushState({d:1,x:1},'')}catch(e){}}else openD(d.id);return}
+  if(t.classList.contains('xr')){if($('sheet').classList.contains('on')&&BY[d.id]){XB.push([cur.id,seq,$('sheet').scrollTop]);cur=BY[d.id];seq=poolOf(cur).map(x=>x.id);if(!seq.includes(d.id))seq=[d.id];drawD();jumpTop();try{history.pushState({d:1,x:1},'')}catch(e){}}else openD(d.id);return}
   if(t.classList.contains('my')){if(S.hideTr)t.style.filter='none';return}
   switch(t.id){
     case 'hm':S.hideM=!S.hideM;t.setAttribute('aria-pressed',S.hideM);$('lst').classList.toggle('hidem',S.hideM);break;
@@ -1415,7 +1421,7 @@ function idx(o){if(o._gs==null)o._gs=hira(o.sec==='gram'?o.k:o.s);return o._gs}
 function run(){const raw=$('gsi').value.trim(),q=hira(raw),box=$('gsr');
   const tabs=[['all','အားလုံး'],['voc','語彙 ဝေါဟာရ'],['gram','文法 သဒ္ဒါ'],['kan','漢字']].map(([k,t])=>`<button data-gsf="${k}" aria-pressed="${GF===k}">${t}</button>`).join('');
   if(!q){box.innerHTML=`<div class="gst">${tabs}</div><div class="gsn">N1〜N5 ဝေါဟာရ၊ သဒ္ဒါ၊ ကန်ဂျီ အားလုံးထဲမှာ ရှာပေးပါတယ်။<br>ဥပမာ — 配慮 ・ はいりょ ・ ငဲ့ညှာ ・ ～にもかかわらず</div>`;last=[];return}
-  const secs=[['voc','語彙 · ဝေါဟာရ',VA],['gram','文法 · သဒ္ဒါ',GA],['kan','漢字 · ကန်ဂျီ',Object.values(KC)]];
+  const secs=[['voc','語彙 · ဝေါဟာရ',VA.filter(o=>!o.nan)],['gram','文法 · သဒ္ဒါ',GA],['kan','漢字 · ကန်ဂျီ',[...VA.filter(o=>o.nan),...Object.values(KC)]]];
   let h=`<div class="gst">${tabs}</div>`,n=0;last=[];
   for(const [k,t,A] of secs){if(GF!=='all'&&GF!==k)continue;
     const r=A.filter(o=>idx(o).includes(q)).map(o=>[rank(o,q),o]).sort((a,b)=>a[0]-b[0]||(a[1].vl||a[1].lv||a[1].kl||'').localeCompare(b[1].vl||b[1].lv||b[1].kl||'')).map(x=>x[1]);
@@ -1564,7 +1570,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='103';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='104';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
