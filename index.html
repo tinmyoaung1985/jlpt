@@ -1466,17 +1466,41 @@ let FD=null,loading=null,on=false;
 const isK=c=>/[一-鿿々〆ヶ]/.test(c),isR=c=>/[\u4e00-\u9fff]/.test(c),isH=c=>/[ぁ-ゟ]/.test(c);
 const SKIP='script,style,textarea,input,ruby,rt,header,nav,.fhd,.gt,.shd,.rel b,.kr,.vk,.kk,.kex b,.kq,.ul,[data-opt],.opt,.fc,.chip0,[data-nf],.kbig,.kso,#fzp,.say,.nofu';
 /* readings that depend on the words before them: [text before, kanji, reading, text after] */
-const CTX=[[/(損害|被害|影響|迷惑)を$/,'被','こうむ',/^[っるり]/],[/(窓|ドア)が$/,'開','あ',/^い/],[/、$/,'開','あ',/^いていた/],[/あの$/,'方','かた',/^は/],[/年配の$/,'方','かた',/^/],[/カレーは$/,'辛','から',/^/],[/^|./,'辛','から',/^い物/],[/この$/,'角','かく',/^は直角/],[/^$/,'下','くだ',/^り/],[/(あっと|という)$/,'間','ま',/^/],[/(和室|束)の$/,'間','ま',/^/],[/^|./,'瞬','またた',/^く間/],[/瞬く$/,'間','ま',/^/],[/^|./,'生','なま',/^の魚/],[/紙の$/,'表','おもて',/^/],[/^$/,'金','きん',/^の/]];
-function conv(t){const L=FD.L,F=FD.F;let o='',i=0,n=t.length,ch=false;
- while(i<n){const c=t[i];if(!isK(c)){o+=esc1(c);i++;continue}
-  const cx=CTX.find(x=>x[1]===c&&x[3].test(t.slice(i+1))&&x[0].test(t.slice(0,i)));if(cx){o+=`<ruby class="fu">${c}<rt>${cx[2]}</rt></ruby>`;ch=true;i++;continue}
+const CTX=[[/ご$/,'覧','らん',/^/],[/お$/,'腹','なか',/^/],[/お$/,'越','こ',/^/],[/お$/,'経','きょう',/^/],[/(^|[^一-鿿])$/,'朝','あさ',/^(出|起|早|行|[一二三四五六七八九十])/],[/(^|[^一-鿿])$/,'今','いま',/^(出|会議|席)/],[/([きぎしちにびみりけげせてねべめれえ]|[使言扱歌払笑習買違戦吸洗縫思]い)$/,'方','かた',/^(?!が[いよ])/],[/けが$/,'人','にん',/^/],[/[一二三四五六七八九十百千万億]$/,'人','にん',/^(?!物)/],[/い$/,'人','ひと',/^向/],[/[ァ-ー]$/,'人','じん',/^/],[/[がを]$/,'出','で',/^$/],[/^[~～〜]$/,'方','かた',/^/],[/(いただいた|申し込む)$/,'方','かた',/^/],[/^|./,'彼','かれ',/^(?![女氏方岸])/],[/[ァ-ー]$/,'教','きょう',/^(?![えわ])/],[/分$/,'水','みず',/^/],[/^|./,'上','じょう',/^・下二/],[/・$/,'下','げ',/^二/],[/(^|[^一-鿿])$/,'今','いま',/^留/],[/：$/,'日','にち',/^/],[/(^|[^一-鿿])$/,'出','で',/^(た|て|な|よう|ず|る|られ|ら|に[くに])/],[/思い$/,'出','で',/^(?![しすさせそ])/],[/^|./,'会','かい',/^(?![うわいえおっ一-鿿])/],[/(^|[^一-鿿])$/,'運','うん',/^[をもがのにはと]/],[/(^|[^一-鿿])$/,'得','とく',/^(だ|しよ|する|した|して)/],[/(^|[^一-鿿])$/,'折','おり',/^[(（にの]/],[/(た|ない|の|困った)$/,'時','とき',/^(?![一-鿿々])/],[/(^|[^一-鿿])$/,'知','ち',/^[にはがを]/],[/[(（：]$/,'土','ど',/^/],[/(^|[^一-鿿])$/,'空','あ',/^([いかけ]|き(?!家))/],[/友人の$/,'分','ぶん',/^/],[/(^|[^一-鿿])$/,'年','とし',/^を(取|と)/],[/新しい$/,'年','とし',/^(?![一-鿿])/],[/[ァ-ー]$/,'類','るい',/^/],[/(^|[^一-鿿])$/,'値','あたい',/^[しす]/],[/^|./,'着','つ',/^[いかくけこ]|^き次/],[/^|./,'関','かん',/^[しすせ]/],[/^|./,'目','め',/^下・/],[/目$/,'下','した',/^・/],[/(^|[^一-鿿])$/,'真','しん',/^に/],[/^|./,'何','なん',/^の/],[/(^|[^一-鿿])$/,'我','われ',/^思/],[/うつ$/,'伏','ぶ',/^/],[/^|./,'焦','こ',/^げ/],[/^|./,'接','せっ',/^[しす]/],[/の$/,'的','まと',/^[だに]/],[/^|./,'担','かつ',/^い[だで]/],[/(ごみ|ゴミ|ポリ)$/,'袋','ぶくろ',/^/],[/の$/,'巻','まき',/^/],[/[一二三四五上下]$/,'巻','かん',/^/],[/[一二三四五六七八九十百千万]$/,'円','えん',/^/],[/[一二四五七九]$/,'羽','わ',/^/],[/の$/,'上','うえ',/^が/],[/(^|[^一-鿿])$/,'直','じき',/^に春/],[/(^|[^一-鿿])$/,'生','なま',/^(の[魚肉]|返事)/],[/すき$/,'間','ま',/^/],[/^|./,'下','お',/^り[るたて]/],[/結局$|^$/,'身','み',/^に/],[/(^|[^一-鿿])$/,'久','ひさ',/^し/],[/久しい$/,'間','あいだ',/^/],[/この$/,'道','みち',/^三/],[/バス$/,'停','てい',/^/],[/エネルギー$/,'源','げん',/^/],[/全[0-9]$|^全$/,'回','かい',/^/],[/(^|[^一-鿿])$/,'来','こ',/^(な(?!さ)|よう|られ|させ)/],[/(^|[^一-鿿])$/,'来','らい',/^年/],[/(損害|被害|影響|迷惑)を$/,'被','こうむ',/^[っるり]/],[/(窓|ドア)が$/,'開','あ',/^い/],[/、$/,'開','あ',/^いていた/],[/あの$/,'方','かた',/^は/],[/年配の$/,'方','かた',/^/],[/カレーは$/,'辛','から',/^/],[/^|./,'辛','から',/^い物/],[/この$/,'角','かく',/^は直角/],[/^$/,'下','くだ',/^り/],[/(あっと|という)$/,'間','ま',/^/],[/(和室|束)の$/,'間','ま',/^/],[/^|./,'瞬','またた',/^く間/],[/瞬く$/,'間','ま',/^/],[/^|./,'生','なま',/^の魚/],[/紙の$/,'表','おもて',/^/],[/^$/,'金','きん',/^の/]];
+function segs(t){const L=FD.L,F=FD.F,S=[],n=t.length;let i=0;
+ while(i<n){const c=t[i];
+  if(/[0-9０-９]/.test(c)){const m=/^([0-9０-９][0-9０-９,，.]*)(月(?!曜)|日|分|人|時(?!間)|回|円|名)?/.exec(t.slice(i)),k=m[2],d=m[1].replace(/[０-９]/g,x=>String.fromCharCode(x.charCodeAt(0)-65248)),p=i+m[1].length,r=t.slice(p+1);
+   if(k){let v={'月':'がつ','日':'にち','人':'にん','時':'じ','回':'かい','円':'えん','名':'めい'}[k],w=null;
+    if(k==='分')v=/^の[0-9０-９一二三四五]/.test(r)?'ぶん':/[134680]$/.test(d)?'ぷん':'ふん';
+    if(k==='人')w={1:'ひとり',2:'ふたり'}[d];
+    if(k==='日')w={1:/月$/.test(t.slice(0,i))||/^[(（]/.test(r)?'ついたち':'いちにち',2:'ふつか',3:'みっか',4:'よっか',5:'いつか',6:'むいか',7:'なのか',8:'ようか',9:'ここのか',10:'とおか',14:'じゅうよっか',20:'はつか',24:'にじゅうよっか'}[d];
+    if(w)S.push([i,m[1].length+1,w,0]);else S.push([p,1,v,0]);i=p+1}
+   else i=p;continue}
+  if(!isK(c)){i++;continue}
+  const cx=CTX.find(x=>x[1]===c&&x[3].test(t.slice(i+1))&&x[0].test(t.slice(0,i)));if(cx){S.push([i,1,cx[2],0]);i++;continue}
   let hit=null;for(let l=Math.min(10,n-i);l>=1;l--){const sfx=t.substr(i,l),e=L[sfx];if(e&&(!e[1]||!isK(t[i+l]||''))){if(l===1&&!e[1]&&(isR(t[i-1]||'')||isR(t[i+1]||''))&&F[c])break;hit=[sfx,e[0]];break}}
-  if(hit){const[sf,segs]=hit;let j=0;for(const[a,len,r]of segs){if(a>j)o+=esc1(sf.slice(j,a));o+=`<ruby class="fu">${esc1(sf.substr(a,len))}<rt>${r}</rt></ruby>`;j=a+len}if(j<sf.length)o+=esc1(sf.slice(j));i+=sf.length;ch=true;continue}
-  const f=F[c];if(f){const r=(isH(t[i+1]||'')&&!isK(t[i-1]||''))?f[1]:f[0];o+=`<ruby class="fu g">${c}<rt>${r}</rt></ruby>`;ch=true}else o+=c;i++}
- return ch?o:null}
+  if(hit){for(const[a,len,r]of hit[1])S.push([i+a,len,r,0]);i+=hit[0].length;continue}
+  const f=F[c];if(f)S.push([i,1,(isH(t[i+1]||'')&&!isK(t[i-1]||''))?f[1]:f[0],1]);i++}
+ return S}
+/* a word can be split over several text nodes (highlighted parts), so its reading is looked up in the whole line */
+function rend(T){const S=segs(T.join('')),F=FD.F;let b=0;return T.map(t=>{const e=b+t.length;let o='',p=b,ch=false;const put=(x,y,r,g)=>{o+=esc1(t.slice(p-b,x-b))+`<ruby class="fu${g?' g':''}">${esc1(t.slice(x-b,y-b))}<rt>${r}</rt></ruby>`;p=y;ch=true};
+  for(const[x,l,r,g]of S){if(x+l<=b||x>=e)continue;if(x>=b&&x+l<=e){put(x,x+l,r,g);continue}
+   const Y=share(T,x,l,r).find(y=>y[0]>=b&&y[0]<e);if(Y&&Y[2])put(Y[0],Y[0]+Y[1],Y[2],1)}
+  o+=esc1(t.slice(p-b));b=e;return ch?o:null})}
+/* cut one reading into the parts that belong to each highlighted piece of the word */
+function share(T,x,l,r){const P=[];let b=0;for(const t of T){const e=b+t.length,u=Math.max(x,b),v=Math.min(x+l,e);if(v>u)P.push([u,v-u,t.slice(u-b,v-b)]);b=e}
+ const up=(y,d)=>String.fromCharCode(y.charCodeAt(0)+d),cand=w=>{const o=new Set(),e=FD.L[w];if(e)o.add(e[0].map(q=>q[2]).join(''));if(w.length===1)(FD.F[w]||[]).forEach(q=>o.add(q));for(const q of [...o]){o.add(q.slice(0,-1)+'っ');if(/^[かきくけこさしすせそたちつてとはひふへほ]/.test(q))o.add(up(q,/^[つてと]/.test(q)?1:1)+q.slice(1));if(/^[はひふへほ]/.test(q))o.add(up(q,2)+q.slice(1))}return[...o].filter(q=>q&&q!=='っ').sort((a,b)=>b.length-a.length)};
+ const go=(k,r)=>{const w=P[k][2],c=cand(w);if(k===P.length-1)return c.includes(r)?[r]:null;for(const q of c)if(r.startsWith(q)&&r.length>q.length){const z=go(k+1,r.slice(q.length));if(z)return[q,...z]}return null};
+ let z=go(0,r);
+ if(!z&&P.length===2){const a=cand(P[0][2]).find(q=>r.startsWith(q)&&r.length>q.length),d=cand(P[1][2]).find(q=>r.endsWith(q)&&r.length>q.length);z=a?[a,r.slice(a.length)]:d?[r.slice(0,-d.length),d]:null}
+ if(!z){z=[];let q=0,n=0;P.forEach((p,k)=>{n+=p[1];let m=k===P.length-1?r.length:Math.round(r.length*n/l);while(m<r.length&&/[ゃゅょっん]/.test(r[m]))m++;z.push(r.slice(q,m));q=m})}
+ return P.map((p,k)=>[p[0],p[1],z[k]])}
 function esc1(c){return c.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
-function walk(root){if(!FD||!root)return;const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{if(!/[一-鿿]/.test(n.nodeValue))return 2;const p=n.parentElement;if(!p||p.closest(SKIP))return 2;return 1}});const L=[];while(tw.nextNode())L.push(tw.currentNode);
- for(const n of L){const h=conv(n.nodeValue);if(h){const sp=document.createElement('span');sp.className='fuw';sp.innerHTML=h;n.replaceWith(sp)}}}
+const BLK='p,div,li,td,th,h1,h2,h3,h4,button,label,section,main';
+function walk(root){if(!FD||!root)return;const G=[];let g=null,bk=null;
+ const tw=document.createTreeWalker(root,5,{acceptNode:n=>{if(n.nodeType===1){if(n.matches(SKIP)){g=null;return 2}if(n.tagName==='BR')g=null;return 3}const p=n.parentElement;return !p||p.closest(SKIP)?2:1}});
+ while(tw.nextNode()){const n=tw.currentNode,k=n.parentElement.closest(BLK);if(!g||k!==bk){g=[];G.push(g);bk=k}g.push(n)}
+ for(const q of G){if(!q.some(n=>/[一-鿿]/.test(n.nodeValue)))continue;const H=rend(q.map(n=>n.nodeValue));q.forEach((n,i)=>{if(H[i]&&/[一-鿿]/.test(n.nodeValue)){const sp=document.createElement('span');sp.className='fuw';sp.innerHTML=H[i];n.replaceWith(sp)}})}}
 window.__furiP=()=>{if(on&&FD)document.querySelectorAll('#pbr.full .fseg.j').forEach(walk)};
 const roots=()=>[document.querySelector('main'),document.querySelector('.sheet'),document.getElementById('exm')].filter(Boolean);
 let pend=false;const mo=new MutationObserver(()=>{if(!on||!FD||pend)return;pend=true;requestAnimationFrame(()=>{pend=false;mo.disconnect();roots().forEach(walk);obs()})});
@@ -1582,7 +1606,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='125';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='126';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
