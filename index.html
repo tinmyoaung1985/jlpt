@@ -90,7 +90,7 @@ body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-o
 img,svg{image-rendering:auto}
 @media (min-width:900px){main,.sheet>*:not(.shd){zoom:calc(var(--fz,1) * 1.2)}header .hw,.shd{zoom:1.15}nav{zoom:1.1}}
 @media (min-width:1400px){main,.sheet>*:not(.shd){zoom:calc(var(--fz,1) * 1.35)}header .hw,.shd{zoom:1.25}}
-.gxcmp{display:grid;gap:10px;margin-top:4px}.gx{border:1px solid var(--line);border-left:5px solid var(--k);padding:10px 12px;background:color-mix(in srgb,var(--k) 9%,transparent)}.gx.gxa{--k:#e0703c}.gx.gxb{--k:#1d9e75}
+.gxcmp{display:grid;gap:10px;margin-top:4px}.gx{border:1px solid var(--line);border-left:5px solid var(--k);padding:10px 12px;background:color-mix(in srgb,var(--k) 9%,transparent)}.gx.gxa{--k:#e0703c}.gx.gxb{--k:#1d9e75}.gx.gxc{--k:#3b82d6}.gx.gxd{--k:#8b6ad8}.gxold{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:14px}.gxck{overflow-wrap:anywhere}
 .gxct{font-weight:700;font-size:15px}.gxcm{font-size:15px;font-weight:700;color:light-dark(color-mix(in srgb,var(--k) 72%,#000),color-mix(in srgb,var(--k) 60%,#fff))}
 .gxcf{display:flex;align-items:center;gap:10px;margin-top:6px}.gxcf span{flex:1;min-width:0;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 4px}.gxcf b{display:block;font-size:17px;line-height:1.7}.gxcf small{display:block;font-size:12.5px;line-height:1.7}.gxcf i{font-style:normal;font-size:22px;font-weight:700;color:var(--k)}.gxck{font-size:14px;line-height:2}
 .secs{display:flex;background:rgba(0,0,0,.22);border-radius:12px;padding:3px;gap:3px}
@@ -1582,7 +1582,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='119';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='120';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
