@@ -806,18 +806,28 @@ function chunks(t){t=String(t||'').replace(/[{}]/g,'').trim();if(!t)return[];
   return out}
 let sayGen=0;
 function jaVol(){try{const v=+P.o.vol;return v>0&&v<=1?v:1}catch(e){return 1}}
+/* one voice at a time: a new sound first silences the old one and leaves iOS a short gap, else the two run together or the first syllable is lost */
+let cutAt=0;const cutSay=()=>{try{const S2=speechSynthesis;if(S2.speaking||S2.pending){S2.cancel();cutAt=Date.now()}}catch(e){}};
+/* spoken form: "A / B" gets a pause between, the same reading is not said twice */
+const spk=t=>{const p=ttsFix(String(t||'')).split(/\s*[\/／]\s*/).map(x=>x.trim()).filter(Boolean);return p.filter((x,i)=>p.indexOf(x)===i).join('。')};
 async function jaSpeak(text,rate,gen,vo){const S2=window.speechSynthesis;if(!S2)return;
-  for(const c of chunks(ttsFix(text))){if(gen!==undefined&&gen!==sayGen)return;
-    await new Promise(res=>{const u=new SpeechSynthesisUtterance(c);u.lang='ja-JP';u.rate=rate||.9;u.volume=jaVol();if(!jaV)pickV();if(jaV)u.voice=jaV;if(vo){if(vo.voice)u.voice=vo.voice;u.pitch=vo.pitch}
-      window._uq.push(u);if(window._uq.length>20)window._uq.shift();
-      let done=false,started=false;const fin=()=>{if(!done){done=true;clearTimeout(to);clearInterval(st);res()}};
-      u.onstart=()=>{started=true};u.onend=fin;u.onerror=fin;
-      const to=setTimeout(fin,6000+c.length*400/(rate||.9));
-      let tries=0;const go=()=>{try{if(S2.paused)S2.resume();S2.speak(u)}catch(e){fin()}};
-      const st=setInterval(()=>{if(done||started){clearInterval(st);return}if(gen!==undefined&&gen!==sayGen){clearInterval(st);fin();return}if(++tries>2){clearInterval(st);fin();return}try{S2.cancel()}catch(e){}setTimeout(go,120)},1500);
+  const w=cutAt+(IOS?220:80)-Date.now();if(w>0)await new Promise(r=>setTimeout(r,w));
+  for(const c of chunks(spk(text))){if(gen!==undefined&&gen!==sayGen)return;
+    await new Promise(res=>{let u=null,done=false,started=false,tries=0;
+      const fin=()=>{if(!done){done=true;clearTimeout(to);clearInterval(st);res()}};
+      /* every try gets its own utterance, so the cancelled one can no longer report "finished" and let the next line start early */
+      const go=()=>{if(done)return;if(gen!==undefined&&gen!==sayGen)return fin();
+        const x=u=new SpeechSynthesisUtterance(c);x.lang='ja-JP';x.rate=rate||.85;x.volume=jaVol();if(!jaV)pickV();if(jaV)x.voice=jaV;if(vo){if(vo.voice)x.voice=vo.voice;x.pitch=vo.pitch}
+        x.onstart=()=>{if(x===u)started=true};x.onend=x.onerror=()=>{if(x===u)fin()};
+        window._uq.push(x);if(window._uq.length>20)window._uq.shift();
+        try{if(S2.paused)S2.resume();S2.speak(x)}catch(e){fin()}};
+      const to=setTimeout(()=>{const x=u;u=null;if(x)try{S2.cancel()}catch(e){}fin()},8000+c.length*450/(rate||.85));
+      const st=setInterval(()=>{if(gen!==undefined&&gen!==sayGen)return fin();if(done||started){clearInterval(st);return}
+        if(S2.speaking&&!S2.pending&&tries===0){tries=1;return}
+        if(++tries>3)return fin();u=null;try{S2.cancel()}catch(e){}setTimeout(go,250)},1800);
       go()})}}
 function rxGo(id){const pb=$('pbr');if(pb&&!pb.hidden&&P.full){if(P.on)P.pause();P._ret=true;P.full=false;P.draw()}if($('sheet').classList.contains('on')&&cur){XB.push([cur.id,seq,$('sheet').scrollTop]);cur=BY[id];seq=[...new Set([...seq,id])];drawD();jumpTop();try{history.pushState({d:1,x:1},'')}catch(e){}}else openD(id)}
-function relPop(w,m){document.getElementById('rxp')?.remove();const d=document.createElement('div');d.id='rxp';const rd=(VD.N1&&VD.N1.relr||{})[w]||'';d.innerHTML=`<div class="rxc">${rd?`<div class="rxr">${esc(rd)}</div>`:''}<div class="rxw">${esc(w)}</div><div class="rxm">${esc(m)}</div><div class="rxn">${(L=>L.length?`ဒီထဲမှာ ပါတဲ့ စကားလုံးတွေ —</div><div class="rxl">${L.map(x=>`<button data-rxo="${x.id}"><em>${x.vl}</em> ${esc(x.h)} <small>${esc(x.m)}</small></button>`).join('')}`:'N5–N1 စကားလုံးစာရင်းထဲ သီးသန့် မပါသေးတဲ့ ဆက်စပ်စကားပါ')(RXP(w))}</div><div class="rxa"><button class="rxs">🔊 အသံ</button><a class="rxd" href="https://jisho.org/search/${encodeURIComponent(w)}" target="_blank" rel="noopener">📖 အဘိဓာန်</a><button class="rxx">ပိတ်မယ်</button></div></div>`;d.addEventListener('click',e=>{e.stopPropagation();const go=e.target.closest('[data-rxo]');if(go){d.remove();rxGo(go.dataset.rxo);return}if(e.target.closest('.rxs')){speak(rd||w,'ja-JP');return}if(e.target.closest('.rxx')||e.target===d)d.remove()});document.body.appendChild(d);speak(rd||w,'ja-JP')}
+function relPop(w,m){document.getElementById('rxp')?.remove();const d=document.createElement('div');d.id='rxp';const rd=(VD.N1&&VD.N1.relr||{})[w]||'';d.innerHTML=`<div class="rxc">${rd?`<div class="rxr">${esc(rd)}</div>`:''}<div class="rxw">${esc(w)}</div><div class="rxm">${esc(m)}</div><div class="rxn">${(L=>L.length?`ဒီထဲမှာ ပါတဲ့ စကားလုံးတွေ —</div><div class="rxl">${L.map(x=>`<button data-rxo="${x.id}"><em>${x.vl}</em> ${esc(x.h)} <small>${esc(x.m)}</small></button>`).join('')}`:'N5–N1 စကားလုံးစာရင်းထဲ သီးသန့် မပါသေးတဲ့ ဆက်စပ်စကားပါ')(RXP(w))}</div><div class="rxa"><button class="rxs">🔊 အသံ</button><a class="rxd" href="https://jisho.org/search/${encodeURIComponent(w)}" target="_blank" rel="noopener">📖 အဘိဓာန်</a><button class="rxx">ပိတ်မယ်</button></div></div>`;d.addEventListener('click',e=>{e.stopPropagation();const go=e.target.closest('[data-rxo]');if(go){d.remove();rxGo(go.dataset.rxo);return}if(e.target.closest('.rxs')){say(rd||w);return}if(e.target.closest('.rxx')||e.target===d)d.remove()});document.body.appendChild(d);say(rd||w)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rx]');if(!b)return;e.stopPropagation();e.preventDefault();relPop(b.dataset.rx,b.dataset.rm||'')},true);
 function speak(text,lang,rate){return new Promise(res=>{const S2=window.speechSynthesis;
   if(lang==='my'&&!myV){P.show(text,'my');setTimeout(res,Math.max(1400,text.length*75)/(rate||1));return}
@@ -848,7 +858,7 @@ const P={q:[],i:0,on:false,run:0,name:'',wl:null,full:true,
   meta(o){try{if(!navigator.mediaSession||!o||typeof MediaMetadata==='undefined')return;navigator.mediaSession.metadata=new MediaMetadata({title:(o.sec==='gram'?clean(o.p):o.h)+'  '+clean(o.m).slice(0,40),artist:'JLPT 勉強 · '+(this.i+1)+'/'+this.q.length,album:(this.gn&&this.gn[this.q[this.i]])||this.name})}catch(e){}},
   start(ids,name,gn,at){if(!ids.length)return;this.q=ids;this.i=at||0;this.name=name;this.gn=gn||{};this.full=true;LP.put();this.bar(true);this.play()},
   async play(){const me=++this.run;this.on=true;this.lock(true);this.keep(true);this.draw();
-    sayGen++;try{speechSynthesis.cancel()}catch(e){}
+    sayGen++;cutSay();
     await new Promise(r=>setTimeout(r,150));if(!this.on||me!==this.run)return;
     while(this.on&&me===this.run&&this.i<this.q.length){const o=BY[this.q[this.i]];this.draw();this.meta(o);
       if(o){const qz=this.o.quiz&&o.sec!=='kan';this.hid=qz;this.qh();let k=0;for(const [t,l,rr] of segs(o)){if(!this.on||me!==this.run)return;await speak(t,l,rr||this.o.rate);if(!this.on||me!==this.run)return;await new Promise(r=>setTimeout(r,(qz&&k===0)?3500:2000));if(qz&&k===0){this.hid=false;this.qh()}k++}this.hid=false;this.qh()}
@@ -859,7 +869,7 @@ const P={q:[],i:0,on:false,run:0,name:'',wl:null,full:true,
   mark(k){const id=this.q[this.i];if(!id)return;if(k==='star'){if(M.star[id])delete M.star[id];else M.star[id]=1;save()}else if(k==='no'){grade(id,false);M.star[id]=1;save()}else{grade(id,true);M.learned[id]=1;save()}
     try{header()}catch(e){}if(k!=='star'){this.toast(k==='no'?'✗ မသိသေး — ★ မှတ်ပြီး ယနေ့ ပြန်ပြပါမယ်':'✓ သိပြီ — နောက်ရက်မှ ပြန်ပြပါမယ်');this.hid=false;if(this.on)this.go(1);else{this.go(1)}}else this.draw()},
   toast(t){const b=$('pbr');if(!b)return;let e=$('ptst');if(e)e.remove();e=document.createElement('div');e.id='ptst';e.className='ptst';e.textContent=t;b.appendChild(e);setTimeout(()=>e.remove(),1800)},
-  pause(){this.hid=false;this.on=false;this.run++;sayGen++;try{speechSynthesis.cancel()}catch(e){}this.lock(false);this.keep(false);this.draw()},
+  pause(){this.hid=false;this.on=false;this.run++;sayGen++;cutSay();this.lock(false);this.keep(false);this.draw()},
   go(d){this.i=Math.max(0,Math.min(this.q.length-1,this.i+d));if(this.on)this.play();else this.draw()},
   stop(){this.pause();LP.at();this.bar(false);LP.pill()},
   async lock(v){try{if(v&&'wakeLock' in navigator&&!this.wl)this.wl=await navigator.wakeLock.request('screen');if(!v&&this.wl){this.wl.release();this.wl=null}}catch(e){}},
@@ -915,10 +925,10 @@ document.addEventListener('click',e=>{const c=e.target.closest('[data-pj],[data-
   if(d.pj){if(P.on)P.pause();P._ret=!!P.full;P.full=false;P.draw();openD(d.pj);return}
   if(d.pc==='pp'&&!P.on){try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='ja-JP';speechSynthesis.speak(u)}catch(e){}}
   if(d.pc){({pp:()=>P.on?P.pause():P.play(),prev:()=>P.go(-1),next:()=>P.go(1),x:()=>P.stop(),set:()=>P.settings(),min:()=>{P.full=false;P.draw()},max:()=>{P.full=true;P.draw()},myhelp:()=>sayMsg(MYMSG),no:()=>P.mark('no'),ok:()=>P.mark('ok'),star:()=>P.mark('star'),rev:()=>{P.hid=false;P.qh()},furi:()=>{$('fub').click();setTimeout(()=>P.draw(),0)},fzd:()=>{setFz(fzNow()-10);P.toast(fzNow()+'%')},fzu:()=>{setFz(fzNow()+10);P.toast(fzNow()+'%')},thm:()=>$('thb').click()})[d.pc]();return}
-  if(d.pvt){const v=jaVoices().find(x=>x.name===d.pvt);sayGen++;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('パン、バン。きょう、ちょう。かき、かぎ。');u.lang='ja-JP';u.rate=O.wr||.7;u.volume=jaVol();if(v)u.voice=v;window._uq.push(u);speechSynthesis.speak(u)}catch(e){}return}
+  if(d.pvt){const v=jaVoices().find(x=>x.name===d.pvt);if(P.on)P.pause();cutSay();jaSpeak('パン、バン。きょう、ちょう。かき、かぎ。',O.wr||.7,++sayGen,v?{voice:v,pitch:1}:undefined);return}
   if(d.pvn){try{localStorage.setItem('jlptg-vn',d.pvn)}catch(e){}pickV();$('pst').remove();P.settings();return}
   if(d.pwr)O.wr=+d.pwr;
-  if(d.pvol){O.vol=+d.pvol;P.saveO();if(!P.on){sayGen++;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('こんにちは');u.lang='ja-JP';u.volume=O.vol;if(jaV)u.voice=jaV;window._uq.push(u);speechSynthesis.speak(u)}catch(e){}}$('pst').remove();P.settings();return}
+  if(d.pvol){O.vol=+d.pvol;P.saveO();if(!P.on){cutSay();jaSpeak('こんにちは',.85,++sayGen)}$('pst').remove();P.settings();return}
   if(d.po){O[d.po]=c.checked?1:0}if(d.pr)O.rate=+d.pr;if(d.prep)O.rep=+d.prep;if(d.pg!==undefined)O.gap=+d.pg;P.saveO();
   if(!d.po){$('pst').remove();P.settings()}},true);
 
@@ -977,14 +987,14 @@ const T=new Proxy({},{get:(o,t)=>KN[t]?'問題'+KN[t]+' '+TN[t]:TL(t,QZ&&QZ.lv||
 const samePos=(o,ex)=>{const A=VD[o.vl].arr.filter(x=>!ex.has(x.id));return [...shuf(A.filter(x=>x.pos===o.pos)),...shuf(A.filter(x=>x.pos!==o.pos))]};
 const meanOf=h=>{const id=V.head[h];return id?BY[id].m:''};
 const sayMsg=m=>{let d=document.getElementById('saymsg');if(!d){d=document.createElement('div');d.id='saymsg';d.style.cssText='position:fixed;left:12px;right:12px;bottom:84px;z-index:9999;background:#1d2030;color:#fff;border-radius:14px;padding:12px 14px;font:500 14px/1.6 "Noto Sans Myanmar",sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.3)';d.onclick=()=>d.remove();document.body.appendChild(d)}d.textContent=m;clearTimeout(d._t);d._t=setTimeout(()=>d.remove(),7000)};
-let jaV=null;const vScore=v=>(/Enhanced|Premium|拡張|高品質|Neural|Natural|Online/i.test(v.name)?10:0)+(/Kyoko|O-ren|Otoya|Hattori|Nanami|Google|Siri/i.test(v.name)?5:0)+(v.localService===false?1:0);
-const jaVoices=()=>{try{return speechSynthesis.getVoices().filter(v=>/^ja/i.test(v.lang)).sort((a,b)=>vScore(b)-vScore(a))}catch(e){return[]}};
+let jaV=null;const vOdd=v=>/Eddy|Flo\b|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|eloquence/i.test(v.name+' '+(v.voiceURI||''));const vScore=v=>(vOdd(v)?-20:0)+(/Enhanced|Premium|拡張|高品質|Neural|Natural|Online|premium|enhanced/i.test(v.name+' '+(v.voiceURI||''))?10:0)+(/Kyoko|O-ren|Otoya|Hattori|Nanami|Google|Siri/i.test(v.name)?5:0)+(v.localService===false?1:0);
+const jaVoices=()=>{try{const L=speechSynthesis.getVoices().filter(v=>/^ja/i.test(v.lang)),G=L.filter(v=>!vOdd(v));return (G.length?G:L).sort((a,b)=>vScore(b)-vScore(a))}catch(e){return[]}};
 const pickV=()=>{try{const vs=jaVoices();let n='';try{n=localStorage.getItem('jlptg-vn')||''}catch(e){}jaV=(n&&vs.find(v=>v.name===n))||vs[0]||null}catch(e){}};
 try{if(window.speechSynthesis){pickV();speechSynthesis.onvoiceschanged=pickV}}catch(e){}
 const say=t=>{try{const S2=window.speechSynthesis;if(!S2||typeof SpeechSynthesisUtterance==='undefined'){sayMsg('ဒီ browser/app မှာ အသံထွက် မရပါ။ Safari ဒါမှမဟုတ် Chrome နဲ့ ဖွင့်ကြည့်ပါ။');return}
- const g=++sayGen,was=S2.speaking||S2.pending;if(was)S2.cancel();if(P.on)P.pause();
+ const w0=S2.speaking||S2.pending;if(P.on)P.pause();cutSay();if(w0)cutAt=Date.now();const g=++sayGen;
  let ok=false;const chk=setInterval(()=>{if(S2.speaking){ok=true;clearInterval(chk)}},100);setTimeout(()=>clearInterval(chk),2500);
- jaSpeak(t,.9,g);setTimeout(()=>{if(!ok&&!S2.speaking&&g===sayGen)sayMsg(S2.getVoices().some(v=>/^ja/i.test(v.lang))?'အသံ မထွက်ရင် ဖုန်းဘေးက Silent (အသံပိတ်) ခလုတ်ကို ဖွင့်ပြီး volume တိုးပါ။ Claude app ထဲမှာ မရရင် Safari နဲ့ ဖွင့်ကြည့်ပါ။':'ဒီဖုန်း/app မှာ ဂျပန်အသံ မရှိသေးပါ။ Settings → Accessibility → Read & Speak (ဒါမှမဟုတ် Spoken Content) → Voices → 日本語 ထည့်ပါ။ ဒါမှမဟုတ် Safari နဲ့ ဖွင့်ကြည့်ပါ။')},2600)}catch(e){sayMsg('အသံဖွင့်လို့ မရပါ: '+e.message)}};
+ jaSpeak(t,clean(t).length<=8?.75:.85,g);setTimeout(()=>{if(!ok&&!S2.speaking&&g===sayGen)sayMsg(S2.getVoices().some(v=>/^ja/i.test(v.lang))?'အသံ မထွက်ရင် ဖုန်းဘေးက Silent (အသံပိတ်) ခလုတ်ကို ဖွင့်ပြီး volume တိုးပါ။ Claude app ထဲမှာ မရရင် Safari နဲ့ ဖွင့်ကြည့်ပါ။':'ဒီဖုန်း/app မှာ ဂျပန်အသံ မရှိသေးပါ။ Settings → Accessibility → Read & Speak (ဒါမှမဟုတ် Spoken Content) → Voices → 日本語 ထည့်ပါ။ ဒါမှမဟုတ် Safari နဲ့ ဖွင့်ကြည့်ပါ။')},2600)}catch(e){sayMsg('အသံဖွင့်လို့ မရပါ: '+e.message)}};
 if(!('speechSynthesis' in window))document.documentElement.classList.add('nosay');
 const exHL=t=>esc(t).replace(/\{(.*?)\}/,'<b class="hl" style="--c:var(--red)">$1</b>');
 const uname=(u,vl=S.vlv)=>true?(['','あ行','か行','さ行','た行','な行','は行','ま行','や行','ら行','わ行'][u]||''):(['','နာမ်','ကြိယာ','နာမဝိသေသန','ကြိယာဝိသေသန','ရှေ့ထား'][u]||'');
@@ -1554,7 +1564,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='102';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='103';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
