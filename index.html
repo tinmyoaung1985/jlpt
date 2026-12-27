@@ -779,7 +779,22 @@ const clean=t=>String(t||'').replace(/<rt[^>]*>[\s\S]*?<\/rt>/gi,'').replace(/<r
 const HA='\uE002',HE='\uE003';const GFIX=[[/^([~～〜])方(?=\s|$)/,'$1かた']];
 const rubyRd=p=>{let t=String(p||'').replace(/<ruby[^>]*>[\s\S]*?<rt[^>]*>([\s\S]*?)<\/rt>[\s\S]*?<\/ruby>/gi,(m,r)=>r.replace(/は/g,HA).replace(/へ/g,HE));for(const[a,b]of GFIX)t=t.replace(a,b);return t};
 const gsay=p=>clean(rubyRd(p)).replace(/は(?!ず|じめ|や|ばか)/g,'わ').replace(/へ(?=$|[\s\/／)）])/g,'え').replace(/(^|[\s\/／(（])[~～〜]/g,'$1').replace(/[~～〜]/g,'、').replace(/\uE002/g,'は').replace(/\uE003/g,'へ');
-const TTSFIX=[[/応え/g,'こたえ']];const ttsFix=t=>{for(const[a,b]of TTSFIX)t=t.replace(a,b);return t};
+/* kanji the phone voices tend to misread: spoken text only, what is shown stays as written (no lookbehind: old iOS) */
+const TTSFIX=[[/応え/g,'こたえ'],
+ [/その後(?![ろ一-龥])/g,'そのご'],[/([のたる])後(?![ろほ一-龥])/g,'$1あと'],[/([のた])後片/g,'$1あとかた'],[/(^|[^一-龥])後で/g,'$1あとで'],[/真後ろ/g,'まうしろ'],[/後ろ/g,'うしろ'],
+ [/年配の方/g,'年配のかた'],[/あの方は/g,'あのかたは'],[/明け方/g,'あけがた'],[/な方([をへがに])/g,'なほう$1'],
+ [/束の間/g,'つかのま'],[/和室の間/g,'和室のま'],[/瞬く間/g,'またたくま'],[/という間/g,'というま'],[/([のいる])間(?=[、にでかも]|$)/g,'$1あいだ'],
+ [/辛い物/g,'からい物'],[/カレーは辛い/g,'カレーはからい'],[/のは辛い/g,'のはつらい'],
+ [/席は空い/g,'席はあい'],[/手が空い/g,'手があい'],
+ [/朝の市場/g,'朝のいちば'],[/魚市場/g,'うおいちば'],
+ [/この角は直角/g,'このかくは直角'],[/([の])角([をに])/g,'$1かど$2'],[/四つ角/g,'よつかど'],[/紙の表/g,'紙のおもて'],
+ [/上([らりるっ])/g,'のぼ$1'],[/([たい])上([でにはの])/g,'$1うえ$2'],[/の上な/g,'のうえな'],
+ [/判決が下る/g,'判決がくだる'],[/判決を下し/g,'判決をくだし'],[/^下り/g,'くだり'],[/を下り/g,'をおり'],[/が下り/g,'がおり'],
+ [/(窓|ドア)が開い/g,'$1があい'],[/、開いていた/g,'、あいていた'],[/ウィンドウが開い/g,'ウィンドウがひらい'],[/を開い/g,'をひらい'],[/を開く/g,'をひらく'],[/開か/g,'ひらか'],
+ [/日の入り/g,'日のいり'],[/気に入/g,'きにい'],[/(^|[^一-龥])入([るらっ]|り(?!口|れ))/g,'$1はい$2'],
+ [/何([でだとの])/g,'なん$1'],
+ [/(^|[でのい、])金([をが。])/g,'$1かね$2'],[/^金の/g,'きんの'],[/生の魚/g,'なまの魚']];
+const ttsFix=t=>{for(const[a,b]of TTSFIX)t=t.replace(a,b);return t};
 const exSay=o=>{let s=String((o&&o.ex&&o.ex[0])||'');const k=(o.k||'').replace(/[～〜]/g,''),y=(o.y||'').replace(/[～〜（(].*$/,'').replace(/[～〜]/g,'');if(k&&y&&/[\u4e00-\u9fff々]/.test(k)){const m=k.match(/[ぁ-ん]+$/),r=m?m[0]:'';let ks=k,ys=y;if(r&&y.endsWith(r)){ks=k.slice(0,-r.length);ys=y.slice(0,-r.length)}if(ks&&ys&&/^[\u4e00-\u9fff々ぁ-ん]+$/.test(ks))s=s.replace(/\{([^}]*)\}/g,(a,b)=>'{'+b.split(ks).join(ys)+'}')}return ttsFix(clean(s))};
 const jread=o=>clean(o.y||o.h).replace(/（.*?）|\(.*?\)/g,'');
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -792,7 +807,7 @@ function chunks(t){t=String(t||'').replace(/[{}]/g,'').trim();if(!t)return[];
 let sayGen=0;
 function jaVol(){try{const v=+P.o.vol;return v>0&&v<=1?v:1}catch(e){return 1}}
 async function jaSpeak(text,rate,gen,vo){const S2=window.speechSynthesis;if(!S2)return;
-  for(const c of chunks(text)){if(gen!==undefined&&gen!==sayGen)return;
+  for(const c of chunks(ttsFix(text))){if(gen!==undefined&&gen!==sayGen)return;
     await new Promise(res=>{const u=new SpeechSynthesisUtterance(c);u.lang='ja-JP';u.rate=rate||.9;u.volume=jaVol();if(!jaV)pickV();if(jaV)u.voice=jaV;if(vo){if(vo.voice)u.voice=vo.voice;u.pitch=vo.pitch}
       window._uq.push(u);if(window._uq.length>20)window._uq.shift();
       let done=false,started=false;const fin=()=>{if(!done){done=true;clearTimeout(to);clearInterval(st);res()}};
@@ -1422,8 +1437,11 @@ B.addEventListener('click',e=>{e.stopPropagation();set(!H.classList.contains('mi
 let FD=null,loading=null,on=false;
 const isK=c=>/[一-鿿々〆ヶ]/.test(c),isR=c=>/[\u4e00-\u9fff]/.test(c),isH=c=>/[ぁ-ゟ]/.test(c);
 const SKIP='script,style,textarea,input,ruby,rt,header,nav,.fhd,.gt,.shd,.rel b,.kr,.vk,.kk,.kex b,.kq,.ul,[data-opt],.opt,.fc,.chip0,[data-nf],.kbig,.kso,#fzp,.say,.nofu';
+/* readings that depend on the words before them: [text before, kanji, reading, text after] */
+const CTX=[[/(窓|ドア)が$/,'開','あ',/^い/],[/、$/,'開','あ',/^いていた/],[/あの$/,'方','かた',/^は/],[/年配の$/,'方','かた',/^/],[/カレーは$/,'辛','から',/^/],[/^|./,'辛','から',/^い物/],[/この$/,'角','かく',/^は直角/],[/^$/,'下','くだ',/^り/],[/(あっと|という)$/,'間','ま',/^/],[/(和室|束)の$/,'間','ま',/^/],[/^|./,'瞬','またた',/^く間/],[/瞬く$/,'間','ま',/^/],[/^|./,'生','なま',/^の魚/],[/紙の$/,'表','おもて',/^/],[/^$/,'金','きん',/^の/]];
 function conv(t){const L=FD.L,F=FD.F;let o='',i=0,n=t.length,ch=false;
  while(i<n){const c=t[i];if(!isK(c)){o+=esc1(c);i++;continue}
+  const cx=CTX.find(x=>x[1]===c&&x[3].test(t.slice(i+1))&&x[0].test(t.slice(0,i)));if(cx){o+=`<ruby class="fu">${c}<rt>${cx[2]}</rt></ruby>`;ch=true;i++;continue}
   let hit=null;for(let l=Math.min(10,n-i);l>=1;l--){const sfx=t.substr(i,l),e=L[sfx];if(e&&(!e[1]||!isK(t[i+l]||''))){if(l===1&&!e[1]&&(isR(t[i-1]||'')||isR(t[i+1]||''))&&F[c])break;hit=[sfx,e[0]];break}}
   if(hit){const[sf,segs]=hit;let j=0;for(const[a,len,r]of segs){if(a>j)o+=esc1(sf.slice(j,a));o+=`<ruby class="fu">${esc1(sf.substr(a,len))}<rt>${r}</rt></ruby>`;j=a+len}if(j<sf.length)o+=esc1(sf.slice(j));i+=sf.length;ch=true;continue}
   const f=F[c];if(f){const r=(isH(t[i+1]||'')&&!isK(t[i-1]||''))?f[1]:f[0];o+=`<ruby class="fu g">${c}<rt>${r}</rt></ruby>`;ch=true}else o+=c;i++}
@@ -1536,7 +1554,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='97';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='98';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
