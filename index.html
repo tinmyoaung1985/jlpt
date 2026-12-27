@@ -251,6 +251,7 @@ nav button[aria-pressed=true]{color:light-dark(var(--hd),color-mix(in srgb,var(-
 .sheet.on{display:block}
 .shd{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top) + 6px) 8px 6px;background:var(--c);color:#fff}
 .shd button{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:10px;min-width:44px;min-height:44px;font-size:18px}
+.bk2{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:3;min-height:48px;padding:0 20px;border:0;border-radius:24px;background:var(--hd);color:#fff;font:inherit;font-size:15px;box-shadow:0 8px 22px rgba(0,0,0,.35);touch-action:manipulation}.sheet>.bk2{zoom:1!important}.shd button{touch-action:manipulation;position:relative}
 .shd .gt{flex:1;font-size:13px;line-height:1.4;padding:0 4px}
 .dbody{max-width:760px;margin:0 auto;padding:16px 14px}
 .dp{font-family:"Noto Sans JP",sans-serif;font-size:26px;font-weight:700;line-height:1.9;margin:0 0 6px;border-bottom:3px solid var(--c);padding-bottom:6px}
@@ -717,7 +718,7 @@ function RXP(t){RX(t);const out=[];let i=0;while(i<t.length){let hit=null;for(le
 function RLS(o){const L=[...SYN(o),...ANT(o),...REL(o)],hs=new Set(L.map(x=>x.h.replace(/な$/,''))),ids=new Set([o.id,...L.map(x=>x.id)]);
   return (o.rel||[]).filter(r=>!hs.has(r[0].replace(/な$/,''))).map(r=>[r[0],r[1],RX(r[0])]).filter(r=>{if(!r[2])return true;if(ids.has(r[2].id))return false;ids.add(r[2].id);return true})}
 const relSec=(t,L)=>L.length?`<div class="sec"><h3>${t}</h3>${L.map(x=>`<button class="rel xr syn" data-id="${x.id}"><b>${esc(x.h)}${x.k?`<small>${esc(x.y)}</small>`:''}</b><span><em class="vno">${vno(x)}</em> ${esc(x.m)}</span></button>`).join('')}</div>`:'';
-function drawD(){drawD0();addSay();KSO.show(cur&&cur.sec==='kan'?cur:null)}
+function drawD(){drawD0();if(!$('bk2'))$('sheet').insertAdjacentHTML('beforeend','<button id="bk2" class="bk2" aria-label="နောက်သို့">← ပြန်သွားမယ်</button>');addSay();KSO.show(cur&&cur.sec==='kan'?cur:null)}
 /* stroke order animation (KanjiVG data, loaded per level on first use) */
 const KSO=(()=>{const D={},NS='http://www.w3.org/2000/svg';let run=0,P=[],T=[],at=0,play=false,slow=false,num=true,box=null,o=null;
   const load=l=>D[l]||(D[l]=fetch('strokes_'+l.toLowerCase()+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete D[l];throw e}));
@@ -1284,7 +1285,7 @@ document.addEventListener('click',e=>{
   if(t.classList.contains('my')){if(S.hideTr)t.style.filter='none';return}
   switch(t.id){
     case 'hm':S.hideM=!S.hideM;t.setAttribute('aria-pressed',S.hideM);$('lst').classList.toggle('hidem',S.hideM);break;
-    case 'bk':history.state&&history.state.d?history.back():closeD();break;
+    case 'bk':case 'bk2':goBack();break;
     case 'pv':step(-1);break;case 'nx':step(1);break;
     case 'lb':M.learned[cur.id]?delete M.learned[cur.id]:M.learned[cur.id]=1;save();drawD();header();break;
     case 'sb':M.star[cur.id]?delete M.star[cur.id]:M.star[cur.id]=1;save();drawD();break;
@@ -1339,7 +1340,11 @@ const EX=(()=>{const X=$('exm');let D=null,L='N1',K='A',x=null,pk=[],od=[],bk=-1
     if(e.target.closest('#home')){e.stopPropagation();shut();return}
     if(e.target.closest('[data-ext]')){e.stopPropagation();EX.open(S.sec==='voc'?S.vlv:S.sec==='kan'?S.klv:S.lv,'A')}},true);
   document.addEventListener('keydown',e=>{if(H.hidden)return;if(['Escape','Enter',' '].includes(e.key)){e.preventDefault();shut()}e.stopImmediatePropagation()},true)})();
-addEventListener('popstate',()=>{if(!$('sheet').classList.contains('on'))return;if(XB.length){const [id,s,y]=XB.pop();cur=BY[id];seq=s;drawD();keepAt($('sheet'),y||0)}else closeD()});
+/* the back button acts at once and only then tidies the browser history: waiting for the phone's own "went back" event left the button dead when that event never came */
+let popSkip=0;const popT=()=>Date.now()<popSkip;
+function backOne(){if(!$('sheet').classList.contains('on'))return;if(XB.length){const [id,s,y]=XB.pop();cur=BY[id];seq=s;drawD();keepAt($('sheet'),y||0)}else closeD()}
+function goBack(){const h=history.state&&history.state.d;try{backOne()}catch(e){$('sheet').classList.remove('on');document.body.style.overflow=''}if(h){popSkip=Date.now()+700;try{history.back()}catch(e){popSkip=0}}}
+addEventListener('popstate',()=>{if(popT()){popSkip=0;return}backOne()});
 /* keyboard: player, flashcards, quiz */
 let kSp=false;
 addEventListener('keydown',e=>{
@@ -1571,7 +1576,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='107';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='108';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
