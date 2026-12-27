@@ -488,6 +488,7 @@ body.kan .playall,body.kan .gp{display:none!important}
 .pw,.pcur{cursor:pointer}
 #plb{position:fixed;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:8;display:flex;max-width:calc(100vw - 24px);border-radius:26px;overflow:hidden;background:var(--hd);color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 #plb[hidden],body.plon #plb{display:none}#plb button{border:0;background:none;color:#fff;min-height:50px;font-size:14px}
+.xs{display:inline-block;line-height:1.25;padding:0 2px;margin:0 1px;background:linear-gradient(to top right,transparent calc(50% - 1.1px),#e5484d calc(50% - .6px),#e5484d calc(50% + .6px),transparent calc(50% + 1.1px)),linear-gradient(to bottom right,transparent calc(50% - 1.1px),#e5484d calc(50% - .6px),#e5484d calc(50% + .6px),transparent calc(50% + 1.1px))}
 #plb .g{padding:0 4px 0 16px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#plb .c{flex:0 0 42px;opacity:.8}
 body:has(#plb:not([hidden])) main{padding-bottom:150px}body.plon main{padding-bottom:260px!important}
 @media (hover:none){.pkb{display:none}}
@@ -770,9 +771,9 @@ function drawD0(){
     ${(()=>{const RL=RLS(o);return RL.length?`<div class="sec"><h3>ဆက်စပ်စကား (≒)</h3>${RL.map(([w,m,x])=>x?`<button class="rel xr syn" data-id="${x.id}"><b>${esc(w)}</b><span><em class="vno">${vno(x)}</em> ${esc(m)}</span></button>`:`<div class="rel"><b><button class="rxb" data-rx="${esc(w)}" data-rm="${esc(m.replace(/^↔ /,''))}">${esc(w)}</button></b><span>${esc(m)}</span></div>`).join('')}</div>`:''})()}
     ${gr}${acts}</div>`;return}
   sh.innerHTML=top+`<div class="dbody"><h2 class="dp"><small>${o.lv} #${o.no}</small>${o.p}</h2>
-  ${sec('mean','အဓိပ္ပါယ်',o.m)}${sec('form','တွဲပုံ',o.f)}
+  ${sec('mean','အဓိပ္ပါယ်',o.m)}${sec('form','တွဲပုံ',xs(o.f))}
   <div class="sec ${S.hideTr?'hidetr':''}"><h3>ဥပမာ</h3><div class="v">${o.e}</div><div class="trt"><button id="trb">${S.hideTr?'ဘာသာပြန် ပြမယ်':'ဘာသာပြန် ဖုံးမယ် (ကိုယ်တိုင်စမ်း)'}</button></div></div>
-  ${sec('','မှတ်ချက်',o.n)}${o.c?sec('','နှိုင်းယှဉ်',linkify(o.c,o.lv)):''}${acts}</div>`;
+  ${sec('','မှတ်ချက်',o.n)}${o.c?sec('','နှိုင်းယှဉ်',xs(linkify(o.c,o.lv))):''}${acts}</div>`;
 }
 function step(d){const i=seq.indexOf(cur.id)+d;if(i<0||i>=seq.length)return;cur=BY[seq[i]];drawD();jumpTop()}
 
@@ -783,6 +784,7 @@ const clean=t=>String(t||'').replace(/<rt[^>]*>[\s\S]*?<\/rt>/gi,'').replace(/<r
 /* patterns are read with their own furigana (～度に = たびに, not どに); は/へ inside a reading are shielded from the particle rules */
 const HA='\uE002',HE='\uE003';const GFIX=[[/^([~～〜])方(?=\s|$)/,'$1かた']];
 const rubyRd=p=>{let t=String(p||'').replace(/<ruby[^>]*>[\s\S]*?<rt[^>]*>([\s\S]*?)<\/rt>[\s\S]*?<\/ruby>/gi,(m,r)=>r.replace(/は/g,HA).replace(/へ/g,HE));for(const[a,b]of GFIX)t=t.replace(a,b);return t};
+const xs=f=>(f||'').replace(/(ます|ない)-stem/g,'<span class="xs">$1</span>').replace(/Vます(?=\s*[+\/])/g,'V <span class="xs">ます</span>');
 const gsay=p=>clean(rubyRd(p)).replace(/は(?!ず|じめ|や|ばか)/g,'わ').replace(/へ(?=$|[\s\/／)）])/g,'え').replace(/(^|[\s\/／(（])[~～〜]/g,'$1').replace(/[~～〜]/g,'、').replace(/\uE002/g,'は').replace(/\uE003/g,'へ');
 /* kanji the phone voices tend to misread: spoken text only, what is shown stays as written (no lookbehind: old iOS) */
 const TTSFIX=[[/応え/g,'こたえ'],
@@ -1576,7 +1578,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='110';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='111';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
