@@ -573,7 +573,8 @@ Promise.all(['data.json','quiz.json','vocab.json','vocab_n2.json','vocab_n3.json
     X.g.forEach(([gid,gname,list])=>list.forEach(([nm,ids],gi)=>ids.forEach(i=>X.arr[i]&&X.arr[i].grp.push({gid,nm,ids:ids.map(j=>X.arr[j]),key:gid+gi}))));X.arr.forEach(o=>{const t=o.grp.find(g=>g.gid==='topic');o.tn=t?t.nm.replace(/\s*\(.*$/,''):''});X.g[0][2].filter(isN).forEach(t=>t[1].forEach(i=>X.nan.push(X.arr[i])))}
   KSRC=kj.src;KALT=kj.alt||{};kj.k.forEach(([k,kl,m,on,kun,st,fr,ex,vr,bl])=>{const o={sec:'kan',kl,id:'K-'+k,k,h:k,m,on,kun,st,fr,ex,vr:vr||[],bl:bl||''};
     o.s=[k,m,...on,...kun,...ex.map(e=>e[0]+' '+e[1]+' '+e[2])].join(' ').toLowerCase();KD[kl].push(o);KC[k]=o;BY[o.id]=o});
-  for(const l in KD)KD[l].sort((a,b)=>a.fr-b.fr);
+  const KNUM='零一二三四五六七八九十百千万億兆',kn=o=>{const i=KNUM.indexOf(o.k);return i<0?99:i};/* number kanji first, in counting order */
+  for(const l in KD)KD[l].sort((a,b)=>kn(a)-kn(b)||a.fr-b.fr);
   V=VD[S.vlv]||VD.N1;
   if(!M.n1o){const mg=VD.N1.mig||{};for(const o of [M.srs,M.wrong,M.learned,M.star]){const n={};for(const k of Object.keys(o)){let t=k;if(/^V-\d+$/.test(k)){const j=mg[k.slice(2)];t=j==null?null:(typeof j==='string'?j:'V-'+j)}if(t&&t!=='-'&&!(t in n))n[t]=o[k]}for(const k of Object.keys(o))delete o[k];Object.assign(o,n)}
     for(const lk of ['jlptg-pos','jlptg-gp'])try{const t=localStorage.getItem(lk);if(t&&/"V-\d/.test(t))localStorage.removeItem(lk)}catch(e){}M.n1o=1;M.dd1=1;M.dd2=1;M.dd3=1;M.dd4=1;M.dd5=1;M.dd6=1;M.dd7=1;M.dd8=1;save()}
@@ -1744,7 +1745,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='148';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='149';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
