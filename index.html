@@ -31,6 +31,7 @@ ruby rt{font-size:.55em;font-weight:400}
 </style>
 <script>
 window.TPAL={
+ navy:{n:'Premium',j:'紺金',ind:'#1b2a4e',red:'#33285a',kan:'#143f43',acc:'#c2a15a',bg:['#f7f7f5','#0b0e15'],card:['#ffffff','#141925'],line:['#e5e4df','#282f3f']},
  sapphire:{n:'Sapphire',j:'瑠璃',ind:'#1e3a8a',red:'#6d28d9',kan:'#0f766e',acc:'#e9a23b',bg:['#f5f7fc','#0a0e19'],card:['#ffffff','#131a2c'],line:['#dde3f0','#263150']},
  emerald:{n:'Emerald',j:'翠',ind:'#065f46',red:'#9d174d',kan:'#0e7490',acc:'#d4a017',bg:['#f2f7f4','#08110d'],card:['#ffffff','#111c17'],line:['#d6e6dc','#21352b']},
  royal:{n:'Royal',j:'紫紺',ind:'#312e81',red:'#a21caf',kan:'#047857',acc:'#f5b82e',bg:['#f5f5fc','#0b0a16'],card:['#ffffff','#16142a'],line:['#dfdef2','#2c2946']},
@@ -51,7 +52,7 @@ window.TPAL={
  cocoa:{n:'Cocoa',j:'焦茶',ind:'#5b3a29',red:'#7d4a5c',kan:'#4a5a3c',acc:'#d99a6c',bg:['#f7f1ea','#120e0b'],card:['#fffcf8','#1e1814'],line:['#e7dacb','#382e27']},
  sumi:{n:'Sumi',j:'墨',ind:'#2b2d33',red:'#4a4458',kan:'#3a4a4a',acc:'#e5484d',bg:['#f5f5f5','#0a0a0b'],card:['#ffffff','#161618'],line:['#dedee0','#303034']}
 };
-window.TGET=function(){var t={};try{t=JSON.parse(localStorage.getItem('jlpt-theme')||'{}')||{}}catch(e){}return {mode:t.mode||'auto',pal:TPAL[t.pal]&&!(t.pal==='indigo'&&!t.v2)?t.pal:'sapphire',gcol:t.gcol||'group',fx:t.fx!==false,v2:1}};
+window.TGET=function(){var t={};try{t=JSON.parse(localStorage.getItem('jlpt-theme')||'{}')||{}}catch(e){}return {mode:t.mode||'auto',pal:TPAL[t.pal]&&!(t.pal==='indigo'&&!t.v2)?t.pal:'navy',gcol:t.gcol||'group',fx:t.fx!==false,v2:1}};
 window.TAPPLY=function(t){var r=document.documentElement,p=TPAL[t.pal];
  if(t.mode==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',t.mode);
  r.dataset.gcol=t.gcol;r.classList.toggle('prem',t.fx);
@@ -59,6 +60,7 @@ window.TAPPLY=function(t){var r=document.documentElement,p=TPAL[t.pal];
  for(var k in v)r.style.setProperty(k,v[k]);
  var m=document.querySelector('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m)}m.content=p.ind};
 window.GC=function(c){return document.documentElement.dataset.gcol==='theme'?'var(--ind)':c};
+try{if(!localStorage.getItem('jlptg-look2')){const t=TGET();t.pal='navy';t.fx=true;localStorage.setItem('jlpt-theme',JSON.stringify(t));localStorage.setItem('jlptg-look2','1')}}catch(e){}
 TAPPLY(TGET());
 </script>
 </head>
@@ -142,7 +144,7 @@ window.__spl=()=>{ok=true;go()};e.addEventListener('click',()=>{sk=true;go()});s
     <button data-sec="gram" aria-pressed="true">文法<small>သဒ္ဒါ</small></button>
     <button data-sec="kan" aria-pressed="false">漢字<small>ကန်ဂျီ</small></button>
     <button data-ext="1">読解<small>ဖတ်စာ</small></button>
-  </div><button id="thb" aria-label="Theme ပြောင်းရန်"><b>🎨</b></button><button id="hdc" aria-label="Header ချုံ့/ချဲ့"><b>▲</b>ချုံ့</button><button id="gsb" aria-label="အားလုံးထဲမှာ ရှာမယ်"><b>🔍</b></button><button id="fub" aria-label="ふりがな ဖွင့်/ပိတ်" aria-pressed="false"><b>ふ</b></button><button id="fzb" aria-label="စာလုံးအရွယ် ချိန်ရန်" aria-expanded="false"><span>A</span><b>A</b></button></div>
+  </div><button id="thb" aria-label="Theme ပြောင်းရန်"><b><svg class="tic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-1.8 0-1.5-1-1.7-1-2.9 0-.9.8-1.5 1.8-1.5H17a4 4 0 0 0 4-4C21 6.300 17 3 12 3z"/><circle cx="7.600" cy="11.500" r=".7"/><circle cx="11" cy="7.600" r=".7"/><circle cx="15.600" cy="8.600" r=".7"/></svg></b></button><button id="hdc" aria-label="Header ချုံ့/ချဲ့"><b>▲</b>ချုံ့</button><button id="gsb" aria-label="အားလုံးထဲမှာ ရှာမယ်"><b><svg class="tic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.800" cy="10.800" r="6.300"/><path d="M15.600 15.600L20.500 20.500"/></svg></b></button><button id="fub" aria-label="ふりがな ဖွင့်/ပိတ်" aria-pressed="false"><b>ふ</b></button><button id="fzb" aria-label="စာလုံးအရွယ် ချိန်ရန်" aria-expanded="false"><span>A</span><b>A</b></button></div>
   <div id="fzp" class="fzp" hidden>
     <div class="fzt">စာလုံးအရွယ်</div>
     <div class="fzr"><button id="fzm" aria-label="စာလုံး သေးမယ်">A−</button><input id="fzs" type="range" min="80" max="160" step="10" aria-label="စာလုံးအရွယ်"><button id="fzl" aria-label="စာလုံး ကြီးမယ်">A＋</button></div>
@@ -1647,6 +1649,81 @@ html.prem .sec h3::before{background:currentColor}
 .fsa .pj{border:0;background:none;color:inherit;font:inherit;padding:2px 2px;cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--acct) 60%,transparent);text-underline-offset:3px}
 .toprow #thb,.toprow #hdc,.toprow #gsb,.toprow #fub,.toprow #fzb{flex:1 1 0!important}
 </style>
+<style>
+/* ---------- quiet premium layer: one deep colour, a thin gold line, white cards ---------- */
+.tic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;margin:auto}
+html.prem,html.prem body{--hdt:light-dark(var(--hd),color-mix(in srgb,var(--acc) 45%,#fff))}
+:root{--gold:color-mix(in srgb,var(--acc) 88%,#fff);--soft:0 1px 2px light-dark(rgba(20,24,40,.05),rgba(0,0,0,.4)),0 6px 18px -12px light-dark(rgba(20,24,40,.16),rgba(0,0,0,.7))}
+html.prem header,html.prem .shd,html.prem .exh,html.prem #gs .gsh{background:linear-gradient(180deg,color-mix(in srgb,var(--hd) 92%,#fff),var(--hd));border-bottom:1px solid color-mix(in srgb,var(--acc) 70%,transparent);box-shadow:0 10px 26px -20px #000}
+html.prem .shd{background:linear-gradient(180deg,color-mix(in srgb,var(--hd) 92%,#fff),var(--hd))}
+/* sections: tabs with a gold line */
+html.prem .secs{background:none;box-shadow:none;padding:0;gap:0;border-radius:0}
+html.prem .secs button{position:relative;border-radius:0;opacity:1;color:rgba(255,255,255,.72);transition:color .2s}
+html.prem .secs button[aria-pressed=true]{background:none;color:#fff;box-shadow:none}
+html.prem .secs button::after{content:'';position:absolute;left:50%;bottom:0;width:0;height:2.5px;border-radius:2px;background:var(--gold);transform:translateX(-50%);transition:width .25s ease}
+html.prem .secs button[aria-pressed=true]::after{width:34px}
+/* tools: plain icons */
+html.prem :is(#thb,#hdc,#gsb,#fub,#fzb){background:none;box-shadow:none;color:rgba(255,255,255,.86);border-radius:10px;min-height:40px!important}
+html.prem #hdc b{font-size:13px}
+html.prem .toprow{border-bottom:0}
+/* levels: one segmented control */
+html.prem .lv{gap:0;margin-top:4px;padding:3px;border-radius:13px;background:rgba(255,255,255,.1)}
+html.prem .lv button{background:none;border-radius:10px;color:rgba(255,255,255,.86);transition:background .2s,color .2s}
+html.prem .lv button[aria-pressed=true]{background:#fff;color:var(--hd);box-shadow:0 3px 10px -4px rgba(0,0,0,.5)}
+html.prem .prog{height:3px;margin-top:10px}html.prem .prog i{background:var(--gold)}
+/* surfaces */
+html.prem :is(.grp,.sec,.card,.qs,.fb,.qstat div,.rec .rtop div,.goal,.rsec,.hl2,.secres,.grade div,.chart,.psl button,.qbtn.alt,.fx,.opt,.acts button,.exi,.exp,.exe,.exo button,.exgo,.exm2 button){background:var(--card);border-color:var(--line);box-shadow:var(--soft)}
+html.prem .opt.ok{background:color-mix(in srgb,var(--okc) 14%,var(--card))!important;border-color:var(--okc)!important}
+html.prem .opt.ng{background:color-mix(in srgb,var(--ngc) 14%,var(--card))!important;border-color:var(--ngc)!important}
+html.prem .acts button.on{background:var(--ok)!important;border-color:var(--ok)!important}html.prem .acts button.son{background:#9a6f0e!important;border-color:#9a6f0e!important}
+html.prem .fseg.now{background:light-dark(color-mix(in srgb,var(--hd) 12%,transparent),rgba(255,255,255,.13))}html.prem :is(.cc i,.lgd i.a){background:light-dark(color-mix(in srgb,var(--ind) 35%,transparent),#56617c)}html.prem .rsec~.lgd i.a{background:var(--ok)}
+html.prem .exo button.ok{background:color-mix(in srgb,#1f8a5b 16%,var(--card))!important;border-color:#1f8a5b!important}
+html.prem .exo button.no{background:color-mix(in srgb,#c0392b 14%,var(--card))!important;border-color:#c0392b!important}
+html.prem .exe.ok{border-inline-start-color:#1f8a5b!important}html.prem .exe.no{border-inline-start-color:#c0392b!important}html.prem .exd.up{border-inline-start-color:var(--acc)!important}
+html.prem .search :is(input,button){box-shadow:none}
+html.prem .search.tb :is(input,#hm:not([aria-pressed=true])),html.prem .playall{background:var(--card);border-color:var(--line);font-weight:600}
+html.prem .playall b{color:var(--hdt);font-size:12px}html.prem .playall span{color:var(--ink);font-size:13.5px}
+html.prem .card{border-top:3px solid var(--acc)!important}
+/* chosen = the section colour everywhere, not black */
+html.prem :is(.flt,.fset,.hml,.gnav,#gs .gst) button[aria-pressed=true],html.prem .search.tb #hm[aria-pressed=true]{background:light-dark(var(--hd),var(--gold));border-color:transparent;color:light-dark(#fff,#14161d)}
+html.prem #exm .hml button[aria-pressed=true]{color:light-dark(#fff,#14161d)}
+/* list */
+html.prem .gh .sw{flex-basis:8px;height:8px;box-shadow:none;border:1px solid light-dark(transparent,rgba(255,255,255,.45))}
+html.prem .gp{border-inline-start:0;font-size:13px;position:relative}
+html.prem .gp::before{content:'';position:absolute;left:50%;top:50%;width:32px;height:32px;margin:-16px;border-radius:50%;border:1px solid var(--line)}
+html.prem .gh b{font-weight:600}html.prem .gh em{font-variant-numeric:tabular-nums}
+html.prem .it .no{font-variant-numeric:tabular-nums;opacity:.8}
+/* word and pattern pages */
+html.prem :is(.dp,.vk){border-bottom:1px solid var(--line);position:relative;padding-bottom:14px}
+html.prem :is(.dp,.vk)::after{content:'';position:absolute;bottom:-1.5px;height:2.5px;width:56px;border-radius:2px;background:var(--acc)}
+html.prem .dp::after{left:0}html.prem .vk::after{left:50%;margin-left:-28px}
+html.prem .sec h3::before{display:none}
+html.prem .shd button,html.prem .exh button{background:rgba(255,255,255,.1)}
+/* speaker icon instead of the emoji */
+html.prem .say{font-size:0!important;position:relative;background:light-dark(color-mix(in srgb,var(--hd) 8%,var(--card)),#2a3142);color:var(--hdt)}
+html.prem .say::before{content:'';position:absolute;inset:0;margin:auto;width:20px;height:20px;background:currentColor;-webkit-mask:var(--spk) center/contain no-repeat;mask:var(--spk) center/contain no-repeat}html.prem .say.sm::before{width:17px;height:17px}
+:root{--spk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.500v5h3.500L12.500 19V5L7.500 9.500z'/%3E%3Cpath d='M16 9a4 4 0 0 1 0 6M18.600 6.500a8 8 0 0 1 0 11'/%3E%3C/svg%3E")}
+/* quiz menu: white tiles, one dark feature */
+html.prem .qbtn:not(.alt):not(:has(+ #qhome)){background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:var(--soft)}
+html.prem .qbtn b{font-size:16px}html.prem .qbtn :is(span,small){color:var(--mut);opacity:1;font-size:13px}
+html.prem :is([data-exq],[data-exd]).qbtn{position:relative;padding-inline-end:40px}
+html.prem :is([data-exq],[data-exd]).qbtn::after{content:'';position:absolute;right:20px;top:50%;width:8px;height:8px;margin-top:-5px;border:solid var(--acc);border-width:2px 2px 0 0;transform:rotate(45deg)}
+html.prem .mock{background:linear-gradient(160deg,color-mix(in srgb,var(--hd) 88%,#fff),color-mix(in srgb,var(--hd) 88%,#000))!important;border:1px solid color-mix(in srgb,var(--acc) 55%,transparent);box-shadow:var(--soft)}
+html.prem .mock b{color:color-mix(in srgb,var(--acc) 55%,#fff)}
+html.prem .mock[disabled]{filter:none;opacity:1;background:var(--card)!important;color:var(--mut);border-color:var(--line)}html.prem .mock[disabled] b{color:var(--ink)}
+html.prem :is(.reveal,.pbtn button.big),html.prem .qbtn:has(+ #qhome){background:light-dark(var(--hd),var(--gold))!important;color:light-dark(#fff,#14161d);box-shadow:none}
+html.prem .bk2{box-shadow:0 8px 20px -8px rgba(0,0,0,.5);border:1px solid color-mix(in srgb,var(--acc) 45%,transparent)}
+/* bottom bar */
+html.prem nav button[aria-pressed=true],html.prem .gp{color:var(--hdt)}
+html.prem nav{background:color-mix(in srgb,var(--card) 90%,transparent)}
+html.prem nav button b{padding:3px 14px;font-weight:600}
+html.prem nav button[aria-pressed=true] b{background:none;box-shadow:0 2.5px 0 -.5px var(--acc);border-radius:0;padding:3px 4px}
+/* movement: short and small */
+@keyframes pmu{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}@keyframes pmf{from{opacity:0}to{opacity:1}}
+html.prem .sheet.on>.dbody{animation:pmu .24s ease-out}html.prem #exm:not([hidden]){animation:pmf .18s ease-out}html.prem .grp.open .items{animation:pmf .2s ease-out}html.prem .fb{animation:pmu .22s ease-out}
+html.prem :is(.qbtn,.mock,.opt,.exi,.exo button,.playall,.flt button,.fset button,.reveal,.exb){transition:scale .12s ease}
+html.prem :is(.qbtn,.mock,.opt,.exi,.exo button,.playall,.flt button,.fset button,.reveal,.exb):active{scale:.985}
+</style>
 <div id="thp" role="dialog" aria-modal="true" aria-label="Theme"><div class="thw" id="thw"></div></div>
 <script>
 {
@@ -1667,7 +1744,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='144';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='145';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
