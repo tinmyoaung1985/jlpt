@@ -230,6 +230,8 @@ nav button{flex:1;border:0;background:none;min-height:60px;font-size:12.5px;colo
 .exq{margin-top:20px}.exq h3{font-size:16.5px;line-height:1.7;margin:0 0 10px}.exo{display:grid;gap:8px}.exo.hz{grid-auto-flow:column}.exo button{display:flex;align-items:center;gap:10px;text-align:start;border:1.5px solid var(--line);background:var(--card);border-radius:14px;min-height:54px;padding:8px 12px;font-size:16px;line-height:1.6}.exo.hz button{justify-content:center;font-size:20px}.exo i{font-style:normal;font-weight:700;flex:none;min-width:18px;text-align:center}.exo span{flex:1;min-width:0}.exo em{font-style:normal;font-weight:700}.exo .ok{border-color:#1f8a5b;background:color-mix(in srgb,#1f8a5b 20%,var(--card))}.exo .no{border-color:#c0392b;background:color-mix(in srgb,#c0392b 18%,var(--card))}
 .exe,.exs{margin-top:10px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px 14px;font-size:14.5px;line-height:1.85}.exe p{margin:4px 0 0}.exe.ok{border-inline-start:4px solid #1f8a5b}.exe.no{border-inline-start:4px solid #c0392b}.exs h3{margin:0 0 6px;font-size:14px;color:var(--mut)}.exs p{display:flex;gap:10px;margin:0 0 8px;font:16px/1.9 "Noto Sans JP",sans-serif}.exs p b{flex:none;color:var(--acct)}.exs .nr{color:var(--mut);font-size:14.5px}
 .exf{display:flex;gap:8px;margin-top:20px}.exf button{flex:1;min-height:54px;border:1px solid var(--line);background:var(--card);border-radius:14px;font-size:15px;font-weight:600}
+.exh3{font-size:17px;margin:24px 0 4px}.exd summary{font-weight:700;font-size:15px;cursor:pointer;min-height:32px;line-height:32px}.exd summary i{font-style:normal;font-size:13px;color:var(--mut);margin-inline-start:4px}.exd>p{color:var(--mut);font-size:13.5px;margin:2px 0 6px}.exd.up{border-inline-start:4px solid #d08a1d}
+.exl{display:flex;gap:12px;width:100%;text-align:start;border:0;border-top:1px solid var(--line);background:none;padding:9px 0;font-size:14.5px;line-height:1.7;color:var(--ink)}.exl>span{flex:1.35;min-width:0}.exl>span:first-child{flex:1}.exl b{font-size:16.5px}.exl small{display:block;font-size:12.5px;color:var(--mut)}.exl small em{font-style:normal;font-weight:700;color:var(--acct)}button.exl{cursor:pointer}
 .exk[hidden]{display:none}.exk button{padding:8px 2px}.exk button .jpf{font-size:16px;white-space:nowrap}.exk small{font-size:11.5px!important}
 .etb{overflow-x:auto;margin:4px -6px 12px}.etb table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.6}.etb th,.etb td{border:1px solid color-mix(in srgb,var(--ink) 28%,var(--card));padding:6px 7px;text-align:start;vertical-align:middle;min-width:3.2em;word-break:keep-all;overflow-wrap:anywhere}.etb th{background:color-mix(in srgb,var(--hd) 18%,var(--card));font-weight:700}.etb td:first-child{font-weight:700}body.furi .exw:not(.nofu) .etb table{line-height:2.1}
 .exm2{display:flex;gap:8px;margin:0 0 12px}.exm2 button{flex:1;min-height:52px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);font-size:15px;font-weight:700;padding:6px}.exm2 small{display:block;font-size:12px;font-weight:500;opacity:.85}#exm .exm2 button[aria-pressed=true]{background:var(--hd);border-color:var(--hd);color:#fff}
@@ -1344,6 +1346,20 @@ const EX=(()=>{const X=$('exm');let D=null,L='N1',K='A',x=null,pk=[],od=[],bk=-1
   const halt=()=>{clearInterval(tid);run=null};
   const tick=()=>{if(!run)return;const n=left(),b=X.querySelector('.exc');if(b){b.textContent='⏱ '+mmss(n);b.classList.toggle('low',n<=30)}if(n<=0){pk=pk.map(p=>p===null?-1:p);finish(true)}};
   const finish=over=>{used=over?-1:run?Math.round((Date.now()-run.at)/1000):0;halt();R[x.id]=[pk.filter(p=>p===0).length,pk.length];try{localStorage.setItem('jlptg-exam',JSON.stringify(R))}catch(z){}if(over){item();X.scrollTop=0}};
+  /* study words of a passage: beyond its level, of its level (both linked to their page), and those the app has no page for */
+  let WI=null;const find=(h,y)=>{if(!WI){WI={};VA.forEach(o=>{for(const k of [o.h+'|'+(o.y||''),o.h])(WI[k]=WI[k]||o)})}return WI[h+'|'+y]||WI[h]};
+  const wordsOf=x=>{const li=LV.indexOf(x.lv),up=[],at=[],no=[];x.w.forEach(w=>{const o=find(w[0],w[1]);if(o)(LV.indexOf(o.vl)<li?up:at).push([w,o]);else if(w[2])no.push(w)});
+    const ln=([w,o])=>`<button class="exl" data-ew="${o.id}"><span class="jpf"><b>${esc(w[0])}</b>${o.y&&o.y!==w[0]?`<small>${esc(o.y)}</small>`:''}</span><span>${esc(w[2]||o.m)}<small><em>${vno(o)}</em> ${esc(o.tn||'')} ›</small></span></button>`;
+    const nl=w=>`<div class="exl"><span class="jpf"><b>${esc(w[0])}</b>${w[1]&&w[1]!==w[0]?`<small>${esc(w[1])}</small>`:''}</span><span>${esc(w[2])}</span></div>`;
+    const box=(t,n,L,op,c='')=>L.length?`<details class="exe exd ${c}"${op?' open':''}><summary>${t} <i>${L.length}</i></summary>${n?`<p>${n}</p>`:''}${L.join('')}</details>`:'';
+    if(!up.length&&!at.length&&!no.length)return'';
+    return `<h3 class="exh3">လေ့လာဖို့ စကားလုံးများ</h3>`
+      +box(`${x.lv} အဆင့်ကို ကျော်တဲ့ စကားလုံး`,`ပိုမြင့်တဲ့ အဆင့်က စကားလုံးတွေပါ။ ${x.lv} အတွက် အလွတ်ကျက်စရာ မလိုသေးပါဘူး။ ဒီစာပိုဒ်ကို နားလည်ဖို့ အဓိပ္ပါယ်သိရင် လုံလောက်ပါတယ်။`,up.map(ln),true,'up')
+      +box(`${x.lv} စကားလုံး`,'နှိပ်လိုက်ရင် ဝေါဟာရစာရင်းထဲက သူ့နေရာကို ရောက်ပါမယ်။',at.map(ln),at.length<=30)
+      +box('ဝေါဟာရစာရင်းထဲ မပါတဲ့ စကားလုံး','App ရဲ့ N5–N1 ဝေါဟာရစာရင်းမှာ မပါလို့ ဒီမှာပဲ အဓိပ္ပါယ် ပြထားပါတယ်။',no.map(nl),true)};
+  /* a word opens its own page; closing that page comes back to the passage where it was left */
+  let bkY=-1;const toWord=id=>{bkY=X.scrollTop;X.hidden=true;openD(id)};
+  new MutationObserver(()=>{if(bkY<0||$('sheet').classList.contains('on'))return;const y=bkY;bkY=-1;X.hidden=false;document.body.style.overflow='hidden';X.scrollTop=y;requestAnimationFrame(()=>{X.scrollTop=y})}).observe($('sheet'),{attributes:true,attributeFilter:['class']});
   const go=()=>{const n=lim(x);run={at:Date.now(),end:Date.now()+n*1000};clearInterval(tid);tid=setInterval(tick,500);item();X.scrollTop=0;tick()};
   const para=p=>Array.isArray(p)?`<div class="etb"><table><thead><tr>${p[0].map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${p.slice(1).map(w=>`<tr>${w.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:`<p>${esc(p)}</p>`;
   const top=(t,b)=>`<div class="exh"><button data-e="${b}" aria-label="နောက်သို့">←</button><b>${t}</b><button data-e="close" aria-label="ပိတ်မယ်">✕</button></div>`;
@@ -1361,7 +1377,7 @@ const EX=(()=>{const X=$('exm');let D=null,L='N1',K='A',x=null,pk=[],od=[],bk=-1
     ${x.p.length?`<article class="exp jpf"><h2>${esc(x.n)}</h2>${x.p.map(para).join('')}</article>`:''}
     ${x.q.map((q,qi)=>{const p=pk[qi],d=p!==null;return `<section class="exq"><h3 class="jpf">${x.q.length>1?`問${qi+1}　`:''}${esc(q.q).replace(/\{(.*?)\}/g,'<span class="ul">$1</span>')}</h3><div class="exo">${od[qi].map((k,n)=>`<button data-eo="${qi},${k}" ${d?'disabled':''} class="${d?(k===0?'ok':k===p?'no':''):''}"><i>${n+1}</i><span class="jpf">${esc(q.o[k])}</span>${d&&k===0?'<em>✓</em>':d&&k===p?'<em>✕</em>':''}</button>`).join('')}</div>${d?`<div class="exe ${p===0?'ok':'no'}"><b>${p===0?'✓ မှန်ပါတယ်':(p<0?'⏱ မဖြေလိုက်ရပါ':'✕ မှားပါတယ်')+' — အဖြေ: '+(od[qi].indexOf(0)+1)}</b><p>${esc(q.e)}</p></div>`:''}</section>`}).join('')}
     ${dn&&x.m?`<div class="exe"><b>စာပိုဒ် အနှစ်ချုပ်</b><p>${esc(x.m)}</p></div>`:''}
-    ${dn&&x.w?`<div class="exe exg"><b>စာပိုဒ်ထဲက စကားလုံးများ</b>${x.w.map(w=>`<p><span class="jpf">${esc(w[0])}${w[1]?`<small>${esc(w[1])}</small>`:''}</span><span>${esc(w[2])}</span></p>`).join('')}</div>`:''}
+    ${dn&&x.w?wordsOf(x):''}
     ${dn?`<div class="exf"><button data-e="again">ပြန်ဖြေမယ်</button><button data-e="${i<A.length-1?'next':'list'}" class="exb">${i<A.length-1?(isD()?'နောက်တစ်ခု ›':'နောက်တစ်ပုဒ် ›'):'စာရင်းကို ပြန်မယ်'}</button></div>`:''}</div>${x.t==='長文'&&!dn?'<button class="exj" data-e="jump"></button>':''}`;jl()};
   const inQ=()=>{const q=X.querySelector('.exq');return q&&q.getBoundingClientRect().top<innerHeight*.75},jl=()=>{const b=X.querySelector('.exj');if(b)b.textContent=inQ()?'↑ စာပိုဒ်':'↓ မေးခွန်း'};X.addEventListener('scroll',jl,{passive:true});
   const jump=()=>{const t=X.scrollTop,h=X.querySelector('.exh').offsetHeight+10;if(inQ()){const y=bk>=0?bk:0;X.scrollTop=y;if(inQ())X.scrollTop=0}else{bk=t;const q=X.querySelectorAll('.exq')[Math.max(0,pk.indexOf(null))];X.scrollTop=t+q.getBoundingClientRect().top-h}jl()};
@@ -1372,6 +1388,7 @@ const EX=(()=>{const X=$('exm');let D=null,L='N1',K='A',x=null,pk=[],od=[],bk=-1
   document.addEventListener('click',e=>{const dy=e.target.closest('[data-exd]');if(dy){e.stopPropagation();open(S.sec==='voc'?S.vlv:S.sec==='kan'?S.klv:S.lv,'day');return}
     const h=e.target.closest('[data-exq]');if(h){e.stopPropagation();open(S.sec==='voc'?S.vlv:S.sec==='kan'?S.klv:S.lv,'A');return}
     const b=e.target.closest('#exm button');if(!b)return;e.stopPropagation();const d=b.dataset;
+    if(d.ew){toWord(d.ew);return}
     if(d.et){TM=d.et==='1';try{localStorage.setItem('jlptg-extm',TM?'1':'0')}catch(z){}halt();item();X.scrollTop=0}
     else if(d.el){L=d.el;list()}else if(d.ek){K=d.ek;list()}else if(d.ei){LY[L+K]=X.scrollTop;start(D.find(o=>o.id===d.ei))}
     else if(d.eo){const [q,k]=d.eo.split(',').map(Number);if(pk[q]!==null||(run&&left()<=0))return;pk[q]=k;if(all())finish(false);const y=X.scrollTop;item();X.scrollTop=y}
@@ -1650,7 +1667,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='139';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='140';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
