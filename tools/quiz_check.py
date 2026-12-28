@@ -3,6 +3,7 @@
 
   python3 tools/quiz_check.py                 # exits 1 and lists the problems
   python3 tools/quiz_check.py --few N1 20     # the 20 patterns of a level with the fewest gap sentences
+  python3 tools/quiz_check.py --few --star N1 10   # the same for sentence ordering
 """
 import json,re,html,difflib,collections,os,sys
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')+'/'
@@ -17,7 +18,10 @@ for lv in ('N1','N2','N3','N4','N5'):
             i=f"{lv}-{it['no']}"; NAME[i]=cl(it['p']); EX[i]=[n(cl(m)) for m in re.findall(r'<div class="jp">(.*?)</div>',it['e'],flags=re.S)]
 ALL={e for v in EX.values() for e in v}
 if '--few' in sys.argv:
-    lv,k=sys.argv[-2],int(sys.argv[-1]); c=collections.Counter(x['id'] for x in Q['fill'])
+    kind='star' if '--star' in sys.argv else 'fill'; lv,k=sys.argv[-2],int(sys.argv[-1]); c=collections.Counter(x['id'] for x in Q[kind])
+    if kind=='star':
+        for i in sorted((i for i in EX if i[:2]==lv and any(x['id']==i for x in Q['fill'])),key=lambda i:c[i])[:k]: print(i,NAME[i],'|',' / '.join(x['pre']+''.join(x['ch'])+x['post'] for x in Q['star'] if x['id']==i))
+        sys.exit()
     for i in sorted((i for i in EX if i[:2]==lv and c[i]),key=lambda i:c[i])[:k]: print(i,NAME[i],'|',' / '.join(''.join(a for a,_ in x['s']) for x in Q['fill'] if x['id']==i))
     sys.exit()
 bad=[]; seen=set()
