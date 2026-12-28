@@ -202,7 +202,8 @@ main{max-width:760px;margin:0 auto;padding:12px 12px calc(env(safe-area-inset-bo
 .it .pp{display:block;font-family:"Noto Sans JP",sans-serif;font-weight:700;font-size:17px;line-height:1.8}
 .it .pp small{font-weight:400;font-size:13px;color:var(--mut);margin-inline-start:8px}
 .it .mm{display:block;font-size:13.5px;color:var(--mut);line-height:1.6;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;transition:filter .2s}
-.hidem .it .mm{filter:blur(6px)}
+.hidem .it:not(.pk) .mm{filter:blur(7px)}
+.gnav .ghm[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .it .st{flex:0 0 auto;font-size:15px;padding-top:4px;letter-spacing:2px}
 .st .ok{color:var(--ok)}.st .sr{color:#e0a000}
 .lvtag{font-size:11px;font-weight:700;border-radius:4px;padding:0 5px;background:var(--hd);color:#fff;margin-inline-end:6px;vertical-align:2px;font-family:sans-serif}
@@ -287,6 +288,8 @@ button.rel b{min-width:6em;max-width:55%}
 .jp{font-family:"Noto Sans JP",sans-serif;font-size:17.5px;line-height:2.1}
 .my{color:var(--mut);font-size:15px;transition:filter .2s}
 .hidetr .my{filter:blur(6px);cursor:pointer}
+.sheet.hidm .rel:not(.pk)>span,.sheet.hidm .kex:not(.pk)>span:not(.say),.sheet.hidm .chip small.cm{filter:blur(7px);-webkit-user-select:none;user-select:none}
+.bk2.hm2{left:auto;right:max(14px,env(safe-area-inset-right))}.bk2.hm2[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .lab{color:light-dark(var(--c),color-mix(in srgb,var(--c) 42%,#fff));color:light-dark(var(--c),oklch(from var(--c) max(l,.82) max(c,.09) h));font-weight:700;margin-inline-end:4px}
 .hl{color:light-dark(var(--c),color-mix(in srgb,var(--c) 42%,#fff));color:light-dark(var(--c),oklch(from var(--c) max(l,.82) max(c,.09) h));font-weight:700;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--c) 55%,transparent);text-decoration-thickness:1.5px;text-underline-offset:3px}
 
@@ -654,15 +657,15 @@ function render(){
   if(v==='rec')return renderRec();
   if(v==='star'){
     const st=pool(S.sec).filter(o=>M.star[o.id]);
-    m.innerHTML=st.length?`<div class="grp open rl"><div class="items">${st.map(o=>row(o,1)).join('')}</div></div>`:'<div class="empty">★ နှိပ်ပြီး သိမ်းထားတာ မရှိသေးပါ။<br>တစ်ခုကို ဖွင့်ပြီး "☆ သိမ်းမယ်" ကို နှိပ်ပါ။</div>';return}
+    m.innerHTML=st.length?`${S.sec!=='gram'?`<div class="search tb">${hmB('id="hm"')}</div>`:''}<div id="lst" class="${S.sec!=='gram'&&S.hideM?'hidem':''}"><div class="grp open rl"><div class="items">${st.map(o=>row(o,1)).join('')}</div></div></div>`:'<div class="empty">★ နှိပ်ပြီး သိမ်းထားတာ မရှိသေးပါ။<br>တစ်ခုကို ဖွင့်ပြီး "☆ သိမ်းမယ်" ကို နှိပ်ပါ။</div>';return}
   const isV=S.sec==='voc'||S.sec==='kan';
-  S.q[S.sec]='';m.innerHTML=`<div class="search tb"><button class="playall" data-play="all">▶ <b>ဆက်တိုက် အစအဆုံး</b></button>${isV?`<button id="hm" aria-pressed="${S.hideM}">အဓိပ္ပါယ်ဖုံး</button>`:''}</div><div class="flt">${[['all','အားလုံး'],['todo','မမှတ်မိသေး'],['due','ယနေ့ ပြန်ရန်'],['done','မှတ်မိပြီ'],['star','★']].map(([k,t])=>`<button data-f="${k}" aria-pressed="${S.f===k}">${t}</button>`).join('')}</div><div id="lst" class="${isV&&S.hideM?'hidem':''}"></div>`;
+  S.q[S.sec]='';m.innerHTML=`<div class="search tb"><button class="playall" data-play="all">▶ <b>ဆက်တိုက် အစအဆုံး</b></button>${isV?hmB('id="hm"'):''}</div><div class="flt">${[['all','အားလုံး'],['todo','မမှတ်မိသေး'],['due','ယနေ့ ပြန်ရန်'],['done','မှတ်မိပြီ'],['star','★']].map(([k,t])=>`<button data-f="${k}" aria-pressed="${S.f===k}">${t}</button>`).join('')}</div><div id="lst" class="${isV&&S.hideM?'hidem':''}"></div>`;
   list();
 }
 function grpHTML(key,name,color,items,total,note){
   if(!items.length)return '';
   const op=S.open[key]||S.f!=='all',dn=total.filter(o=>M.learned[o.id]).length;
-  return `<div class="grp${op?' open':''}" data-k="${key}"><div class="ghw"><button class="gh"><span class="sw" style="background:${color}"></span><b>${esc(name)}</b><em>${dn}/${total.length}</em><span class="ar">›</span></button><button class="gp" data-play="grp" aria-label="ဒီအုပ်စု နားထောင်မယ်">▶</button></div><div class="gnav"><button data-gn="up"><i class="gu"></i>ချုံ့မယ်</button><button data-gn="nx" aria-label="နောက်ခေါင်းစဉ်ကို ကျော်မယ်">နောက်တစ်ခု<i class="gd"></i></button></div><div class="items">${note?`<div class="gnote">${esc(note)}</div>`:''}${items.map(o=>row(o,0,'',total.indexOf(o)+1)).join('')}</div></div>`}
+  return `<div class="grp${op?' open':''}" data-k="${key}"><div class="ghw"><button class="gh"><span class="sw" style="background:${color}"></span><b>${esc(name)}</b><em>${dn}/${total.length}</em><span class="ar">›</span></button><button class="gp" data-play="grp" aria-label="ဒီအုပ်စု နားထောင်မယ်">▶</button></div><div class="gnav"><button data-gn="up"><i class="gu"></i>ချုံ့မယ်</button>${S.sec!=='gram'?hmB('class="ghm"'):''}<button data-gn="nx" aria-label="နောက်ခေါင်းစဉ်ကို ကျော်မယ်">နောက်တစ်ခု<i class="gd"></i></button></div><div class="items">${note?`<div class="gnote">${esc(note)}</div>`:''}${items.map(o=>row(o,0,'',total.indexOf(o)+1)).join('')}</div></div>`}
 function list(){
   const q=S.q[S.sec].trim().toLowerCase(),l=$('lst');
   if(S.sec==='kan'){const A=KD[S.klv];
@@ -722,7 +725,12 @@ function RXP(t){RX(t);const out=[];let i=0;while(i<t.length){let hit=null;for(le
 function RLS(o){const L=[...SYN(o),...ANT(o),...REL(o)],hs=new Set(L.map(x=>x.h.replace(/な$/,''))),ids=new Set([o.id,...L.map(x=>x.id)]);
   return (o.rel||[]).filter(r=>!hs.has(r[0].replace(/な$/,''))).map(r=>[r[0],r[1],RX(r[0])]).filter(r=>{if(!r[2])return true;if(ids.has(r[2].id))return false;ids.add(r[2].id);return true})}
 const relSec=(t,L)=>L.length?`<div class="sec"><h3>${t}</h3>${L.map(x=>`<button class="rel xr syn" data-id="${x.id}"><b>${esc(x.h)}${x.k?`<small>${esc(x.y)}</small>`:''}</b><span><em class="vno">${vno(x)}</em> ${esc(x.m)}</span></button>`).join('')}</div>`:'';
-function drawD(){drawD0();if(!$('bk2'))$('sheet').insertAdjacentHTML('beforeend','<button id="bk2" class="bk2" aria-label="နောက်သို့">← ပြန်သွားမယ်</button>');addSay();KSO.show(cur&&cur.sec==='kan'?cur:null)}
+/* cover the meanings in a word page's lists; tapping a covered row shows that one first */
+const HMT=['အဓိပ္ပါယ်ဖုံး','အဓိပ္ပါယ်ပြ'];
+const hmB=(a='')=>`<button data-hm="1" ${a} aria-pressed="${S.hideM}">${HMT[+S.hideM]}</button>`;
+function setHide(v){S.hideM=v;document.querySelectorAll('[data-hm]').forEach(b=>{b.setAttribute('aria-pressed',v);b.textContent=HMT[+v]});const l=$('lst');if(l&&S.sec!=='gram')l.classList.toggle('hidem',v);if($('hm2'))$('sheet').classList.toggle('hidm',v);document.querySelectorAll('.pk').forEach(x=>x.classList.remove('pk'))}
+window.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest('.sheet.hidm .rel:not(.pk),.sheet.hidm .kex:not(.pk),.hidem .it:not(.pk)');if(!r||e.target.closest('[data-rx],.say'))return;e.stopPropagation();e.preventDefault();r.classList.add('pk')},true);
+function drawD(){drawD0();if(!$('bk2'))$('sheet').insertAdjacentHTML('beforeend','<button id="bk2" class="bk2" aria-label="နောက်သို့">← ပြန်သွားမယ်</button>');const hv=!!(cur&&cur.sec!=='gram'&&$('sheet').querySelector('.rel,.kex'));$('sheet').classList.toggle('hidm',hv&&S.hideM);if(hv&&!$('hm2'))$('sheet').insertAdjacentHTML('beforeend',`<button id="hm2" data-hm="1" class="bk2 hm2" aria-pressed="${S.hideM}">${S.hideM?HMT[1]:HMT[0]}</button>`);addSay();KSO.show(cur&&cur.sec==='kan'?cur:null)}
 /* stroke order animation (KanjiVG data, loaded per level on first use) */
 const KSO=(()=>{const D={},NS='http://www.w3.org/2000/svg';let run=0,P=[],T=[],at=0,play=false,slow=false,num=true,box=null,o=null;
   const load=l=>D[l]||(D[l]=fetch('strokes_'+l.toLowerCase()+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete D[l];throw e}));
@@ -757,7 +765,7 @@ function drawD0(){
     ${secK('mean','အဓိပ္ပါယ်',esc(o.m))}
     <div class="sec"><h3>ဖတ်သံ</h3><div class="krd">${o.on.length?`<b>${rdH(o,o.on)}</b><span>音読み (တရုတ်ဖတ်သံ)</span>`:''}${o.kun.length?`<b>${rdH(o,o.kun)}</b><span>訓読み (ဂျပန်ဖတ်သံ)</span>`:''}</div>${o.vr.length&&o.vr.length<o.on.length+o.kun.length?'<div class="my" style="font-size:12.5px;margin-top:6px">မှိန်နေတဲ့ ဖတ်သံ = အသုံးနည်း (JLPT မှာ သိပ်မထွက်)</div>':''}</div>
     ${o.ex.length?`<div class="sec"><h3>ပေါင်းစပ်စကားလုံးများ</h3>${o.ex.map(e=>{const w=e[3]&&BY[e[3]];return `<${w?'button class="kex chip0" data-id="'+e[3]+'"':'div class="kex"'}><span class="say sm" data-say="${esc(e[1])}" role="button" aria-label="အသံဖွင့်">🔊</span><b>${esc(e[0])}<small>${esc(e[1])}</small></b><span>${esc(e[2])}</span>${w?`<em class="lvb">${w.vl}</em>`:''}</${w?'button':'div'}>`}).join('')}</div>`:''}
-    ${same.length?`<div class="sec"><h3>ဖတ်သံတူ ကန်ဂျီ (${esc(o.on.join('・'))}) — မရောအောင်</h3><div class="chips">${same.map(x=>`<button class="chip" data-id="${x.id}">${esc(x.k)}<small> ${esc(x.m.split('၊')[0])}</small></button>`).join('')}</div></div>`:''}
+    ${same.length?`<div class="sec"><h3>ဖတ်သံတူ ကန်ဂျီ (${esc(o.on.join('・'))}) — မရောအောင်</h3><div class="chips">${same.map(x=>`<button class="chip" data-id="${x.id}">${esc(x.k)}<small class="cm"> ${esc(x.m.split('၊')[0])}</small></button>`).join('')}</div></div>`:''}
     ${acts}</div>`;return}
   sh.style.setProperty('--c',isV?'var(--red)':GC(o.g.color));
   const sec=(cls,t,v)=>v?`<div class="sec ${cls}"><h3>${t}</h3><div class="v">${v}</div></div>`:'';
@@ -1279,6 +1287,7 @@ document.addEventListener('click',e=>{
   if(d.vlv){S.vlv=d.vlv;if(S.vlv!=='N1'&&S.vmode==='unit')S.vmode='topic';V=VD[S.vlv];save();fkey='';QZ=null;if($('sheet').classList.contains('on'))closeD();render();scrollTo(0,0);return}
   if(d.lv){S.lv=d.lv;save();fkey='';QZ=null;if($('sheet').classList.contains('on'))closeD();render();scrollTo(0,0);return}
   if(d.v){S.view[S.sec]=d.v;fkey='';render();scrollTo(0,0);return}
+  if(d.hm){setHide(!S.hideM);return}
   if(d.f){S.f=d.f;render();return}
   if(d.vm){S.vmode=d.vm;save();render();return}
   if(d.fs){S.fset=d.fs;buildFq();render();return}
@@ -1290,7 +1299,6 @@ document.addEventListener('click',e=>{
   if(t.classList.contains('xr')){if($('sheet').classList.contains('on')&&BY[d.id]){XB.push([cur.id,seq,$('sheet').scrollTop]);cur=BY[d.id];seq=poolOf(cur).map(x=>x.id);if(!seq.includes(d.id))seq=[d.id];drawD();jumpTop();try{history.pushState({d:1,x:1},'')}catch(e){}}else openD(d.id);return}
   if(t.classList.contains('my')){if(S.hideTr)t.style.filter='none';return}
   switch(t.id){
-    case 'hm':S.hideM=!S.hideM;t.setAttribute('aria-pressed',S.hideM);$('lst').classList.toggle('hidem',S.hideM);break;
     case 'bk':case 'bk2':goBack();break;
     case 'pv':step(-1);break;case 'nx':step(1);break;
     case 'lb':M.learned[cur.id]?delete M.learned[cur.id]:M.learned[cur.id]=1;save();drawD();header();break;
@@ -1606,7 +1614,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='131';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='132';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
