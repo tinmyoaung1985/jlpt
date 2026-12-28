@@ -272,7 +272,7 @@ nav button[aria-pressed=true]{color:light-dark(var(--hd),color-mix(in srgb,var(-
 .dp small{font-size:13px;color:var(--mut);font-weight:400;margin-inline-end:8px;font-family:sans-serif}
 .vk{text-align:center;padding:10px 0 4px;border-bottom:3px solid var(--c)}
 .vk .y{font-family:"Noto Sans JP",sans-serif;color:var(--mut);font-size:17px}
-.vk .k{font-family:"Noto Sans JP",sans-serif;font-size:44px;font-weight:700;line-height:1.3}
+.vk .k{font-family:"Noto Sans JP",sans-serif;font-size:clamp(22px,calc((100vw - 44px)/var(--n,1)/var(--fz,1)),44px);font-weight:700;line-height:1.3}
 .vk .pos{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:20px;padding:0 10px;margin-top:6px;color:var(--mut)}
 .sec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px}
 .sec h3{margin:0 0 6px;font-size:13px;color:light-dark(var(--c),color-mix(in srgb,var(--c) 42%,#fff));color:light-dark(var(--c),oklch(from var(--c) max(l,.82) max(c,.09) h))}
@@ -787,7 +787,7 @@ function drawD0(){
     const SM=new Set(o.grp.filter(g=>g.gid==='same').flatMap(g=>g.ids.filter(Boolean).map(x=>x.id)));SM.delete(o.id);
     const gr=o.grp.filter(g=>g.gid!=='same').sort((a,b)=>(a.gid==='topic'?0:1)-(b.gid==='topic'?0:1)).map(g=>`<div class="sec"><h3>${GN[g.gid]} · ${esc(g.nm)}</h3>${VD[o.vl].n[g.nm]?`<div class="my" style="font-size:13.5px">${esc(VD[o.vl].n[g.nm])}</div>`:''}<div class="chips">${(g.gid==='topic'?[...g.ids.filter(x=>x&&SM.has(x.id)),...g.ids.filter(x=>x&&!SM.has(x.id)&&x.pos===o.pos)]:g.ids.filter(Boolean)).map(x=>`<button class="chip${x.id===o.id?' me':''}${SM.has(x.id)&&g.gid==='topic'?' sm':''}" data-id="${x.id}">${SM.has(x.id)&&g.gid==='topic'?'≈ ':''}${esc(x.h)}${x.k&&g.ids.some(z=>z&&z!==x&&z.h===x.h)?`<small> ${esc(x.y)}</small>`:''}</button>`).join('')}</div>
       <div style="margin-top:6px">${g.ids.filter(x=>x&&x.id!==o.id).map(x=>`<button class="rel chip0" data-id="${x.id}"><b>${esc(x.h)}${x.k?`<small>${esc(x.y)}</small>`:''}</b><span>${esc(x.m)}</span></button>`).join('')}</div></div>`).join('');
-    sh.innerHTML=top+`<div class="dbody"><div class="vk">${o.k?`<div class="y">${esc(o.y)}</div>`:''}<div class="k">${esc(o.h)}</div><small class="vno">${vno(o)}</small><span class="pos">${POS[o.pos]||''}</span> <button class="say" data-say="${esc(o.y||o.h)}" aria-label="အသံဖွင့်">🔊</button></div>
+    sh.innerHTML=top+`<div class="dbody"><div class="vk">${o.k?`<div class="y">${esc(o.y)}</div>`:''}<div class="k" style="--n:${o.h.length}">${esc(o.h)}</div><small class="vno">${vno(o)}</small><span class="pos">${POS[o.pos]||''}</span> <button class="say" data-say="${esc(o.y||o.h)}" aria-label="အသံဖွင့်">🔊</button></div>
     ${sec('mean','အဓိပ္ပါယ်',esc(o.m))}
     ${relSec('အဓိပ္ပါယ်တူ (≈)',SYN(o))}${relSec('ဆန့်ကျင်ဘက် (↔)',ANT(o))}${relSec('ဆက်စပ် (≒)',REL(o))}
     ${o.ex?`<div class="sec"><h3>ဥပမာ <span class="say sm" data-say="${esc(exSay(o))}" role="button" aria-label="အသံဖွင့်">🔊</span></h3><div class="jp">${exHL(o.ex[0])}</div><div class="my">${esc(o.ex[1])}</div></div>`:''}
@@ -1745,7 +1745,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='152';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='153';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
