@@ -29,5 +29,6 @@ for kind,L in (('fill',[(x,''.join(a for a,_ in x['s'])) for x in Q['fill']]),('
         if (kind,n(t)) in seen: bad.append((kind,'twice',x['id'],t))
         seen.add((kind,n(t)))
         if kind=='fill' and x['a']!='…'.join(a for a,h in x['s'] if h): bad.append((kind,'answer does not match the gap',x['id'],t))
+        if kind=='star' and len({c.strip('、。') for c in x['ch']})<4: bad.append((kind,'two pieces are the same',x['id'],t))
         if kind=='star' and len(x['ch'])!=4: bad.append((kind,'needs 4 pieces',x['id'],t))
 print('fill',len(Q['fill']),'star',len(Q['star']),'problems',len(bad)); [print(' ',*b) for b in bad]; sys.exit(bool(bad))
