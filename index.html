@@ -1363,12 +1363,12 @@ const EX=(()=>{const X=$('exm');let D=null,L='N1',K='A',x=null,pk=[],od=[],bk=-1
   const go=()=>{const n=lim(x);run={at:Date.now(),end:Date.now()+n*1000};clearInterval(tid);tid=setInterval(tick,500);item();X.scrollTop=0;tick()};
   const para=p=>Array.isArray(p)?`<div class="etb"><table><thead><tr>${p[0].map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${p.slice(1).map(w=>`<tr>${w.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:`<p>${esc(p)}</p>`;
   const top=(t,b)=>`<div class="exh"><button data-e="${b}" aria-label="နောက်သို့">←</button><b>${t}</b><button data-e="close" aria-label="ပိတ်မယ်">✕</button></div>`;
-  const list=back=>{x=null;const A=D.filter(fit);if(isD())A.sort((a,b)=>a.d<b.d?1:-1);
+  const list=back=>{x=null;const A=D.filter(fit);if(isD())A.sort((a,b)=>a.d===b.d?0:a.d<b.d?1:-1);
     X.innerHTML=top(ttl(),'close')+`<div class="exw"><div class="hml">${LV.map(l=>`<button data-el="${l}" aria-pressed="${l===L}">${l}</button>`).join('')}</div><div class="exk"${isD()?' hidden':''}>${Object.keys(NM).map(k=>`<button data-ek="${k}" aria-pressed="${k===K}"><span class="jpf">${NM[k][0]}</span><small>${NM[k][1]}</small></button>`).join('')}</div>
     ${A.map((o,i)=>`<button class="exi" data-ei="${o.id}"><i>${i+1}</i><span><b class="jpf">${esc(o.n)}</b><small>${K==='long'||K==='info'||isD()?'':esc(o.t)+' · '}${isD()?DT[o.t]+' · ':''}မေးခွန်း ${o.q.length} ခု${isD()?'':` · ${len(o).toLocaleString('en')}字`}</small></span>${R[o.id]?`<em class="${R[o.id][0]===R[o.id][1]?'ok':''}">${R[o.id][0]}/${R[o.id][1]}</em>`:''}</button>`).join('')}
     ${isD()&&!A.length?'<p class="exn">မေးခွန်း မရောက်သေးပါ။</p>':''}<p class="exn">${isD()?'တနင်္လာကနေ သောကြာအထိ သဒ္ဒါ၊ ဝေါဟာရ၊ ကန်ဂျီ အလှည့်ကျ အသစ်ရောက်ပါမယ်။<br>':''}JLPT ပုံစံအတိုင်း App အတွက် အသစ်ရေးထားတဲ့ မေးခွန်းတွေပါ။ စာမေးပွဲဟောင်း မဟုတ်ပါ။</p></div>`;
     if(!back){X.scrollTop=0;return}X.scrollTop=LY[L+K]||0;const b=X.querySelector(`[data-ei="${last}"]`);if(!b)return;const see=()=>{const q=b.getBoundingClientRect();if(q.top<70||q.bottom>innerHeight-20)b.scrollIntoView({block:'center'})};see();requestAnimationFrame(see);b.classList.add('flash')};
-  const item=()=>{const A=D.filter(fit);if(isD())A.sort((a,b)=>a.d<b.d?1:-1);const i=A.indexOf(x),dn=all(),wait=TM&&!run&&!dn,fresh=pk.every(p=>p===null);
+  const item=()=>{const A=D.filter(fit);if(isD())A.sort((a,b)=>a.d===b.d?0:a.d<b.d?1:-1);const i=A.indexOf(x),dn=all(),wait=TM&&!run&&!dn,fresh=pk.every(p=>p===null);
     const mode=fresh?`<div class="exm2"><button data-et="0" aria-pressed="${!TM}">ပုံမှန်<small>အချိန်မကန့်သတ်</small></button><button data-et="1" aria-pressed="${TM}">⏱ အချိန်ပိတ်<small>${mmss(lim(x))} မိနစ်</small></button></div>`:'';
     const hd=top(`${L} ${ttl()} · ${i+1}/${A.length}`,'list');
     if(wait){X.innerHTML=hd+`<div class="exw nofu"><div class="ext"><b class="jpf">${esc(x.t)}</b></div>${mode}<div class="exgo"><b class="jpf">${esc(x.n)}</b><p>မေးခွန်း ${x.q.length} ခု · ${mmss(lim(x))} မိနစ်</p><p>"စမယ်" နှိပ်တာနဲ့ ${x.p.length?'စာပိုဒ်':'မေးခွန်း'}ပေါ်ပြီး အချိန်စမှတ်ပါမယ်။ အချိန်ကုန်ရင် မဖြေရသေးတာတွေကို မှားတယ်လို့ သတ်မှတ်ပါမယ်။</p><button data-e="go" class="exb">စမယ်</button></div></div>`;return}
@@ -1392,7 +1392,7 @@ const EX=(()=>{const X=$('exm');let D=null,L='N1',K='A',x=null,pk=[],od=[],bk=-1
     if(d.et){TM=d.et==='1';try{localStorage.setItem('jlptg-extm',TM?'1':'0')}catch(z){}halt();item();X.scrollTop=0}
     else if(d.el){L=d.el;list()}else if(d.ek){K=d.ek;list()}else if(d.ei){LY[L+K]=X.scrollTop;start(D.find(o=>o.id===d.ei))}
     else if(d.eo){const [q,k]=d.eo.split(',').map(Number);if(pk[q]!==null||(run&&left()<=0))return;pk[q]=k;if(all())finish(false);const y=X.scrollTop;item();X.scrollTop=y}
-    else({close,list:()=>{halt();list(1)},jump,go,again:()=>start(x),next:()=>{const A=D.filter(fit);if(isD())A.sort((a,b)=>a.d<b.d?1:-1);start(A[A.indexOf(x)+1])}})[d.e]?.()},true);
+    else({close,list:()=>{halt();list(1)},jump,go,again:()=>start(x),next:()=>{const A=D.filter(fit);if(isD())A.sort((a,b)=>a.d===b.d?0:a.d<b.d?1:-1);start(A[A.indexOf(x)+1])}})[d.e]?.()},true);
   document.addEventListener('keydown',e=>{if(X.hidden)return;if(e.key==='Escape')x?(halt(),list(1)):close();if(!['Enter','Tab',' '].includes(e.key))e.stopImmediatePropagation();else if(e.key===' ')e.stopPropagation()},true);
   return {open}})();
 /* home screen: logo only, tap to go back in */
@@ -1667,7 +1667,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='143';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='144';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
