@@ -803,10 +803,10 @@ const TTSFIX=[[/応え/g,'こたえ'],
  [/その後(?![ろ一-龥])/g,'そのご'],[/([のたる])後(?![ろほ一-龥])/g,'$1あと'],[/([のた])後片/g,'$1あとかた'],[/(^|[^一-龥])後で/g,'$1あとで'],[/真後ろ/g,'まうしろ'],[/後ろ/g,'うしろ'],
  [/年配の方/g,'年配のかた'],[/あの方は/g,'あのかたは'],[/明け方/g,'あけがた'],[/な方([をへがに])/g,'なほう$1'],
  [/束の間/g,'つかのま'],[/和室の間/g,'和室のま'],[/瞬く間/g,'またたくま'],[/という間/g,'というま'],[/([のいる])間(?=[、にでかも]|$)/g,'$1あいだ'],
- [/辛い物/g,'からい物'],[/カレーは辛い/g,'カレーはからい'],[/のは辛い/g,'のはつらい'],
- [/席は空い/g,'席はあい'],[/手が空い/g,'手があい'],
+ [/辛い物/g,'からい物'],[/カレーは(\u2060?)辛い/g,'カレーは$1からい'],[/のは(\u2060?)辛い/g,'のは$1つらい'],
+ [/席は(\u2060?)空い/g,'席は$1あい'],[/手が空い/g,'手があい'],
  [/朝の市場/g,'朝のいちば'],[/魚市場/g,'うおいちば'],
- [/この角は直角/g,'このかくは直角'],[/([の])角([をに])/g,'$1かど$2'],[/四つ角/g,'よつかど'],[/紙の表/g,'紙のおもて'],
+ [/この角は(\u2060?)直角/g,'このかくは$1直角'],[/([の])角([をに])/g,'$1かど$2'],[/四つ角/g,'よつかど'],[/紙の表/g,'紙のおもて'],
  [/上([らりるっ])/g,'のぼ$1'],[/([たい])上([でにはの])/g,'$1うえ$2'],[/の上な/g,'のうえな'],
  [/判決が下る/g,'判決がくだる'],[/判決を下し/g,'判決をくだし'],[/^下り/g,'くだり'],[/を下り/g,'をおり'],[/が下り/g,'がおり'],
  [/(窓|ドア)が開い/g,'$1があい'],[/、開いていた/g,'、あいていた'],[/ウィンドウが開い/g,'ウィンドウがひらい'],[/を開い/g,'をひらい'],[/を開く/g,'をひらく'],[/開か/g,'ひらか'],
@@ -814,7 +814,16 @@ const TTSFIX=[[/応え/g,'こたえ'],
  [/何([でだとの])/g,'なん$1'],
  [/(^|[でのい、])金([をが。])/g,'$1かね$2'],[/^金の/g,'きんの'],[/生の魚/g,'なまの魚']];
 const ttsFix=t=>{for(const[a,b]of TTSFIX)t=t.replace(a,b);return t};
-const exSay=o=>{let s=String((o&&o.ex&&o.ex[0])||'');const k=(o.k||'').replace(/[～〜]/g,''),y=(o.y||'').replace(/[～〜（(].*$/,'').replace(/[～〜]/g,'');if(k&&y&&/[\u4e00-\u9fff々]/.test(k)){const m=k.match(/[ぁ-ん]+$/),r=m?m[0]:'';let ks=k,ys=y;if(r&&y.endsWith(r)){ks=k.slice(0,-r.length);ys=y.slice(0,-r.length)}if(ks&&ys&&/^[\u4e00-\u9fff々ぁ-ん]+$/.test(ks))s=s.replace(/\{([^}]*)\}/g,(a,b)=>'{'+b.split(ks).join(ys)+'}')}return ttsFix(clean(s))};
+/* the particles は and へ are said わ and え, but a voice can miss that (には read "niha"): in a sentence each one gets an invisible U+2060 after it, and spk turns it into わ / え. Words that really have は / へ are listed here */
+const WAX=/^(?:は(?:い(?=[、。！!？?」]|$|た)|ず(?!っと|いぶん|ば|ん)|く(?=[。、」と人]|$)|いて|さみ(?!し)|ばか|っ(?:と|き|は)|じめ(?!じ)|じま|み出|らはら|さん[でだ]|しご|るか|びこ|かな[いく]|かど[るりらっ]|げ[るてたしま]|じ[くいか]|かばか|け[でがた]|れ(?=[、。]|の|た)|ればれ|や(?:っ(?!と|ぱ)|く|い)|ま(?:っ|る(?!で|っ)|り|ら)|が[すしれき]|め[てるら]|き替え|んこ|し[をでが]|とが|よう|なし|なす|ね[るた])|へ(?:とへと|りくだ|た|そ|ん[なだにで]|や))/;
+const waOK=(t,i)=>i>0&&!/[\s。、「『（(・]/.test(t[i-1])&&!WAX.test(t.slice(i))&&!/^[をにが]はっ(?!き)/.test(t.slice(i-1))&&!/^(?:もはや|やはり|へとへと|ごはん|おはよう|はらはら|ははは)/.test(t.slice(i-1))&&!/^(?:へとへと|はらはら)/.test(t.slice(Math.max(0,i-2)));
+const waM=t=>{let o='';for(let i=0;i<t.length;i++){o+=t[i];if((t[i]==='は'||t[i]==='へ')&&waOK(t,i))o+='\u2060'}return o};
+/* group title without its furigana */
+const ghN=g=>{const b=g.querySelector('.gh b');if(!b)return'';const c=b.cloneNode(true);c.querySelectorAll('rt').forEach(x=>x.remove());return c.textContent};
+const waS=t=>t.replace(/は\u2060/g,'わ').replace(/へ\u2060/g,'え').replace(/\u2060/g,'');
+/* braces only mark the taught word, so they are looked through when finding particles */
+const waB=s=>{const t=s.replace(/[{}]/g,'');let o='',j=0;for(const c of s){o+=c;if(c==='{'||c==='}')continue;if((c==='は'||c==='へ')&&waOK(t,j))o+='\u2060';j++}return o};
+const exSay=o=>{let s=waB(String((o&&o.ex&&o.ex[0])||''));const k=(o.k||'').replace(/[～〜]/g,''),y=(o.y||'').replace(/[～〜（(].*$/,'').replace(/[～〜]/g,'');if(k&&y&&/[\u4e00-\u9fff々]/.test(k)){const m=k.match(/[ぁ-ん]+$/),r=m?m[0]:'';let ks=k,ys=y;if(r&&y.endsWith(r)){ks=k.slice(0,-r.length);ys=y.slice(0,-r.length)}if(ks&&ys&&/^[\u4e00-\u9fff々ぁ-ん]+$/.test(ks))s=s.replace(/\{([^}]*)\}/g,(a,b)=>'{'+b.split(ks).join(ys)+'}')}return ttsFix(clean(s))};
 const jread=o=>clean(o.y||o.h).replace(/（.*?）|\(.*?\)/g,'');
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 window._uq=[];
@@ -828,7 +837,7 @@ function jaVol(){try{const v=+P.o.vol;return v>0&&v<=1?v:1}catch(e){return 1}}
 /* one voice at a time: a new sound first silences the old one and leaves iOS a short gap, else the two run together or the first syllable is lost */
 let cutAt=0;const cutSay=()=>{try{const S2=speechSynthesis;if(S2.speaking||S2.pending){S2.cancel();cutAt=Date.now()}}catch(e){}};
 /* spoken form: "A / B" gets a pause between, the same reading is not said twice */
-const spk=t=>{const p=ttsFix(String(t||'')).split(/\s*[\/／]\s*/).map(x=>x.trim()).filter(Boolean);return p.filter((x,i)=>p.indexOf(x)===i).join('。')};
+const spk=t=>{const p=waS(ttsFix(String(t||''))).split(/\s*[\/／]\s*/).map(x=>x.trim()).filter(Boolean);return p.filter((x,i)=>p.indexOf(x)===i).join('。')};
 async function jaSpeak(text,rate,gen,vo){const S2=window.speechSynthesis;if(!S2)return;
   const w=cutAt+(IOS?220:80)-Date.now();if(w>0)await new Promise(r=>setTimeout(r,w));
   for(const c of chunks(spk(text))){if(gen!==undefined&&gen!==sayGen)return;
@@ -856,7 +865,7 @@ function sayMy(t){t=clean(t);if(!myV){pickMy();if(!myV){sayMsg(MYMSG);return}}tr
 const MYMSG='ဒီဖုန်းမှာ မြန်မာ အသံထွက် (TTS) မထည့်ထားပါ။ Android ဆိုရင် Play Store က "SM Myanmar TTS" (အခမဲ့) ကို ထည့်ပြီး ဆက်တင် › စာမှအသံ (Text-to-speech) မှာ ပင်မ engine အဖြစ် ရွေးပြီး Chrome နဲ့ ဖွင့်ကြည့်ပါ။ iPhone မှာ Apple က မြန်မာအသံ မပေးထားလို့ မရပါ — မြန်မာစာကို စာအဖြစ်ပဲ ပြပါမယ်။';
 function addSay(){const sh=$('sheet');
   sh.querySelectorAll('.ex').forEach(ex=>{const jp=ex.querySelector('.jp'),my=ex.querySelector('.my');
-    if(jp&&!jp.querySelector('.say')){const c=jp.cloneNode(true);c.querySelectorAll('.lab').forEach(x=>x.remove());jp.insertAdjacentHTML('beforeend',` <span class="say sm" data-say="${esc(clean(c.innerHTML))}" role="button" aria-label="ဂျပန် အသံ">🔊</span>`)}
+    if(jp&&!jp.querySelector('.say')){const c=jp.cloneNode(true);c.querySelectorAll('.lab').forEach(x=>x.remove());jp.insertAdjacentHTML('beforeend',` <span class="say sm" data-say="${esc(waM(clean(c.innerHTML)))}" role="button" aria-label="ဂျပန် အသံ">🔊</span>`)}
     });
   const h=sh.querySelector('.dp');if(h&&!h.querySelector('.say')&&cur&&cur.sec==='gram')h.insertAdjacentHTML('beforeend',` <span class="say sm" data-say="${esc(gsay(cur.p))}" role="button" aria-label="အသံဖွင့်">🔊</span>`)}
 function segs(o){const O=P.o,L=[];
@@ -865,7 +874,7 @@ function segs(o){const O=P.o,L=[];
   else if(o.sec==='kan'){if(O.jw)L.push([o.k+'。'+[...o.on,...o.kun].map(r=>r.replace(/[.\-()（）]/g,'')).join('、'),'ja']);if(O.mw)L.push([clean(o.m),'my']);
     if(O.je)o.ex.slice(0,3).forEach(e=>{L.push([e[1],'ja']);if(O.me)L.push([clean(e[2]),'my'])})}
   else{if(O.jw)for(let r=0;r<O.rep;r++)L.push([gsay(o.p).replace(/[／/]/g,'、'),'ja',O.wr]);if(O.mw)L.push([clean(o.m),'my']);
-    const d=document.createElement('div');d.innerHTML=o.e||'';d.querySelectorAll('.ex').forEach(ex=>{const jp=ex.querySelector('.jp'),my=ex.querySelector('.my');if(jp){jp.querySelectorAll('.lab').forEach(x=>x.remove());if(O.je)L.push([clean(jp.innerHTML),'ja'])}if(my&&O.me)L.push([clean(my.innerHTML),'my'])})}
+    const d=document.createElement('div');d.innerHTML=o.e||'';d.querySelectorAll('.ex').forEach(ex=>{const jp=ex.querySelector('.jp'),my=ex.querySelector('.my');if(jp){jp.querySelectorAll('.lab').forEach(x=>x.remove());if(O.je)L.push([waM(clean(jp.innerHTML)),'ja'])}if(my&&O.me)L.push([clean(my.innerHTML),'my'])})}
   return L.filter(x=>x[0]&&x[1]!=='my')}
 const P={q:[],i:0,on:false,run:0,name:'',wl:null,full:true,
   o:Object.assign({vol:1,rate:.9,jw:1,mw:1,je:1,me:1,rep:1,gap:1,loop:0,quiz:0,wr:.7},(()=>{try{return JSON.parse(localStorage.getItem('jlptg-pl')||'{}')}catch(e){return{}}})()),
@@ -893,7 +902,7 @@ const P={q:[],i:0,on:false,run:0,name:'',wl:null,full:true,
   stop(){this.pause();LP.at();this.bar(false);LP.pill()},
   async lock(v){try{if(v&&'wakeLock' in navigator&&!this.wl)this.wl=await navigator.wakeLock.request('screen');if(!v&&this.wl){this.wl.release();this.wl=null}}catch(e){}},
   bar(v){if(!v){document.body.style.overflow='';const b0=$('pbr');if(b0){b0.classList.remove('full');b0.innerHTML=''}}let b=$('pbr');if(!b){b=document.createElement('div');b.id='pbr';document.body.appendChild(b)}b.hidden=!v;document.body.classList.toggle('plon',v);if(!v)$('pst')&&$('pst').remove()},
-  show(t,l){const e=$('pcur');if(e){e.textContent=t;e.className='pcur '+(l==='my'?'m':'j')}document.querySelectorAll('#pbr .fseg').forEach(x=>x.classList.toggle('now',x.dataset.t===t));const n=document.querySelector('#pbr .fseg.now');if(n)try{n.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}},
+  show(t,l){const e=$('pcur');if(e){e.textContent=t.replace(/\u2060/g,'');e.className='pcur '+(l==='my'?'m':'j')}document.querySelectorAll('#pbr .fseg').forEach(x=>x.classList.toggle('now',x.dataset.t===t));const n=document.querySelector('#pbr .fseg.now');if(n)try{n.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}},
   draw(){const b=$('pbr');if(!b||b.hidden)return;if(this._touch){this._pend=true;return}const o=BY[this.q[this.i]];gpSet(this.q[this.i],(this.gn&&this.gn[this.q[this.i]])||'');const hd=o?(o.sec==='gram'?clean(o.p):o.h):'';
     b.classList.toggle('full',!!this.full);document.body.style.overflow=this.full?'hidden':'';
     if(this.full&&o){const gn=(this.gn&&this.gn[this.q[this.i]])||this.name;
@@ -903,7 +912,7 @@ const P={q:[],i:0,on:false,run:0,name:'',wl:null,full:true,
       <div class="fbody${this.hid?' qh':''}"><div class="fw">${word}</div><div class="fm" data-pc="rev">${isG?o.m:esc(o.m)}</div>${isG?'':(()=>{const sy=SYN(o).slice(0,4),an=ANT(o).slice(0,3),rp=REL(o).slice(0,3),rl=RLS(o).slice(0,4),f=(L,b)=>L.map(x=>`<div class="fsr"><b>${b}</b><button class="pj" data-pj="${x.id}">${esc(x.h)}</button><span>${esc(x.m)}</span></div>`).join('');return (sy.length||an.length||rp.length||rl.length)?`<div class="fsa">${f(sy,'≈')}${f(an,'↔')}${f(rp,'≒')}${rl.map(r=>{const A=r[1].startsWith('↔ ');return `<div class="fsr"><b>${A?'↔':'≒'}</b><button class="pj" ${r[2]?`data-pj="${r[2].id}"`:`data-rx="${esc(r[0])}" data-rm="${esc(A?r[1].slice(2):r[1])}"`}>${esc(r[0])}</button><span>${r[2]?`<em class="vno">${r[2].vl}</em>`:''}${esc(A?r[1].slice(2):r[1])}</span></div>`}).join('')}</div>`:''})()}
       <div class="fmk"><button data-pc="no" class="no">✗ မသိသေး</button><button data-pc="star" class="sr" aria-pressed="${!!M.star[o.id]}">${M.star[o.id]?'★':'☆'}</button><button data-pc="ok" class="ok" aria-pressed="${!!M.learned[o.id]}">✓ သိပြီ</button></div>
       ${isG?'':(o.ex?`<div class="fx"><div class="fseg j" data-t="${esc(exSay(o))}">${esc(clean(o.ex[0]))}</div><div class="fseg m">${esc(clean(o.ex[1]))}</div></div>`:'<div class="fnoex">ဥပမာ ဝါကျ မရှိသေးပါ</div>')}
-      ${isG?(()=>{const d=document.createElement('div');d.innerHTML=o.e||'';return [...d.querySelectorAll('.ex .my')].length?`<div class="fx">${[...d.querySelectorAll('.ex')].map(ex=>{const jp=ex.querySelector('.jp'),my=ex.querySelector('.my');if(jp)jp.querySelectorAll('.lab').forEach(x=>x.remove());return `<div class="fseg j" data-t="${esc(jp?clean(jp.innerHTML):'')}">${jp?jp.innerHTML:''}</div>${my?`<div class="fseg m">${my.innerHTML}</div>`:''}`}).join('')}</div>`:''})():''}
+      ${isG?(()=>{const d=document.createElement('div');d.innerHTML=o.e||'';return [...d.querySelectorAll('.ex .my')].length?`<div class="fx">${[...d.querySelectorAll('.ex')].map(ex=>{const jp=ex.querySelector('.jp'),my=ex.querySelector('.my');if(jp)jp.querySelectorAll('.lab').forEach(x=>x.remove());return `<div class="fseg j" data-t="${esc(jp?waM(clean(jp.innerHTML)):'')}">${jp?jp.innerHTML:''}</div>${my?`<div class="fseg m">${my.innerHTML}</div>`:''}`}).join('')}</div>`:''})():''}
       </div><div id="pcur" class="pcur"></div>
       <div class="pbtn"><button data-pc="set" aria-label="ဆက်တင်">⚙</button><button data-pc="prev" aria-label="ယခင်">⏮</button><button data-pc="pp" class="big" aria-label="${this.on?'ခဏရပ်':'ဖွင့်'}">${this.on?'⏸':'▶'}</button><button data-pc="next" aria-label="နောက်">⏭</button><button data-pc="x" aria-label="ပိတ်">✕</button></div></div>
       <div class="pbar"><i style="width:${(this.i+1)/this.q.length*100}%"></i></div>`;try{window.__furiP&&__furiP()}catch(e){}return}
@@ -1273,9 +1282,9 @@ document.addEventListener('click',e=>{
   const sy=e.target.closest('[data-say]');if(sy){e.preventDefault();e.stopPropagation();say(sy.dataset.say);return}
   const sm=e.target.closest('[data-saymy]');if(sm){e.preventDefault();e.stopPropagation();sayMy(sm.dataset.saymy);return}
   const pl=e.target.closest('[data-play]');if(pl){e.preventDefault();e.stopPropagation();
-    const gn={},ids=[];document.querySelectorAll('#lst .grp').forEach(g=>{const n=(g.querySelector('.gh b')||{}).textContent||'';g.querySelectorAll('.it').forEach(b=>{if(!(b.dataset.id in gn)){gn[b.dataset.id]=n;ids.push(b.dataset.id)}})});
+    const gn={},ids=[];document.querySelectorAll('#lst .grp').forEach(g=>{const n=ghN(g);g.querySelectorAll('.it').forEach(b=>{if(!(b.dataset.id in gn)){gn[b.dataset.id]=n;ids.push(b.dataset.id)}})});
     if(!ids.length)document.querySelectorAll('#lst .it').forEach(b=>{if(!(b.dataset.id in gn)){gn[b.dataset.id]='';ids.push(b.dataset.id)}});
-    let at=0;if(pl.dataset.play==='grp'){const g=pl.closest('.grp'),its=[...g.querySelectorAll('.it')].map(b=>b.dataset.id),sv=GP[gpKey((g.querySelector('.gh b')||{}).textContent||'')];const f=(sv&&its.includes(sv))?sv:its[0];at=f?Math.max(0,ids.indexOf(f)):0}
+    let at=0;if(pl.dataset.play==='grp'){const g=pl.closest('.grp'),its=[...g.querySelectorAll('.it')].map(b=>b.dataset.id),sv=GP[gpKey(ghN(g))];const f=(sv&&its.includes(sv))?sv:its[0];at=f?Math.max(0,ids.indexOf(f)):0}
     else{const sv=GP[gpKey('*')];if(sv&&ids.includes(sv))at=ids.indexOf(sv)}
     P.start(ids,'အစအဆုံး',gn,at);return}
   const t=e.target.closest('button,.xr,.my');if(!t)return;
@@ -1407,7 +1416,7 @@ function savePos(){if(!G||!PX)return;try{const sh=$('sheet'),det=sh.classList.co
   localStorage.setItem(POSK,JSON.stringify({open:S.open,f:S.f,view:S.view,scroll:PX.scroll,det:PX.det,dseq:PX.dseq,dsc:PX.dsc,pl:PX.pl}))}catch(e){}}
 function posPre(){try{PX=JSON.parse(localStorage.getItem(POSK)||'null')}catch(e){}PX=PX||{};PX.scroll=PX.scroll||{};
   if(PX.open)S.open=PX.open;if(PX.f)S.f=PX.f;if(PX.view)for(const k in PX.view)if(S.view[k]!==undefined)S.view[k]=PX.view[k]}
-function playIds(){const gn={},ids=[];document.querySelectorAll('#lst .grp').forEach(g=>{const n=(g.querySelector('.gh b')||{}).textContent||'';g.querySelectorAll('.it').forEach(b=>{if(!(b.dataset.id in gn)){gn[b.dataset.id]=n;ids.push(b.dataset.id)}})});
+function playIds(){const gn={},ids=[];document.querySelectorAll('#lst .grp').forEach(g=>{const n=ghN(g);g.querySelectorAll('.it').forEach(b=>{if(!(b.dataset.id in gn)){gn[b.dataset.id]=n;ids.push(b.dataset.id)}})});
   if(!ids.length)document.querySelectorAll('#lst .it').forEach(b=>{if(!(b.dataset.id in gn)){gn[b.dataset.id]='';ids.push(b.dataset.id)}});return [ids,gn]}
 function posPost(){const y=PX.scroll[posKey()]||0;const go=()=>scrollTo(0,y);requestAnimationFrame(go);setTimeout(go,150);
   setTimeout(()=>{try{
@@ -1430,7 +1439,7 @@ let GP={};try{GP=JSON.parse(localStorage.getItem('jlptg-gp')||'{}')}catch(e){}
 function gpKey(n){return S.sec+'|'+(S.sec==='voc'?S.vlv+S.vmode:S.sec==='kan'?S.klv:S.lv)+'|'+n}
 let gpT=0;function gpSet(id,n){if(!id||!BY[id])return;const k1=gpKey(n),k2=gpKey('*');if(GP[k1]===id&&GP[k2]===id)return;GP[k1]=id;GP[k2]=id;clearTimeout(gpT);gpT=setTimeout(()=>{try{localStorage.setItem('jlptg-gp',JSON.stringify(GP))}catch(e){}markResume()},300)}
 function markResume(){document.querySelectorAll('#lst .it.resume').forEach(b=>b.classList.remove('resume'));document.querySelectorAll('#lst .gp.rs').forEach(b=>b.classList.remove('rs'));
-  document.querySelectorAll('#lst .grp').forEach(g=>{const sv=GP[gpKey((g.querySelector('.gh b')||{}).textContent||'')];if(!sv)return;const b=g.querySelector(`.it[data-id="${sv}"]`);if(!b)return;
+  document.querySelectorAll('#lst .grp').forEach(g=>{const sv=GP[gpKey(ghN(g))];if(!sv)return;const b=g.querySelector(`.it[data-id="${sv}"]`);if(!b)return;
     const its=g.querySelectorAll('.it');if(b===its[0])return;b.classList.add('resume');const gp=g.querySelector('.gp');if(gp)gp.classList.add('rs')})}
 try{let mT=0;new MutationObserver(()=>{clearTimeout(mT);mT=setTimeout(markResume,60)}).observe($('main'),{childList:true,subtree:true})}catch(e){}
 (()=>{const hira=t=>String(t||'').replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)).toLowerCase();
@@ -1614,7 +1623,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='132';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='133';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
