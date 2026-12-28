@@ -485,6 +485,7 @@ button.rel b{min-width:6em;max-width:55%}
 #pbr.full .pbtn{max-width:520px;width:100%;margin:8px auto 0}#pbr.full .pbtn button{width:56px;height:56px;font-size:20px}#pbr.full .pbtn button.big{width:76px;height:76px;font-size:28px}
 #pbr.full .pbar{height:5px}#pbr.full #pcur{display:none}
 body.kan .playall,body.kan .gp{display:none!important}
+.kgo{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin:0 0 10px;border:0;border-radius:12px;background:var(--hd);color:#fff;font-size:15px;font-weight:700}.kgo b{font-size:22px}.kgo i{font-style:normal}
 .ftl{display:flex;gap:6px;flex:none}#pbr .fhd{flex-wrap:wrap}.fhd span{flex:1 1 0!important}
 @media (orientation:portrait){.ftl{flex:1 0 100%}.ftl button{flex:1}}
 .ftl button[aria-pressed=true]{background:var(--hd);color:#fff}
@@ -659,7 +660,7 @@ function render(){
     const st=pool(S.sec).filter(o=>M.star[o.id]);
     m.innerHTML=st.length?`${S.sec!=='gram'?`<div class="search tb">${hmB('id="hm"')}</div>`:''}<div id="lst" class="${S.sec!=='gram'&&S.hideM?'hidem':''}"><div class="grp open rl"><div class="items">${st.map(o=>row(o,1)).join('')}</div></div></div>`:'<div class="empty">★ နှိပ်ပြီး သိမ်းထားတာ မရှိသေးပါ။<br>တစ်ခုကို ဖွင့်ပြီး "☆ သိမ်းမယ်" ကို နှိပ်ပါ။</div>';return}
   const isV=S.sec==='voc'||S.sec==='kan';
-  S.q[S.sec]='';m.innerHTML=`<div class="search tb"><button class="playall" data-play="all">▶ <b>ဆက်တိုက် အစအဆုံး</b></button>${isV?hmB('id="hm"'):''}</div><div class="flt">${[['all','အားလုံး'],['todo','မမှတ်မိသေး'],['due','ယနေ့ ပြန်ရန်'],['done','မှတ်မိပြီ'],['star','★']].map(([k,t])=>`<button data-f="${k}" aria-pressed="${S.f===k}">${t}</button>`).join('')}</div><div id="lst" class="${isV&&S.hideM?'hidem':''}"></div>`;
+  S.q[S.sec]='';m.innerHTML=`<div class="search tb"><button class="playall" data-play="all">▶ <b>ဆက်တိုက် အစအဆုံး</b></button>${isV?hmB('id="hm"'):''}</div>${S.sec==='kan'?'<div id="kgo"></div>':''}<div class="flt">${[['all','အားလုံး'],['todo','မမှတ်မိသေး'],['due','ယနေ့ ပြန်ရန်'],['done','မှတ်မိပြီ'],['star','★']].map(([k,t])=>`<button data-f="${k}" aria-pressed="${S.f===k}">${t}</button>`).join('')}</div><div id="lst" class="${isV&&S.hideM?'hidem':''}"></div>`;
   list();
 }
 function grpHTML(key,name,color,items,total,note){
@@ -692,7 +693,7 @@ function keepAt(el,y){const w=el===window,g=()=>w?scrollY:el.scrollTop,set=()=>w
   ['touchstart','wheel','keydown','pointerdown'].forEach(t=>addEventListener(t,off,{once:true,passive:true,capture:true}));
   set();requestAnimationFrame(()=>live&&set());[60,180,400].forEach(ms=>setTimeout(()=>{if(live&&Math.abs(g()-y)>2)set()},ms))}
 let openY=0;
-function closeD(){KSO.stop();XB.length=0;if(typeof P!=='undefined'&&P._ret){const rs=P._res;P._ret=P._res=false;P.full=true;setTimeout(()=>{P.draw();const hm=$('home'),pb=$('pbr');if(rs&&!P.on&&pb&&!pb.hidden&&!(hm&&hm.offsetParent!==null))P.play()},0)}const was=cur&&cur.id;$('sheet').classList.remove('on');document.body.style.overflow='';const y=openY;render();if(view()==='list')scrollTo(0,y);else keepAt(window,y);if(was){const b=document.querySelector(`#lst .it[data-id="${was}"]`);if(b){const g=b.closest('.grp');if(g&&!g.classList.contains('open')){g.classList.add('open');S.open[g.dataset.k]=true}const r=b.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-140)b.scrollIntoView({block:'center'});b.classList.add('flash')}}setTimeout(savePos,50)}
+function closeD(){KSO.stop();XB.length=0;if(typeof P!=='undefined'&&P._ret){const rs=P._res;P._ret=P._res=false;P.full=true;setTimeout(()=>{P.draw();const hm=$('home'),pb=$('pbr');if(rs&&!P.on&&pb&&!pb.hidden&&!(hm&&hm.offsetParent!==null))P.play()},0)}const was=cur&&cur.id;$('sheet').classList.remove('on');document.body.style.overflow='';const y=openY;render();if(view()==='list')scrollTo(0,y);else keepAt(window,y);if(was){const b=document.querySelector(`#lst .it[data-id="${was}"]`);if(b){const g=b.closest('.grp');if(g&&!g.classList.contains('open')){g.classList.add('open');S.open[g.dataset.k]=true}const r=b.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-140)b.scrollIntoView({block:'center'});b.classList.add('flash')}}if(was&&S.sec==='kan'&&view()==='list')setTimeout(()=>{const b=document.querySelector(`#lst .it[data-id="${was}"]`);if(!b||$('sheet').classList.contains('on'))return;const r=b.getBoundingClientRect();if(r.top<240||r.bottom>innerHeight-80)b.scrollIntoView({block:'center'})},120);setTimeout(savePos,50)}
 const linkify=(h,lv)=>h.replace(/(N[1-5]\s*)?#(\d+)/g,(m,p,n)=>{const L=p?p.trim():lv;return BY[L+'-'+n]?`<span class="xr" data-id="${L}-${n}">${L} #${n}</span>`:m});
 let SYNI=null,SYNP=null,SYNP2=null;const synCore=(m,n)=>String(m||'').replace(/[（(][^)）]*[)）]/g,'').split(/[／/၊;、]/).map(x=>x.replace(/^[～〜\s]+|\s+$/g,'').replace(/\s+/g,'')).filter(x=>x.length>=n);
 function SYN(o){if(!SYNI){SYNI={};VA.forEach(x=>synCore(x.m,6).forEach(c=>(SYNI[c]=SYNI[c]||[]).push(x)))}
@@ -730,7 +731,7 @@ const HMT=['အဓိပ္ပါယ်ဖုံး','အဓိပ္ပါယ�
 const hmB=(a='')=>`<button data-hm="1" ${a} aria-pressed="${S.hideM}">${HMT[+S.hideM]}</button>`;
 function setHide(v){S.hideM=v;document.querySelectorAll('[data-hm]').forEach(b=>{b.setAttribute('aria-pressed',v);b.textContent=HMT[+v]});const l=$('lst');if(l&&S.sec!=='gram')l.classList.toggle('hidem',v);if($('hm2'))$('sheet').classList.toggle('hidm',v);document.querySelectorAll('.pk').forEach(x=>x.classList.remove('pk'))}
 window.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest('.sheet.hidm .rel:not(.pk),.sheet.hidm .kex:not(.pk),.hidem .it:not(.pk)');if(!r||e.target.closest('[data-rx],.say'))return;e.stopPropagation();e.preventDefault();r.classList.add('pk')},true);
-function drawD(){drawD0();if(!$('bk2'))$('sheet').insertAdjacentHTML('beforeend','<button id="bk2" class="bk2" aria-label="နောက်သို့">← ပြန်သွားမယ်</button>');const hv=!!(cur&&cur.sec!=='gram'&&$('sheet').querySelector('.rel,.kex'));$('sheet').classList.toggle('hidm',hv&&S.hideM);if(hv&&!$('hm2'))$('sheet').insertAdjacentHTML('beforeend',`<button id="hm2" data-hm="1" class="bk2 hm2" aria-pressed="${S.hideM}">${S.hideM?HMT[1]:HMT[0]}</button>`);addSay();KSO.show(cur&&cur.sec==='kan'?cur:null)}
+function drawD(){drawD0();if(!$('bk2'))$('sheet').insertAdjacentHTML('beforeend','<button id="bk2" class="bk2" aria-label="နောက်သို့">← ပြန်သွားမယ်</button>');const hv=!!(cur&&cur.sec!=='gram'&&$('sheet').querySelector('.rel,.kex'));$('sheet').classList.toggle('hidm',hv&&S.hideM);if(hv&&!$('hm2'))$('sheet').insertAdjacentHTML('beforeend',`<button id="hm2" data-hm="1" class="bk2 hm2" aria-pressed="${S.hideM}">${S.hideM?HMT[1]:HMT[0]}</button>`);addSay();KSO.show(cur&&cur.sec==='kan'?cur:null);kanMark()}
 /* stroke order animation (KanjiVG data, loaded per level on first use) */
 const KSO=(()=>{const D={},NS='http://www.w3.org/2000/svg';let run=0,P=[],T=[],at=0,play=false,slow=false,num=true,box=null,o=null;
   const load=l=>D[l]||(D[l]=fetch('strokes_'+l.toLowerCase()+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete D[l];throw e}));
@@ -1292,7 +1293,8 @@ document.addEventListener('click',e=>{
   if(d.sec){if(S.sec!==d.sec){S.sec=d.sec;S.f='all';save();if($('sheet').classList.contains('on'))closeD();render();scrollTo(0,0)}return}
   if(d.q){startQuiz(d.q);if(QZ)QZ.sec=S.sec;return}
   if(d.opt!==undefined&&QZ){const x=QZ.list[QZ.i];if(x.pick===null){x.pick=+d.opt;grade(x.id,x.pick===x.ans);header();renderQuiz()}return}
-  if(d.klv){S.klv=d.klv;save();fkey='';QZ=null;if($('sheet').classList.contains('on'))closeD();render();scrollTo(0,0);return}
+  if(d.klv){const o0=S.klv;savePos();S.klv=d.klv;save();fkey='';QZ=null;if($('sheet').classList.contains('on'))closeD();render();if(o0===d.klv)scrollTo(0,0);else keepAt(window,PX&&PX.scroll[posKey()]||0);return}
+  if(d.kgo){kanGo(d.kgo);return}
   if(d.vlv){S.vlv=d.vlv;if(S.vlv!=='N1'&&S.vmode==='unit')S.vmode='topic';V=VD[S.vlv];save();fkey='';QZ=null;if($('sheet').classList.contains('on'))closeD();render();scrollTo(0,0);return}
   if(d.lv){S.lv=d.lv;save();fkey='';QZ=null;if($('sheet').classList.contains('on'))closeD();render();scrollTo(0,0);return}
   if(d.v){S.view[S.sec]=d.v;fkey='';render();scrollTo(0,0);return}
@@ -1438,7 +1440,11 @@ function remapLS(RR,GR){const mp=v=>{if(typeof v!=='string')return v;const m=v.m
 let GP={};try{GP=JSON.parse(localStorage.getItem('jlptg-gp')||'{}')}catch(e){}
 function gpKey(n){return S.sec+'|'+(S.sec==='voc'?S.vlv+S.vmode:S.sec==='kan'?S.klv:S.lv)+'|'+n}
 let gpT=0;function gpSet(id,n){if(!id||!BY[id])return;const k1=gpKey(n),k2=gpKey('*');if(GP[k1]===id&&GP[k2]===id)return;GP[k1]=id;GP[k2]=id;clearTimeout(gpT);gpT=setTimeout(()=>{try{localStorage.setItem('jlptg-gp',JSON.stringify(GP))}catch(e){}markResume()},300)}
-function markResume(){document.querySelectorAll('#lst .it.resume').forEach(b=>b.classList.remove('resume'));document.querySelectorAll('#lst .gp.rs').forEach(b=>b.classList.remove('rs'));
+/* 漢字: the page last read is remembered for each level, with a button that goes back to it */
+function kanMark(){if(!cur||S.sec!=='kan'||view()!=='list'||XB.length)return;const b=document.querySelector(`#lst .it[data-id="${cur.id}"]`),g=b&&b.closest('.grp');if(g)gpSet(cur.id,ghN(g))}
+function kanBtn(){const w=$('kgo');if(!w)return;const o=BY[GP[gpKey('*')]],h=o&&document.querySelector(`#lst .it[data-id="${o.id}"]`)?`<button class="kgo" data-kgo="${o.id}"><i>⏵</i> <b class="nofu">${esc(o.k||o.h)}</b> ကနေ ဆက်လေ့လာမယ်</button>`:'';if(w.innerHTML!==h&&w.dataset.h!==h){w.dataset.h=h;w.innerHTML=h}}
+function kanGo(id){const b=document.querySelector(`#lst .it[data-id="${id}"]`);if(!b)return;const g=b.closest('.grp');if(g&&!g.classList.contains('open')){g.classList.add('open');S.open[g.dataset.k]=true}b.scrollIntoView({block:'center'});b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash');setTimeout(savePos,100)}
+function markResume(){kanBtn();document.querySelectorAll('#lst .it.resume').forEach(b=>b.classList.remove('resume'));document.querySelectorAll('#lst .gp.rs').forEach(b=>b.classList.remove('rs'));
   document.querySelectorAll('#lst .grp').forEach(g=>{const sv=GP[gpKey(ghN(g))];if(!sv)return;const b=g.querySelector(`.it[data-id="${sv}"]`);if(!b)return;
     const its=g.querySelectorAll('.it');if(b===its[0])return;b.classList.add('resume');const gp=g.querySelector('.gp');if(gp)gp.classList.add('rs')})}
 try{let mT=0;new MutationObserver(()=>{clearTimeout(mT);mT=setTimeout(markResume,60)}).observe($('main'),{childList:true,subtree:true})}catch(e){}
@@ -1623,7 +1629,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='134';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='135';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
