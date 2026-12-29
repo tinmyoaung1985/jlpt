@@ -103,7 +103,7 @@ if __name__=='__main__':
         open(R+'exam.json','w',encoding='utf8').write(json.dumps(d,ensure_ascii=False,separators=(',',':')))
         print('items',sum(x['s']=='R' for x in d),'entries',sum(len(x.get('w',[])) for x in d))
     if '--stat' not in sys.argv:
-        import exam_furi; exam_furi.run()
+        import exam_furi,exam_notes; exam_furi.run(); exam_notes.run()
     skip=set(open(R+'tools/exam_skip.txt',encoding='utf8').read().split()) if os.path.exists(R+'tools/exam_skip.txt') else set()
     n=[(w,v) for w,v in m.items() if w not in skip and isk(w+'') or (w not in skip and len(w)>2)]
     print('not in the app and without a gloss (add to exam_gloss.json, or to exam_skip.txt if too easy or not a word):',len(n))

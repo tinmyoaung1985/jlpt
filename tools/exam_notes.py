@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+"""Fill `j` of every reading item in exam.json: the notes under the passage, as in the real exam.
+
+A word beyond the item's level gets *1, *2 ... where it first appears, and is explained under
+the passage in Japanese that stays within the level. The explanations are kept in
+tools/exam_notes.json ({level: {word: explanation}}); null = needs no note.
+j = [[text number, end, word, reading, explanation], ...] in reading order; texts are numbered
+title, passage (table cells one by one), then each question followed by its options.
+Run by exam_words.py. Prints words that still need a note, and notes that use a word beyond the level.
+"""
+import json,re,sys,os
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import exam_words as W
+def run():
+    N=json.load(open(W.R+'tools/exam_notes.json',encoding='utf8')); d=json.load(open(W.R+'exam.json',encoding='utf8')); miss={}; n=0
+    for x in d:
+        if x.get('s')!='R': continue
+        lv=W.LV.index(x['lv']); M=N.get(x['lv'],{}); seen=set(); J=[]; rd={w[0]:w[1] for w in x.get('w',[])}
+        for i,t in enumerate([x['n'],*W.texts(x)]):
+            for k,w,l,h,y,a,b in W.words(t):
+                if h in seen: continue
+                r=y if k=='app' else W.G[w][0] if W.G.get(w) else ''
+                if M.get(h): seen.add(h); J.append([i,b,h,r or rd.get(h,''),M[h]])
+                elif h not in M and k=='app' and W.LV.index(l)>lv and not W.bad(h,x['lv']): miss.setdefault((x['lv'],h),t[:40])
+        # words the tokenizer cuts differently (idioms): look for them as written
+        for h,e in M.items():
+            if not e or h in seen: continue
+            s=h[:-2] if h.endswith('する') else h[:-1] if len(h)>3 and h[-1] in 'うくぐすつぬぶむる' else h
+            if len(s)<2 and not re.match('[一-鿿]',s): continue
+            for i,t in enumerate([x['n'],*W.texts(x)]):
+                a=t.find(s)
+                if a>=0 and not(len(s)==1 and re.match('[一-鿿]',t[a+1:a+2] or ' ')):
+                    seen.add(h); J.append([i,a+len(s),h,rd.get(h,'') or (W.G.get(h) or [''])[0],e]); break
+        J.sort(key=lambda j:j[:2])
+        x['j']=J; n+=len(J)
+    open(W.R+'exam.json','w',encoding='utf8').write(json.dumps(d,ensure_ascii=False,separators=(',',':')))
+    print('notes:',n)
+    for (l,h),t in miss.items(): print('  needs a note in exam_notes.json (or null):',l,h,'|',t)
+    for l,m in N.items():
+        for h,e in m.items():
+            for k,w,q,g,*_ in W.words(e or ''):
+                if k=='app' and W.LV.index(q)>W.LV.index(l) and not W.bad(g,l): print('  note beyond its level:',l,h,'uses',g,q,'|',e)
+if __name__=='__main__': run()

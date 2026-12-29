@@ -1056,7 +1056,7 @@ const NUM={N1:{yomi:1,bun:2,iikae:3,yoho:4,fill:5,star:6,psg:7},N2:{yomi:1,hyo:2
 const TL=(t,lv)=>{const n=(NUM[lv]||NUM.N1)[t];return (['N3','N4','N5'].includes(lv)&&['fill','star','psg'].includes(t)?'文法 ':'')+(n?'問題'+n+' ':'')+TN[t]};
 const KN={kword:1,khyo:2,kyomi:3,kimi:4};
 const T=new Proxy({},{get:(o,t)=>KN[t]?'問題'+KN[t]+' '+TN[t]:TL(t,QZ&&QZ.lv||(S.sec==='voc'?S.vlv:S.lv))});
-const samePos=(o,ex)=>{const A=VD[o.vl].arr.filter(x=>!ex.has(x.id));return [...shuf(A.filter(x=>x.pos===o.pos)),...shuf(A.filter(x=>x.pos!==o.pos))]};
+const samePos=(o,ex)=>{const sy=synNo(o),A=VD[o.vl].arr.filter(x=>!ex.has(x.id)&&!sy.has(x.id)&&x.h!==o.h);return [...shuf(A.filter(x=>x.pos===o.pos)),...shuf(A.filter(x=>x.pos!==o.pos))]};
 const meanOf=h=>{const id=V.head[h];return id?BY[id].m:''};
 const sayMsg=m=>{let d=document.getElementById('saymsg');if(!d){d=document.createElement('div');d.id='saymsg';d.style.cssText='position:fixed;left:12px;right:12px;bottom:84px;z-index:9999;background:#1d2030;color:#fff;border-radius:14px;padding:12px 14px;font:500 14px/1.6 "Noto Sans Myanmar",sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.3)';d.onclick=()=>d.remove();document.body.appendChild(d)}d.textContent=m;clearTimeout(d._t);d._t=setTimeout(()=>d.remove(),7000)};
 let jaV=null;const vOdd=v=>/Eddy|Flo\b|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|eloquence/i.test(v.name+' '+(v.voiceURI||''));const vLow=v=>/super-?compact/i.test(v.voiceURI||'');const vScore=v=>(vOdd(v)?-20:0)+(vLow(v)?-8:0)+(/Enhanced|Premium|拡張|高品質|Neural|Natural|Online|premium|enhanced/i.test(v.name+' '+(v.voiceURI||''))?10:0)+(/Kyoko|O-ren|Otoya|Hattori|Nanami|Google|Siri/i.test(v.name)?5:0)+(v.localService===false?1:0);
@@ -1076,6 +1076,11 @@ const say=t=>{try{const S2=window.speechSynthesis;if(!S2||typeof SpeechSynthesis
 if(!('speechSynthesis' in window))document.documentElement.classList.add('nosay');
 const exHL=t=>esc(t).replace(/\{(.*?)\}/,'<b class="hl" style="--c:var(--red)">$1</b>');
 const uname=(u,vl=S.vlv)=>true?(['','あ行','か行','さ行','た行','な行','は行','ま行','や行','ら行','わ行'][u]||''):(['','နာမ်','ကြိယာ','နာမဝိသေသန','ကြိယာဝိသေသန','ရှေ့ထား'][u]||'');
+const FX={"N1":"1 2 3 46 47 48 49 84 188|4 75 77 78|5 6 44 45 225 226 230|8 30 31 43 165 166|9 10|11 99 103|12 82 83 219|14 72 171 172 229|16 17 18 19 20 180 185 233|21 22 181 182 183|24 25 26 27 32 33 34 35|28 29|36 37 38 80 81 167|41 220|50 48 49|53 54 55 56 114|57 65 66|58 59|5 60|61 64 67 68|69 70 84 1|73 74 204|75 76 77 79 80 81|87 220|94 95 96 97 98|101 132|105 221|106 107|108 109 110|23 111 112 113 123|117 118 126 116|119 120 121 175 176|122 123 173 177 228|124 127 134 224|128 129|93 119 130 131 133 137 138 144 145 146 147 148 157 195 227 231 235 242|135 136 137 242|62 140 232|142 143|141 200 201 202 203 204 205 206 207 208 209 210 211 212 213 214 215|151 152 155 165 52|153 154 217|156 158|159 160 161 162|163 234|31 43 164 165 174|165 169 170|179 209|184 185|49 91 92 188|143 150 187 191 193|189 190|240 241|243 227 228|45 244","N2":"1 2 3 4 5 8 12 105 16 18|6 7 61|8 9 13 24 25|10 11 12 2|13 11 107|11 14|15 16 17 18|19 20 21|17 23 84 100 101|13 24 25 26|26 27 85 89 49|28 29|30 31 33 34 35 36 38 40|32 87 125 126 140 143|16 30 36 39 40 41|8 34 40 41 42 43|44 45 87|47 48 49 50 51 52 53 57 58 71|53 54 57 58 71|55 72 73 74 75 76 77 111 51|45 56 119|57 58 59 64 71|60 61 65|62 63 70|66 67 95 107 108|67 76 80 81 91|68 139 141|78 79 84 86 94 112 75|76 82 83 84 85 86|87 88 125 126 140 144|49 85 89|90 91 92 93 94|93 94 99 102 103 104 33|96 97 98|97 98 99 100 101 102|90 94 98 105|95 106 107 108 109 112|102 110|45 113 114 115 117 118 119|87 118 122 123 125 126 127 130 135 137 138 140 144 68 143 45 32 20 21|124 127 132 133 134|128 134|28 124 131 132 133|136 137 138 141|79 145|34 64 146 147 7","N3":"1 2 3 9 89|5 6 7 8|8 74 9 98|10 11|12 13 14 15|16 18 19|17 22 23|18 19 20|24 25 26 27 8 74|27 28|6 29 30|32 33 62 63 97|34 35 36|39 40 41 42|36 42 43|49 51 52 53 54 56 57 58 59 70 72 73 75 80 92 94 95 101 102 103 104|78 81 92 93 107|62 63 97 98|64 97|65 103 104|68 69 75|78 79|23 96|74 98 99|76 99|89 108|37 77|9 55","N4":"4 5 27 28 30 32 35 36 37 42 56 57 59 61|6 51 38 62|25 39 40 41|21 22 23 24 26 55|18 51 53 54|10 11 12 13 14 47 48 49 66 68 69|23 45 46|2 43|9 26 36 73|38 52 62|41 50|33 60|31 58|34 72|35 63|15 65|56 66 67|68 69 70 71|17 24 45","N5":"1 3 5 6 41 43|7 8 12 42|10 36 44|4 13 41 42|16 17 50|18 19 23 24 25 26 45|20 21 22 23 24 35 45 47|27 28 30 32 42 48 49 51|34 35 45|36 37 32 42"};
+/* patterns that could fit the same gap (same group, or listed together in FX) are never offered as wrong answers */
+const fxNo=id=>{const [lv,no]=id.split('-'),s=new Set([id]);(FX[lv]||'').split('|').forEach(c=>{const a=c.split(' ');if(a.includes(no))a.forEach(n=>s.add(lv+'-'+n))});const g=BY[id];GA.forEach(x=>{if(x.lv===g.lv&&x.gi===g.gi)s.add(x.id)});const t=new Set();s.forEach(i=>(Q.byF[i]||[]).forEach(x=>t.add(x.a)));return t};
+/* words that mean nearly the same as o */
+const synNo=o=>new Set([o.id,...SYN(o).map(x=>x.id)]);
 const B={
   yomi(id){const o=BY[id];return mkq({t:'yomi',id,body:`<div class="qs big"><span class="ul">${esc(o.k)}</span></div>`,opts:[o.y,...shuf(o.rd).slice(0,3)],note:`${esc(o.k)}（${esc(o.y)}）= ${esc(o.m)}`})},
   imi(id){const o=BY[id],ex=new Set([id]);const d=samePos(o,ex).filter(x=>x.m!==o.m).slice(0,3);
@@ -1094,7 +1099,7 @@ const B={
     return mkq({t:'bun',id,body:`<div class="qs">${esc(p[0])}<span class="blank">　</span>${esc(p[1]||'')}</div>`,opts:it.o.slice(),om:it.o.map(()=>''),my:0,tr:it.my,fill:x=>`<div class="qs">${esc(p[0])}<span class="blank f">${esc(x)}</span>${esc(p[1]||'')}</div>`,note:`${esc(it.w)} = ${esc(meanOf(it.w))}`})},
   bunx(id){const o=BY[id],[jp,my]=o.ex,m=jp.match(/^(.*?)\{(.*?)\}(.*)$/);
     const same=new Set(o.grp.filter(g=>g.gid==='same').flatMap(g=>g.ids.filter(Boolean).map(x=>x.id)));same.add(id);
-    const conf=shuf(o.grp.filter(g=>g.gid!=='same').flatMap(g=>g.ids.filter(x=>x&&!same.has(x.id)&&x.pos===o.pos&&x.h!==o.h)));
+    o.grp.filter(g=>g.gid==='topic').forEach(g=>g.ids.forEach(x=>x&&same.add(x.id)));const conf=[];
     const seen=new Set([o.h]),d=[];for(const x of [...conf,...samePos(o,same)])if(!seen.has(x.h)&&d.length<3){seen.add(x.h);d.push(x)}
     const sent=f=>`<div class="qs">${esc(m[1])}<span class="blank${f?' f':''}">${f?esc(m[2]):'\u3000'}</span>${esc(m[3])}</div>`;
     return mkq({t:'bun',id,body:sent(0),fillB:sent(1),opts:[o.h,...d.map(x=>x.h)],om:[o.m,...d.map(x=>x.m)],tr:my,note:''})},
@@ -1128,7 +1133,7 @@ const B={
     return mkq({t:'iikae',id,body:`<div class="qs">${esc(m[1])}<span class="ul">${esc(m[2])}</span>${esc(m[3])}</div>`,opts:it.o.slice(),tr:it.my,note:id?esc(it.w)+' = '+esc(BY[id].m):''})},
   yoho(it){const id=V.head[it.w];
     return mkq({t:'yoho',id,body:`<div class="qs big">${esc(it.w)}</div>`,opts:it.o.slice(),note:esc(it.ex),small:1})},
-  fill(id){const q=shuf(Q.byF[id])[0],o=BY[id],seen=new Set([q.a]),pl=[];
+  fill(id){const q=shuf(Q.byF[id])[0],o=BY[id],seen=new Set([q.a,...fxNo(id)]),pl=[];
     for(const x of shuf(GA.filter(z=>z.lv===o.lv)))if(x.id!==id&&Q.byF[x.id]){const a=Q.byF[x.id][0].a;if(!seen.has(a)){seen.add(a);pl.push({a,g:x.gi})}}
     const L=q.a.length,near=pl.filter(p=>p.g!==o.gi&&Math.abs(p.a.length-L)<=2);
     const pick=[...near,...pl.filter(p=>!near.includes(p))].slice(0,3).map(p=>p.a);
@@ -1136,7 +1141,7 @@ const B={
     return mkq({t:'fill',id,body:sent(0),fillB:sent(1),opts:[q.a,...pick],tr:q.my,note:`<b>${o.p}</b> — ${esc(o.ms)}`})},
   star(id){const q=shuf(Q.byS[id])[0],o=BY[id];const ch=q.ch.slice();let post=q.post;
     const mm=ch[3].match(/^(.*?)([。！？]+)$/);if(mm&&mm[1]){ch[3]=mm[1];post=mm[2]+post}
-    const p=Math.floor(Math.random()*4);
+    const p=shuf([0,1,2,3].filter(i=>!(q.u||[]).includes(i)))[0];/* q.u: slots another right order could fill */
     const sent=f=>`<div class="qs">${esc(q.pre)}${ch.map((t,i)=>`<span class="slot${i===p?' s':''}">${f?esc(t):(i===p?'★':'　')}</span>`).join('')}${esc(post)}</div>`;
     const others=ch.filter((t,i)=>i!==p);
     return mkq({t:'star',id,body:sent(0),fillB:sent(1),opts:[ch[p],...others],tr:q.my,note:`<b>${o.p}</b> — ${esc(o.ms)}`})},
@@ -1392,9 +1397,8 @@ const EX=(()=>{const X=$('exm');let D=null,L='N1',K='A',x=null,pk=[],od=[],bk=-1
     const ln=([w,o])=>`<button class="exl" data-ew="${o.id}"><span class="jpf"><b>${esc(w[0])}</b>${o.y&&o.y!==w[0]?`<small>${esc(o.y)}</small>`:''}</span><span>${esc(w[2]||o.m)}<small><em>${vno(o)}</em> ${esc(o.tn||'')} ›</small></span></button>`;
     const nl=w=>`<div class="exl"><span class="jpf"><b>${esc(w[0])}</b>${w[1]&&w[1]!==w[0]?`<small>${esc(w[1])}</small>`:''}</span><span>${esc(w[2])}</span></div>`;
     const box=(t,n,L,op,c='')=>L.length?`<details class="exe exd ${c}"${op?' open':''}><summary>${t} <i>${L.length}</i></summary>${n?`<p>${n}</p>`:''}${L.join('')}</details>`:'';
-    if(!up.length&&!at.length&&!no.length)return'';
+    if(!at.length&&!no.length)return'';
     return `<h3 class="exh3">လေ့လာဖို့ စကားလုံးများ</h3>`
-      +box(`${x.lv} အဆင့်ကို ကျော်တဲ့ စကားလုံး`,`ပိုမြင့်တဲ့ အဆင့်က စကားလုံးတွေပါ။ ${x.lv} အတွက် အလွတ်ကျက်စရာ မလိုသေးပါဘူး။ ဒီစာပိုဒ်ကို နားလည်ဖို့ အဓိပ္ပါယ်သိရင် လုံလောက်ပါတယ်။`,up.map(ln),true,'up')
       +box(`${x.lv} စကားလုံး`,'နှိပ်လိုက်ရင် ဝေါဟာရစာရင်းထဲက သူ့နေရာကို ရောက်ပါမယ်။',at.map(ln),at.length<=30)
       +box('ဝေါဟာရစာရင်းထဲ မပါတဲ့ စကားလုံး','App ရဲ့ N5–N1 ဝေါဟာရစာရင်းမှာ မပါလို့ ဒီမှာပဲ အဓိပ္ပါယ် ပြထားပါတယ်။',no.map(nl),true)};
   /* a word opens its own page; closing that page comes back to the passage where it was left */
@@ -1402,7 +1406,9 @@ const EX=(()=>{const X=$('exm');let D=null,L='N1',K='A',x=null,pk=[],od=[],bk=-1
   new MutationObserver(()=>{if(bkY<0||$('sheet').classList.contains('on'))return;const y=bkY;bkY=-1;X.hidden=false;document.body.style.overflow='hidden';X.scrollTop=y;requestAnimationFrame(()=>{X.scrollTop=y})}).observe($('sheet'),{attributes:true,attributeFilter:['class']});
   const go=()=>{const n=lim(x);run={at:Date.now(),end:Date.now()+n*1000};clearInterval(tid);tid=setInterval(tick,500);item();X.scrollTop=0;tick()};
   /* words beyond the level carry furigana at all times (field f, made by tools/exam_furi.py). ti = number of the text: title, passage (cell by cell), then each question and its options */
-  let ti=0;const fz=(t,k)=>{let o='',p=0;for(const [n,a,w,y] of x.f||[]){if(n!==k||a<p||t.substr(a,w.length)!==w)continue;o+=esc(t.slice(p,a))+`<ruby class="fl">${esc(w)}<rt>${esc(y)}</rt></ruby>`;p=a+w.length}return o+esc(t.slice(p))},fn=t=>fz(t,ti++);
+  /* notes (field j, made by tools/exam_notes.py): a word beyond the level gets *1, *2 ... and is explained in easy Japanese under the passage */
+  let ti=0;const fz=(t,k)=>{const M=[];(x.f||[]).forEach(([n,a,w,y])=>{if(n===k&&t.substr(a,w.length)===w)M.push([a,a+w.length,`<ruby class="fl">${esc(w)}<rt>${esc(y)}</rt></ruby>`])});(x.j||[]).forEach((v,i)=>{if(v[0]===k)M.push([v[1],v[1],`<sup class="nt">*${i+1}</sup>`])});M.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+    let o='',p=0;for(const [a,b,s] of M){if(a<p)continue;o+=esc(t.slice(p,a))+s;p=b}return o+esc(t.slice(p))},notes=()=>x.j&&x.j.length?`<div class="exnt jpf">${x.j.map((v,i)=>`<p><sup class="nt">*${i+1}</sup><b>${esc(v[2])}</b>${v[3]&&v[3]!==v[2]?`（${esc(v[3])}）`:''}：${esc(v[4])}</p>`).join('')}</div>`:'',fn=t=>fz(t,ti++);
   const para=p=>Array.isArray(p)?`<div class="etb"><table><thead><tr>${p[0].map(c=>`<th>${fn(c)}</th>`).join('')}</tr></thead><tbody>${p.slice(1).map(w=>`<tr>${w.map(c=>`<td>${fn(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:`<p>${fn(p)}</p>`;
   const top=(t,b)=>`<div class="exh"><button data-e="${b}" aria-label="နောက်သို့">←</button><b>${t}</b><button data-e="close" aria-label="ပိတ်မယ်">✕</button></div>`;
   const list=back=>{x=null;const A=D.filter(fit);if(isD())A.sort((a,b)=>a.d===b.d?0:a.d<b.d?1:-1);
@@ -1417,7 +1423,7 @@ const EX=(()=>{const X=$('exm');let D=null,L='N1',K='A',x=null,pk=[],od=[],bk=-1
     ti=0;const h0=fn(x.n),bd=x.p.map(para).join('');
     X.innerHTML=(run&&!dn?hd.replace('</b><button',`</b><span class="exc" role="timer">⏱ ${mmss(left())}</span><button`):hd)+`<div class="exw${dn?'':' nofu'}"><div class="ext"><b class="jpf">${esc(x.t)}</b></div>${run?'':mode}
     ${dn&&used?`<div class="exu${used<0?' over':''}">${used<0?`⏱ အချိန်ကုန်သွားပါပြီ (${mmss(lim(x))} မိနစ်)`:`⏱ ${mmss(used)} မိနစ်နဲ့ ဖြေပြီး (သတ်မှတ်ချိန် ${mmss(lim(x))})`} · ${pk.filter(p=>p===0).length}/${pk.length} မှန်</div>`:''}
-    ${x.p.length?`<article class="exp jpf"><h2>${h0}</h2>${bd}</article>`:''}
+    ${x.p.length?`<article class="exp jpf"><h2>${h0}</h2>${bd}${notes()}</article>`:''}
     ${x.q.map((q,qi)=>{const p=pk[qi],d=p!==null,t0=ti;ti+=1+q.o.length;return `<section class="exq"><h3 class="jpf">${x.q.length>1?`問${qi+1}　`:''}${fz(q.q,t0).replace(/\{(.*?)\}/g,'<span class="ul">$1</span>')}</h3><div class="exo">${od[qi].map((k,n)=>`<button data-eo="${qi},${k}" ${d?'disabled':''} class="${d?(k===0?'ok':k===p?'no':''):''}"><i>${n+1}</i><span class="jpf">${fz(q.o[k],t0+1+k)}</span>${d&&k===0?'<em>✓</em>':d&&k===p?'<em>✕</em>':''}</button>`).join('')}</div>${d?`<div class="exe ${p===0?'ok':'no'}"><b>${p===0?'✓ မှန်ပါတယ်':(p<0?'⏱ မဖြေလိုက်ရပါ':'✕ မှားပါတယ်')+' — အဖြေ: '+(od[qi].indexOf(0)+1)}</b><p>${esc(q.e)}</p></div>`:''}</section>`}).join('')}
     ${dn&&x.m?`<div class="exe"><b>စာပိုဒ် အနှစ်ချုပ်</b><p>${esc(x.m)}</p></div>`:''}
     ${dn&&x.w?wordsOf(x):''}
@@ -1617,6 +1623,7 @@ let v0=false;try{v0=localStorage.getItem('jlptg-furi')==='1'}catch(e){}if(v0)set
 })();
 </script>
 
+<style>.nt{font-size:.62em;font-weight:700;color:light-dark(#a86400,#ffc861);vertical-align:super;line-height:0;margin:0 1px}.exnt{margin-top:16px;padding-top:10px;border-top:1px solid var(--line)}.exnt p{font-size:.86em!important;line-height:1.75!important;margin:0 0 5px!important;text-indent:-1.3em;padding-left:1.3em}.exnt .nt{font-size:.8em;vertical-align:baseline;line-height:inherit;margin-right:5px}</style>
 <style>
 /* ---------- premium look ---------- */
 :root{--sh:0 1px 2px light-dark(rgba(20,22,45,.06),rgba(0,0,0,.45)),0 12px 28px -18px light-dark(rgba(25,25,60,.30),rgba(0,0,0,.8));--ink:light-dark(#15172a,#eeedf4)}
@@ -1785,7 +1792,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='195';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='196';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
