@@ -1349,7 +1349,7 @@ document.addEventListener('input',e=>{if(e.target.id==='q'){S.q[S.sec]=e.target.
 {const hd=document.querySelector('header'),f=()=>document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px');f();try{new ResizeObserver(f).observe(hd)}catch(e){addEventListener('resize',f)}}
 /* reading and listening practice: original items in exam.json */
 const EX=(()=>{const X=$('exm');let D=null,L='N1',K='A',x=null,pk=[],od=[],bk=-1,R={},LY={},last='';try{R=JSON.parse(localStorage.getItem('jlptg-exam')||'{}')||{}}catch(e){}
-  const NM={A:['全部','အားလုံး'],long:['長文','စာပိုဒ်ရှည်'],short:['短め','စာပိုဒ်တို'],info:['情報検索','အချက်အလက်ရှာ']},DT={'文法':'သဒ္ဒါ','語彙':'ဝေါဟာရ','漢字':'ကန်ဂျီ'},isD=()=>K==='day',ttl=()=>isD()?'毎日問題':'読解',kd=o=>DT[o.t]?'day':o.t==='長文'?'long':o.t==='情報検索'?'info':'short',fit=o=>o.lv===L&&(K==='A'?kd(o)!=='day':kd(o)===K),all=()=>pk.every(p=>p!==null);
+  const NM={A:['全部','အားလုံး'],long:['長文','စာပိုဒ်ရှည်'],short:['短文','စာပိုဒ်တို'],info:['情報検索','အချက်အလက်ရှာ']},DT={'文法':'သဒ္ဒါ','語彙':'ဝေါဟာရ','漢字':'ကန်ဂျီ'},isD=()=>K==='day',ttl=()=>isD()?'毎日問題':'読解',kd=o=>DT[o.t]?'day':o.t==='長文'?'long':o.t==='情報検索'?'info':'short',fit=o=>o.lv===L&&(K==='A'?kd(o)!=='day':kd(o)===K),all=()=>pk.every(p=>p!==null);
   /* two ways to answer: free, or against the clock. The clock runs on real time, so leaving the app does not stop it */
   let TM=false,run=null,used=0,tid=0;try{TM=localStorage.getItem('jlptg-extm')==='1'}catch(e){}
   const len=o=>o.p.flat(9).join('').length,mmss=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
@@ -1754,7 +1754,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='164';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='165';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
