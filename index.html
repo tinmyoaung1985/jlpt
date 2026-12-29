@@ -1408,7 +1408,7 @@ const EX=(()=>{const X=$('exm');let D=null,L='N1',K='A',x=null,pk=[],od=[],bk=-1
   /* words beyond the level carry furigana at all times (field f, made by tools/exam_furi.py). ti = number of the text: title, passage (cell by cell), then each question and its options */
   /* notes (field j, made by tools/exam_notes.py): a word beyond the level gets *1, *2 ... and is explained in easy Japanese under the passage */
   let ti=0;const fz=(t,k)=>{const M=[];(x.f||[]).forEach(([n,a,w,y])=>{if(n===k&&t.substr(a,w.length)===w)M.push([a,a+w.length,`<ruby class="fl">${esc(w)}<rt>${esc(y)}</rt></ruby>`])});(x.j||[]).forEach((v,i)=>{if(v[0]===k)M.push([v[1],v[1],`<sup class="nt">*${i+1}</sup>`])});M.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
-    let o='',p=0;for(const [a,b,s] of M){if(a<p)continue;o+=esc(t.slice(p,a))+s;p=b}return o+esc(t.slice(p))},notes=()=>x.j&&x.j.length?`<div class="exnt jpf">${x.j.map((v,i)=>`<p><sup class="nt">*${i+1}</sup><b>${esc(v[2])}</b>${v[3]&&v[3]!==v[2]?`（${esc(v[3])}）`:''}：${esc(v[4])}</p>`).join('')}</div>`:'',fn=t=>fz(t,ti++);
+    let o='',p=0;for(const [a,b,s] of M){if(a<p)continue;o+=esc(t.slice(p,a))+s;p=b}return o+esc(t.slice(p))},/* the word is written as in the passage: in kana where the passage has kana */nh=v=>{const t=[x.n,...x.p.flat(9),...x.q.flatMap(q=>[q.q,...q.o])][v[0]]||'',k=(v[2].match(/[一-鿿]/)||[])[0];return k&&v[3]&&!t.includes(k)?v[3]:v[2]},notes=()=>x.j&&x.j.length?`<div class="exnt jpf">${x.j.map((v,i)=>`<p><sup class="nt">*${i+1}</sup><b>${esc(nh(v))}</b>：${esc(v[4])}</p>`).join('')}</div>`:'',fn=t=>fz(t,ti++);
   const para=p=>Array.isArray(p)?`<div class="etb"><table><thead><tr>${p[0].map(c=>`<th>${fn(c)}</th>`).join('')}</tr></thead><tbody>${p.slice(1).map(w=>`<tr>${w.map(c=>`<td>${fn(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:`<p>${fn(p)}</p>`;
   const top=(t,b)=>`<div class="exh"><button data-e="${b}" aria-label="နောက်သို့">←</button><b>${t}</b><button data-e="close" aria-label="ပိတ်မယ်">✕</button></div>`;
   const list=back=>{x=null;const A=D.filter(fit);if(isD())A.sort((a,b)=>a.d===b.d?0:a.d<b.d?1:-1);
@@ -1792,7 +1792,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='196';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='197';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
