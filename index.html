@@ -572,13 +572,15 @@ Promise.all(['data.json','quiz.json','vocab.json','vocab_n2.json','vocab_n3.json
     o.ms=strip((it.m||'').replace(/<br\s*\/?>/g,' ')).replace(/\s+/g,' ').trim();GA.push(o);BY[o.id]=o}));
   Q={byF:{},byS:{}};q.fill.forEach(x=>(Q.byF[x.id]=Q.byF[x.id]||[]).push(x));q.star.forEach(x=>(Q.byS[x.id]=Q.byS[x.id]||[]).push(x));
   VD={N1:v,N2:v2,N3:v3,N4:v4,N5:v5};
-  for(const [vl,X] of Object.entries(VD)){const pre={N1:'V-',N2:'V2-',N3:'V3-',N4:'V4-',N5:'V5-'}[vl];X.arr=[];X.head={};const LOW=new Set(X.low||[]);
+  for(const [vl,X] of Object.entries(VD)){const pre={N1:'V-',N2:'V2-',N3:'V3-',N4:'V4-',N5:'V5-'}[vl];X.arr=[];X.head={};const HD=new Set(X.hide||[]);const LOW=new Set(X.low||[]);
     const NO={};let nn=0;/* the hard-to-read kanji words live in the 漢字 section, not in the vocabulary topics */
     const isN=t=>/^ဖတ်ရခက်/.test(t[0]),NS=new Set(X.g[0][2].filter(isN).flatMap(t=>t[1]));X.nan=[];
     [...X.g[0][2].filter(t=>!isN(t)),...X.g[0][2].filter(isN)].forEach(t=>t[1].forEach(i=>{NO[i]=++nn}));
     X.w.forEach((w,i)=>{const o={sec:'voc',vl,id:pre+i,i,no:NO[i]||i+1,k:w[0],y:w[1],h:w[0]||w[1],m:w[2],u:w[3],rel:w[4],pos:w[5],rd:X.rd[i]||[],grp:[],ex:w[6]||null,low:LOW.has(i),nan:NS.has(i)};
-      o.s=[w[0],w[1],w[2],...w[4].flat()].join(' ').toLowerCase();X.arr.push(o);VA.push(o);BY[o.id]=o;X.head[o.h]=o.id});
-    X.g.forEach(([gid,gname,list])=>list.forEach(([nm,ids],gi)=>ids.forEach(i=>X.arr[i]&&X.arr[i].grp.push({gid,nm,ids:ids.map(j=>X.arr[j]),key:gid+gi}))));X.arr.forEach(o=>{const t=o.grp.find(g=>g.gid==='topic');o.tn=t?t.nm.replace(/\s*\(.*$/,''):''});X.g[0][2].filter(isN).forEach(t=>t[1].forEach(i=>X.nan.push(X.arr[i])))}
+      o.s=[w[0],w[1],w[2],...w[4].flat()].join(' ').toLowerCase();X.arr.push(o);BY[o.id]=o;if(HD.has(i))return;VA.push(o);X.head[o.h]=o.id});
+    X.g.forEach(([gid,gname,list])=>list.forEach(([nm,ids],gi)=>ids.forEach(i=>X.arr[i]&&X.arr[i].grp.push({gid,nm,ids:ids.map(j=>X.arr[j]),key:gid+gi}))));X.arr.forEach(o=>{const t=o.grp.find(g=>g.gid==='topic');o.tn=t?t.nm.replace(/\s*\(.*$/,''):''});X.g[0][2].filter(isN).forEach(t=>t[1].forEach(i=>X.nan.push(X.arr[i])));
+    /* X.all keeps every entry at its own number; X.arr leaves out the hidden ones (affixes that are a grammar pattern or stand in a lower level) */
+    X.all=X.arr;X.arr=X.all.filter(o=>!HD.has(o.i));X.afx=new Map(((X.g.find(g=>g[0]==='affix')||[])[2]||[]).map((t,i)=>[t[0],i<(X.npre||0)?0:1]))}
   KSRC=kj.src;KALT=kj.alt||{};kj.k.forEach(([k,kl,m,on,kun,st,fr,ex,vr,bl])=>{const o={sec:'kan',kl,id:'K-'+k,k,h:k,m,on,kun,st,fr,ex,vr:vr||[],bl:bl||''};
     o.s=[k,m,...on,...kun,...ex.map(e=>e[0]+' '+e[1]+' '+e[2])].join(' ').toLowerCase();KD[kl].push(o);KC[k]=o;BY[o.id]=o});
   const KNUM='零一二三四五六七八九十百千万億兆',kn=o=>{const i=KNUM.indexOf(o.k);return i<0?99:i};/* number kanji first, in counting order */
@@ -700,15 +702,15 @@ function list(){
   const q=S.q[S.sec].trim().toLowerCase(),l=$('lst');
   if(S.sec==='kan'){const A=KD[S.klv];
     if(q){const r=Object.values(KC).filter(o=>o.s.includes(q)&&pass(o)).sort((a,b)=>(a.kl===S.klv?0:1)-(b.kl===S.klv?0:1));l.innerHTML=r.length?`<div class="grp open"><div class="items">${r.slice(0,200).map(o=>row(o,o.kl!==S.klv)).join('')}</div></div>`:'<div class="empty">ရှာမတွေ့ပါ</div>';return}
-    let h='';{const X=VD[S.klv];X.g[0][2].forEach(([nm,ids],gi)=>{if(!/^ဖတ်ရခက်/.test(nm))return;const all=ids.map(i=>X.arr[i]);h+=grpHTML(S.klv+'nan'+gi,nm,'var(--kan)',all.filter(pass),all,X.n[nm])})}
+    let h='';{const X=VD[S.klv];X.g[0][2].forEach(([nm,ids],gi)=>{if(!/^ဖတ်ရခက်/.test(nm))return;const all=ids.map(i=>X.all[i]);h+=grpHTML(S.klv+'nan'+gi,nm,'var(--kan)',all.filter(pass),all,X.n[nm])})}
     const PT=S.klv==='N1'?[['',''],['name','人名用漢字 · နာမည်မှာ သုံး (JLPT မှာ ထွက်ခဲ၊ テスト မပါ)']]:[['','']];for(const [b,lab] of PT){const B=A.filter(o=>o.bl===b);for(let i=0;i<B.length;i+=50){const all=B.slice(i,i+50);h+=grpHTML(S.klv+'k'+b+i,`${lab?lab+' · ':''}${i+1}–${i+all.length} · ${all.slice(0,6).map(o=>o.k).join('')}…`,'var(--hd)',all.filter(pass),all)}}
     l.innerHTML=h||'<div class="empty">ဒီစစ်ထုတ်ချက်နဲ့ ကိုက်တာ မရှိပါ</div>';return}
   if(S.sec==='voc'){
     if(q){const r=VL().filter(o=>o.s.includes(q)&&pass(o));l.innerHTML=r.length?`<div class="grp open"><div class="items">${r.map(o=>row(o)).join('')}</div></div>`:'<div class="empty">ရှာမတွေ့ပါ</div>';return}
     let h='';
-    if(S.vmode==='affix'){const g=V.g.find(x=>x[0]==='affix'),np=V.npre||0;let a=['',''];(g?g[2]:[]).forEach(([nm,ids],gi)=>{const all=ids.map(i=>V.arr[i]).filter(Boolean);a[gi<np?0:1]+=grpHTML(S.vlv+'affix'+gi,nm,gi<np?'var(--hd)':'var(--red)',all.filter(pass),all,V.n[nm])});
+    if(S.vmode==='affix'){const g=V.g.find(x=>x[0]==='affix'),np=V.npre||0;let a=['',''];(g?g[2]:[]).forEach(([nm,ids],gi)=>{const all=ids.map(i=>V.all[i]).filter(Boolean);a[gi<np?0:1]+=grpHTML(S.vlv+'affix'+gi,nm,gi<np?'var(--hd)':'var(--red)',all.filter(pass),all,V.n[nm])});
       l.innerHTML=(a[0]?'<div class="afh"><b>ရှေ့ဆက်</b> 接頭語</div>'+a[0]:'')+(a[1]?'<div class="afh"><b>နောက်ဆက်</b> 接尾語</div>'+a[1]:'')||'<div class="empty">ဒီစစ်ထုတ်ချက်နဲ့ ကိုက်တာ မရှိပါ</div>';return}
-    {const g=V.g[0],isK=o=>!o.k&&/^[\u30A1-\u30FA\u30FC]/.test(o.y||''),KK=[],KS=new Set();g[2].forEach(([nm,ids],gi)=>{if(/^ဖတ်ရခက်/.test(nm))return;const a0=ids.map(i=>VL()[i]).filter(Boolean);a0.filter(isK).forEach(o=>{if(!KS.has(o.id)){KS.add(o.id);KK.push(o)}});const all=a0.filter(o=>!isK(o));h+=grpHTML(S.vlv+'topic'+gi,nm,'var(--red)',all.filter(pass),all,V.n[nm])});if(KK.length)h+=grpHTML(S.vlv+'kata','カタカナ語 · ခတခန စကားလုံးများ','var(--red)',KK.filter(pass),KK)}
+    {const g=V.g[0],isK=o=>!o.k&&/^[\u30A1-\u30FA\u30FC]/.test(o.y||''),KK=[],KS=new Set(),AF=['',''];g[2].forEach(([nm,ids],gi)=>{if(/^ဖတ်ရခက်/.test(nm))return;const a0=ids.map(i=>V.all[i]).filter(Boolean),ax=V.afx.get(nm);if(ax!==undefined){AF[ax]+=grpHTML(S.vlv+'topic'+gi,nm,ax?'var(--red)':'var(--hd)',a0.filter(pass),a0,V.n[nm]);return}a0.filter(isK).forEach(o=>{if(!KS.has(o.id)){KS.add(o.id);KK.push(o)}});const all=a0.filter(o=>!isK(o));h+=grpHTML(S.vlv+'topic'+gi,nm,'var(--red)',all.filter(pass),all,V.n[nm])});if(KK.length)h+=grpHTML(S.vlv+'kata','カタカナ語 · ခတခန စကားလုံးများ','var(--red)',KK.filter(pass),KK);h+=(AF[0]?'<div class="afh"><b>ရှေ့ဆက်</b> 接頭語</div>'+AF[0]:'')+(AF[1]?'<div class="afh"><b>နောက်ဆက်</b> 接尾語</div>'+AF[1]:'')}
     l.innerHTML=h||'<div class="empty">ဒီစစ်ထုတ်ချက်နဲ့ ကိုက်တာ မရှိပါ</div>';return}
   if(q){const r=GA.filter(o=>o.k.includes(q)&&pass(o));
     l.innerHTML=r.length?`<div class="grp open"><div class="items">${r.map(o=>row(o,1)).join('')}</div></div>`:'<div class="empty">ရှာမတွေ့ပါ</div>';return}
@@ -805,7 +807,7 @@ function drawD0(){
   const top=`<div class="shd"><button id="bk" aria-label="နောက်သို့">←</button><div class="gt">${isV?`${o.vl} ${o.nan?'漢字':'語彙'} · ${esc(o.tn)}`:`${o.lv} · ${esc(o.g.name)}`}</div><button id="pv" aria-label="ယခင်" ${i<=0?'disabled':''}>‹</button><button id="nx" aria-label="နောက်" ${i>=seq.length-1?'disabled':''}>›</button><button data-home="1" aria-label="ပင်မစာမျက်နှာ (Home) ကို သွားမယ်">✕</button></div>`;
   if(isV){
     const SM=new Set(o.grp.filter(g=>g.gid==='same').flatMap(g=>g.ids.filter(Boolean).map(x=>x.id)));SM.delete(o.id);
-    const gr=o.grp.filter(g=>g.gid!=='same').sort((a,b)=>({affix:0,topic:1}[a.gid]??2)-({affix:0,topic:1}[b.gid]??2)).map(g=>`<div class="sec"><h3>${GN[g.gid]} · ${esc(g.nm)}</h3>${VD[o.vl].n[g.nm]?`<div class="my" style="font-size:13.5px">${esc(VD[o.vl].n[g.nm])}</div>`:''}<div class="chips">${(g.gid==='topic'?[...g.ids.filter(x=>x&&SM.has(x.id)),...g.ids.filter(x=>x&&!SM.has(x.id)&&x.pos===o.pos)]:g.ids.filter(Boolean)).map(x=>`<button class="chip${x.id===o.id?' me':''}${SM.has(x.id)&&g.gid==='topic'?' sm':''}" data-id="${x.id}">${SM.has(x.id)&&g.gid==='topic'?'≈ ':''}${esc(x.h)}${x.k&&g.ids.some(z=>z&&z!==x&&z.h===x.h)?`<small> ${esc(x.y)}</small>`:''}</button>`).join('')}</div>
+    const gr=o.grp.filter(g=>g.gid!=='same'&&!(g.gid==='topic'&&VD[o.vl].afx.has(g.nm))).sort((a,b)=>({affix:0,topic:1}[a.gid]??2)-({affix:0,topic:1}[b.gid]??2)).map(g=>`<div class="sec"><h3>${GN[g.gid]} · ${esc(g.nm)}</h3>${VD[o.vl].n[g.nm]?`<div class="my" style="font-size:13.5px">${esc(VD[o.vl].n[g.nm])}</div>`:''}<div class="chips">${(g.gid==='topic'?[...g.ids.filter(x=>x&&SM.has(x.id)),...g.ids.filter(x=>x&&!SM.has(x.id)&&x.pos===o.pos)]:g.ids.filter(Boolean)).map(x=>`<button class="chip${x.id===o.id?' me':''}${SM.has(x.id)&&g.gid==='topic'?' sm':''}" data-id="${x.id}">${SM.has(x.id)&&g.gid==='topic'?'≈ ':''}${esc(x.h)}${x.k&&g.ids.some(z=>z&&z!==x&&z.h===x.h)?`<small> ${esc(x.y)}</small>`:''}</button>`).join('')}</div>
       <div style="margin-top:6px">${g.ids.filter(x=>x&&x.id!==o.id).map(x=>`<button class="rel chip0" data-id="${x.id}"><b>${esc(x.h)}${x.k?`<small>${esc(x.y)}</small>`:''}</b><span>${esc(x.m)}</span></button>`).join('')}</div></div>`).join('');
     sh.innerHTML=top+`<div class="dbody"><div class="vk">${o.k?`<div class="y">${esc(o.y)}</div>`:''}<div class="k" style="--n:${o.h.length}">${esc(o.h)}</div><small class="vno">${vno(o)}</small><span class="pos">${POS[o.pos]||''}</span> <button class="say" data-say="${esc(o.y||o.h)}" aria-label="အသံဖွင့်">🔊</button></div>
     ${sec('mean','အဓိပ္ပါယ်',esc(o.m))}
@@ -831,7 +833,7 @@ const xs=f=>(f||'').replace(/(ます|ない)-stem/g,'<span class="xs">$1</span>'
 const gnLv=(o,g)=>{const m=o&&/^V([2-5]?)-/.exec(o.id||''),l=o&&(o.lv||(m&&'N'+(m[1]||1)));return l&&!/^N[1-5]/.test(g||'')?l+' → '+g:g};
 const gsay=p=>clean(rubyRd(p)).replace(/は(?!ず|じめ|や|ばか)/g,'わ').replace(/へ(?=$|[\s\/／)）])/g,'え').replace(/(^|[\s\/／(（])[~～〜]/g,'$1').replace(/[~～〜]/g,'、').replace(/\uE002/g,'は').replace(/\uE003/g,'へ');
 /* kanji the phone voices tend to misread: spoken text only, what is shown stays as written (no lookbehind: old iOS) */
-const TTSFIX=[[/応え/g,'こたえ'],
+const TTSFIX=[[/応え/g,'こたえ'],[/共働き/g,'ともばたらき'],[/案じる/g,'あんじる'],
  [/その後(?![ろ一-龥])/g,'そのご'],[/([のたる])後(?![ろほ一-龥])/g,'$1あと'],[/([のた])後片/g,'$1あとかた'],[/(^|[^一-龥])後で/g,'$1あとで'],[/真後ろ/g,'まうしろ'],[/後ろ/g,'うしろ'],
  [/年配の方/g,'年配のかた'],[/あの方は/g,'あのかたは'],[/明け方/g,'あけがた'],[/な方([をへがに])/g,'なほう$1'],
  [/束の間/g,'つかのま'],[/和室の間/g,'和室のま'],[/瞬く間/g,'またたくま'],[/という間/g,'というま'],[/([のいる])間(?=[、にでかも]|$)/g,'$1あいだ'],
@@ -856,7 +858,7 @@ const waS=t=>t.replace(/([一-龯々ァ-ヶー])(?<!今日)([はへ])\u2060/g,'$
 /* braces only mark the taught word, so they are looked through when finding particles */
 const waB=s=>{const t=s.replace(/[{}]/g,'');let o='',j=0;for(const c of s){o+=c;if(c==='{'||c==='}')continue;if((c==='は'||c==='へ')&&waOK(t,j))o+='\u2060';j++}return o};
 /* words a voice may misread: these are spoken from kana. Every other word stays in kanji, which keeps the accent and rhythm of the sentence */
-const KANAW=new Set('お世辞を言う お兄さん お姉さん お札 お母さん お父さん この頃 ご無沙汰 どっと来る はみ出る 一人 一人住まい 一対 一年中 一戸建て 一日 一日中 一昨年 一昨日 一時 一晩中 一月 一期一会 一泊 一軒家 七日 三日 三日月 上手 下手 不器用 不気味 世界中 並び 中国人 中腹 主原因 二人 二十歳 二日 五分五分 人手不足 人気 今夜 今日 今朝 仕事漬け 仕入れ 他人 何か 何かと 何が何でも 何もかも 何やら 何人 何分 何時 何曜日 何気ない 便秘気味 停留所 八つ 六つ 再来月 出生率 分別 初対面 初日 利益 剥がす 労う 十中八九 十分 反比例 古文書 古新聞 品がある 品がない 四つ 四六時中 四年制 四年制大学 四日 土曜日 変化 外国人 大事 大勢 大家 大掃除 大阪着 定休日 家中 寒気 工場 市場 心地 怒る 悪口 意気地 意気込み 意気込む 手持無沙汰な 手短に言う 抱く 捏造 改札口 放っておく 文庫本 日曜日 日本人 日本流 日本製 日本語 日本風 明後日 明日 昨夜 昨日 時々 時間切れ 最中 月曜日 有名人 期限切れ 木曜日 末期 来る 東京行き 根本 案内所 止める 正念場 気に入る 気質 水曜日 水蒸気 汚す 汚れ 注ぎ込む 注ぐ 洗濯物 洗面所 活字離れ 深い 温泉三昧 潜る 火曜日 無愛想 無精 無遠慮 現実離れ 生野菜 用心深い 留まる 疫病 疲れ気味 白髪 目下 目覚しい 目覚まし時計 睡眠不足 瞬く間に 研究所 空く 空港行き 箇条書き 紅葉 素性 素振り 経験不足 線路沿い 緩い 老若男女 船便 芸能人 蒸す 行う 行き詰る 行く先 被る 覆る 見物 言う 誕生日 読書三昧 車離れ 辛い 近所付き合い 退く 退ける 遅れ気味 運動不足 金曜日 鈍い 開く 電池切れ 非常口 風邪気味 鶏肉'.split(' '));
+const KANAW=new Set('共働き 双方向 丸一日 丸暗記 直輸入 素泊まり 期待薄 桁違い 面白味 城跡 着心地 乗り心地 四月 七月 九月 四時 七時 九時 三分 三階 三本 一本 一匹 一杯 一個 一冊 一回 一歳 一軒 お世辞を言う お兄さん お姉さん お札 お母さん お父さん この頃 ご無沙汰 どっと来る はみ出る 一人 一人住まい 一対 一年中 一戸建て 一日 一日中 一昨年 一昨日 一時 一晩中 一月 一期一会 一泊 一軒家 七日 三日 三日月 上手 下手 不器用 不気味 世界中 並び 中国人 中腹 主原因 二人 二十歳 二日 五分五分 人手不足 人気 今夜 今日 今朝 仕事漬け 仕入れ 他人 何か 何かと 何が何でも 何もかも 何やら 何人 何分 何時 何曜日 何気ない 便秘気味 停留所 八つ 六つ 再来月 出生率 分別 初対面 初日 利益 剥がす 労う 十中八九 十分 反比例 古文書 古新聞 品がある 品がない 四つ 四六時中 四年制 四年制大学 四日 土曜日 変化 外国人 大事 大勢 大家 大掃除 大阪着 定休日 家中 寒気 工場 市場 心地 怒る 悪口 意気地 意気込み 意気込む 手持無沙汰な 手短に言う 抱く 捏造 改札口 放っておく 文庫本 日曜日 日本人 日本流 日本製 日本語 日本風 明後日 明日 昨夜 昨日 時々 時間切れ 最中 月曜日 有名人 期限切れ 木曜日 末期 来る 東京行き 根本 案内所 止める 正念場 気に入る 気質 水曜日 水蒸気 汚す 汚れ 注ぎ込む 注ぐ 洗濯物 洗面所 活字離れ 深い 温泉三昧 潜る 火曜日 無愛想 無精 無遠慮 現実離れ 生野菜 用心深い 留まる 疫病 疲れ気味 白髪 目下 目覚しい 目覚まし時計 睡眠不足 瞬く間に 研究所 空く 空港行き 箇条書き 紅葉 素性 素振り 経験不足 線路沿い 緩い 老若男女 船便 芸能人 蒸す 行う 行き詰る 行く先 被る 覆る 見物 言う 誕生日 読書三昧 車離れ 辛い 近所付き合い 退く 退ける 遅れ気味 運動不足 金曜日 鈍い 開く 電池切れ 非常口 風邪気味 鶏肉'.split(' '));
 const sayK=(k,s)=>/^[一-龯々]$/.test(k)?/^[^}]*\}[一-龯々]/.test(s.split('{')[1]||''):/^[一-龯々ぁ-ん]+$/.test(k)&&!KANAW.has(k);
 const exSay=o=>{let s=waB(String((o&&o.ex&&o.ex[0])||''));const k=(o.k||'').replace(/[～〜]/g,''),y=(o.y||'').replace(/[～〜（(].*$/,'').replace(/[～〜]/g,'');if(k&&y&&/[\u4e00-\u9fff々]/.test(k)&&!sayK(k,s)){const m=k.match(/[ぁ-ん]+$/),r=m?m[0]:'';let ks=k,ys=y;if(r&&y.endsWith(r)){ks=k.slice(0,-r.length);ys=y.slice(0,-r.length)}if(ks&&ys&&/^[\u4e00-\u9fff々ぁ-ん]+$/.test(ks))s=s.replace(/\{([^}]*)\}/g,(a,b)=>'{'+b.split(ks).join(ys)+'}')}return ttsFix(clean(s))};
 const jread=o=>clean(o.y||o.h).replace(/（.*?）|\(.*?\)/g,'');
@@ -1783,7 +1785,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='189';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='190';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
