@@ -856,6 +856,7 @@ function chunks(t){t=String(t||'').replace(/[{}]/g,'').trim();if(!t)return[];
     let buf='';for(const q of (p.match(/[^、，,]+[、，,]*|[、，,]+/g)||[p])){if((buf+q).length>70&&buf){out.push(buf);buf=''}buf+=q}if(buf)out.push(buf)}
   return out}
 let sayGen=0;
+function jaPit(){try{const v=+P.o.pit;return v>=.5&&v<=2?v:1}catch(e){return 1}}
 function jaVol(){try{const v=+P.o.vol;return v>0&&v<=1?v:1}catch(e){return 1}}
 /* one voice at a time: a new sound first silences the old one and leaves iOS a short gap, else the two run together or the first syllable is lost */
 let cutAt=0;const cutSay=()=>{try{const S2=speechSynthesis;if(S2.speaking||S2.pending){S2.cancel();cutAt=Date.now()}}catch(e){}};
@@ -868,7 +869,7 @@ async function jaSpeak(text,rate,gen,vo){const S2=window.speechSynthesis;if(!S2)
       const fin=()=>{if(!done){done=true;clearTimeout(to);clearInterval(st);res()}};
       /* every try gets its own utterance, so the cancelled one can no longer report "finished" and let the next line start early */
       const go=()=>{if(done)return;if(gen!==undefined&&gen!==sayGen)return fin();
-        const x=u=new SpeechSynthesisUtterance(c);x.lang='ja-JP';x.rate=rate||.85;x.volume=jaVol();if(!jaV)pickV();if(jaV)x.voice=jaV;if(vo){if(vo.voice)x.voice=vo.voice;x.pitch=vo.pitch}
+        const x=u=new SpeechSynthesisUtterance(c);x.lang='ja-JP';x.rate=rate||.85;x.volume=jaVol();x.pitch=jaPit();if(!jaV)pickV();if(jaV)x.voice=jaV;if(vo){if(vo.voice)x.voice=vo.voice;if(vo.pitch)x.pitch=vo.pitch}
         x.onstart=()=>{if(x===u)started=true};x.onend=x.onerror=()=>{if(x===u)fin()};
         window._uq.push(x);if(window._uq.length>20)window._uq.shift();
         try{if(S2.paused)S2.resume();S2.speak(x)}catch(e){fin()}};
@@ -950,8 +951,9 @@ const P={q:[],i:0,on:false,run:0,name:'',wl:null,full:true,
     <p class="pnote">ဖုန်း/ကွန်ပျူတာရဲ့ အသံအကျယ်ထက် ပိုကျယ်အောင် မလုပ်နိုင်ပါ — 100% က စက်ရဲ့ အသံအတိုင်း ဖြစ်ပြီး အဲဒီထက် တိုးချင်ရင် ဘေးက အသံခလုတ်နဲ့ တိုးပါ။</p>
     <div class="prow"><span>အမြန်နှုန်း</span>${[.6,.8,.9,1,1.2].map(v=>`<button data-pr="${v}" aria-pressed="${O.rate==v}">${v}x</button>`).join('')}</div>
     <div class="prow"><span>စကားလုံး ပီသအောင်</span>${[.55,.7,.85,1].map(v=>`<button data-pwr="${v}" aria-pressed="${O.wr==v}">${['အရမ်းဖြည်း','ဖြည်း','သာမန်','မြန်'][[.55,.7,.85,1].indexOf(v)]}</button>`).join('')}</div>
-    <div class="pvb"><b>အသံ ရွေးရန်</b> <small>(▶ နဲ့ စမ်းနားထောင်ပြီး ပီသတာ ရွေးပါ)</small>${(()=>{const vs=jaVoices();return vs.length?vs.slice(0,8).map(v=>`<div class="pvr"><button data-pvt="${esc(v.name)}" aria-label="စမ်းနားထောင်">▶</button><button data-pvn="${esc(v.name)}" aria-pressed="${!!jaV&&jaV.name===v.name}">${esc(v.name)}${vScore(v)>=10?' ⭐':''}</button></div>`).join(''):'<p class="pnote">ဂျပန်အသံ မတွေ့ပါ</p>'})()}
-    <p class="pnote">💡 ${IOS?'iPhone: Settings → Accessibility → Spoken Content → Voices → Japanese → <b>Kyoko (Enhanced)</b> ဒါမှမဟုတ် <b>O-ren (Enhanced)</b> ကို download လုပ်ပါ။ ぱ/ば、きょ/ちょ အသံ အများကြီး ပိုပီသပါတယ်။':'⭐ ပါတဲ့ အသံက အရည်အသွေး ပိုကောင်းပါတယ်။ Chrome မှာ "Google 日本語" က ပီသပါတယ်။'}</p></div>
+    <div class="pvb"><b>ဂျပန်အသံ ရွေးရန် (${jaVoices().length} မျိုး)</b> <small>(▶ နဲ့ စမ်းနားထောင်ပြီး နာမည်ကို နှိပ်ရွေးပါ)</small>${(()=>{const vs=jaVoices();return vs.length?vs.map(v=>`<div class="pvr"><button data-pvt="${esc(vKey(v))}" aria-label="စမ်းနားထောင်">▶</button><button data-pvn="${esc(vKey(v))}" aria-pressed="${!!jaV&&vKey(jaV)===vKey(v)}">${esc(v.name)}${vScore(v)>=10?' ⭐':''}${vWho(v)?` <small style="color:inherit;opacity:.75">${vWho(v)}</small>`:''}</button></div>`).join(''):'<p class="pnote">ဂျပန်အသံ မတွေ့ပါ</p>'})()}
+    <p class="pnote">💡 ${IOS?'ဒီစာရင်းက iPhone က app ကို သုံးခွင့်ပေးထားတဲ့ ဂျပန်အသံ အားလုံးပါ။ Siri အသံနဲ့ Settings ထဲမှာ ကိုယ်တိုင် download လုပ်ထားတဲ့ အသံတွေကို iPhone က app ကို ပေးမသုံးတာ များပါတယ်။':'⭐ ပါတဲ့ အသံက အရည်အသွေး ပိုကောင်းပါတယ်။ Chrome မှာ "Google 日本語" က ပီသပါတယ်။'}</p></div>
+    <div class="prow"><span>အသံ အနိမ့်အမြင့်</span>${[[.75,'နိမ့်'],[1,'ပုံမှန်'],[1.2,'မြင့်'],[1.4,'ပိုမြင့်']].map(([v,t])=>`<button data-ppit="${v}" aria-pressed="${(O.pit||1)==v}">${t}</button>`).join('')}</div>
     <div class="prow"><span>ဂျပန်စကားလုံး</span>${[1,2,3].map(v=>`<button data-prep="${v}" aria-pressed="${O.rep==v}">${v} ခါ</button>`).join('')}</div>
     <div class="prow"><span>တစ်လုံးပြီးရင် နား</span>${[0,1,3].map(v=>`<button data-pg="${v}" aria-pressed="${O.gap==v}">${['မနား','ခဏ','ကြာကြာ'][[0,1,3].indexOf(v)]}</button>`).join('')}</div>
     <p class="pnote pkb">⌨ ကီးဘုတ် — <b>Space</b> ခဏရပ်/ဆက်ဖွင့် · <b>←</b> ယခင် · <b>→</b> နောက် · <b>↑ ↓</b> အပေါ်/အောက် ရွှေ့ · <b>S</b> ★ မှတ် · <b>Esc</b> အသေးချ · <b>Enter</b> ပြန်ချဲ့<br>Flashcard — <b>Space</b> အဖြေကြည့် · <b>→</b> သိတယ် · <b>←</b> မသိဘူး<br>Quiz — <b>1–4</b> အဖြေရွေး · <b>Enter</b> နောက်တစ်ခု</p>
@@ -972,12 +974,13 @@ const LP={K:'jlptg-lq',A:'jlptg-la',
 if(IOS)document.addEventListener('visibilitychange',()=>{if(!document.hidden&&P.on)setTimeout(()=>{if(P.on)P.play()},300)});
 document.addEventListener('touchstart',e=>{if(e.target.closest('#pbr'))P._touch=true},{passive:true,capture:true});
 ['touchend','touchcancel'].forEach(t=>document.addEventListener(t,()=>{if(!P._touch)return;P._touch=false;if(P._pend){P._pend=false;setTimeout(()=>P.draw(),350)}},{passive:true,capture:true}));
-document.addEventListener('click',e=>{const c=e.target.closest('[data-pj],[data-pc],[data-po],[data-pr],[data-prep],[data-pg],[data-pwr],[data-pvn],[data-pvt],[data-pvol]');if(!c||!c.closest('#pbr'))return;e.stopPropagation();const d=c.dataset,O=P.o;
+document.addEventListener('click',e=>{const c=e.target.closest('[data-pj],[data-pc],[data-po],[data-pr],[data-prep],[data-pg],[data-pwr],[data-pvn],[data-pvt],[data-pvol],[data-ppit]');if(!c||!c.closest('#pbr'))return;e.stopPropagation();const d=c.dataset,O=P.o;
   if(d.pj){const was=P.on;if(P.on)P.pause();P._ret=!!P.full;P._res=was&&P._ret;P.full=false;P.draw();openD(d.pj);
     if(d.to==='form'){const f=$('sheet').querySelector('.sec.form');if(f){f.classList.add('hit');requestAnimationFrame(()=>f.scrollIntoView({block:'center'}))}}return}
   if(d.pc==='pp'&&!P.on){try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='ja-JP';speechSynthesis.speak(u)}catch(e){}}
   if(d.pc){({pp:()=>P.on?P.pause():P.play(),prev:()=>P.go(-1),next:()=>P.go(1),x:()=>P.stop(),set:()=>P.settings(),min:()=>{P.full=false;P.draw()},max:()=>{P.full=true;P.draw()},myhelp:()=>sayMsg(MYMSG),no:()=>P.mark('no'),ok:()=>P.mark('ok'),star:()=>P.mark('star'),rev:()=>{P.hid=false;P.qh()},furi:()=>{$('fub').click();setTimeout(()=>P.draw(),0)},fzd:()=>{setFz(fzNow()-10);P.toast(fzNow()+'%')},fzu:()=>{setFz(fzNow()+10);P.toast(fzNow()+'%')},thm:()=>$('thb').click()})[d.pc]();return}
-  if(d.pvt){const v=jaVoices().find(x=>x.name===d.pvt);if(P.on)P.pause();cutSay();jaSpeak('パン、バン。きょう、ちょう。かき、かぎ。',O.wr||.7,++sayGen,v?{voice:v,pitch:1}:undefined);return}
+  if(d.pvt){const v=jaVoices().find(x=>vKey(x)===d.pvt);if(P.on)P.pause();cutSay();jaSpeak('パン、バン。きょう、ちょう。かき、かぎ。',O.wr||.7,++sayGen,v?{voice:v}:undefined);return}
+  if(d.ppit){O.pit=+d.ppit;P.saveO();if(P.on)P.pause();cutSay();$('pst').remove();P.settings();jaSpeak('こんにちは。今日はいい天気ですね。',O.wr||.7,++sayGen);return}
   if(d.pvn){try{localStorage.setItem('jlptg-vn',d.pvn)}catch(e){}pickV();$('pst').remove();P.settings();return}
   if(d.pwr)O.wr=+d.pwr;
   if(d.pvol){O.vol=+d.pvol;P.saveO();if(!P.on){cutSay();jaSpeak('こんにちは',.85,++sayGen)}$('pst').remove();P.settings();return}
@@ -1040,8 +1043,10 @@ const samePos=(o,ex)=>{const A=VD[o.vl].arr.filter(x=>!ex.has(x.id));return [...
 const meanOf=h=>{const id=V.head[h];return id?BY[id].m:''};
 const sayMsg=m=>{let d=document.getElementById('saymsg');if(!d){d=document.createElement('div');d.id='saymsg';d.style.cssText='position:fixed;left:12px;right:12px;bottom:84px;z-index:9999;background:#1d2030;color:#fff;border-radius:14px;padding:12px 14px;font:500 14px/1.6 "Noto Sans Myanmar",sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.3)';d.onclick=()=>d.remove();document.body.appendChild(d)}d.textContent=m;clearTimeout(d._t);d._t=setTimeout(()=>d.remove(),7000)};
 let jaV=null;const vOdd=v=>/Eddy|Flo\b|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|eloquence/i.test(v.name+' '+(v.voiceURI||''));const vScore=v=>(vOdd(v)?-20:0)+(/Enhanced|Premium|拡張|高品質|Neural|Natural|Online|premium|enhanced/i.test(v.name+' '+(v.voiceURI||''))?10:0)+(/Kyoko|O-ren|Otoya|Hattori|Nanami|Google|Siri/i.test(v.name)?5:0)+(v.localService===false?1:0);
-const jaVoices=()=>{try{const L=speechSynthesis.getVoices().filter(v=>/^ja/i.test(v.lang)),G=L.filter(v=>!vOdd(v));return (G.length?G:L).sort((a,b)=>vScore(b)-vScore(a))}catch(e){return[]}};
-const pickV=()=>{try{const vs=jaVoices();let n='';try{n=localStorage.getItem('jlptg-vn')||''}catch(e){}jaV=(n&&vs.find(v=>v.name===n))||vs[0]||null}catch(e){}};
+const vKey=v=>v.voiceURI||v.name;
+const vWho=v=>{const t=v.name+' '+(v.voiceURI||'');return /Grandma/i.test(t)?'👵 အဘွားသံ':/Grandpa/i.test(t)?'👴 အဘိုးသံ':/Otoya|Hattori|Eddy|Reed|Rocko|Keita|Ichiro/i.test(t)?'👨 ယောက်ျားသံ':/Kyoko|O-ren|Flo\b|Sandy|Shelley|Nanami|Haruka|Ayumi/i.test(t)?'👩 မိန်းမသံ':''};
+const jaVoices=()=>{try{const seen=new Set();return speechSynthesis.getVoices().filter(v=>/^ja/i.test(v.lang)&&!seen.has(vKey(v))&&seen.add(vKey(v))).sort((a,b)=>vScore(b)-vScore(a))}catch(e){return[]}};
+const pickV=()=>{try{const vs=jaVoices();let n='';try{n=localStorage.getItem('jlptg-vn')||''}catch(e){}jaV=(n&&(vs.find(v=>vKey(v)===n)||vs.find(v=>v.name===n)))||vs[0]||null}catch(e){}};
 try{if(window.speechSynthesis){pickV();speechSynthesis.onvoiceschanged=pickV}}catch(e){}
 const say=t=>{try{const S2=window.speechSynthesis;if(!S2||typeof SpeechSynthesisUtterance==='undefined'){sayMsg('ဒီ browser/app မှာ အသံထွက် မရပါ။ Safari ဒါမှမဟုတ် Chrome နဲ့ ဖွင့်ကြည့်ပါ။');return}
  const w0=S2.speaking||S2.pending;if(P.on)P.pause();cutSay();if(w0)cutAt=Date.now();const g=++sayGen;
@@ -1756,7 +1761,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='168';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='169';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
