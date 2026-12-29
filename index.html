@@ -740,7 +740,7 @@ function SYN(o){if(!SYNI){SYNI={};VA.forEach(x=>synCore(x.m,6).forEach(c=>(SYNI[
 const vno=x=>`${x.vl} #${x.no}`;
 let BYH=null;const byh=k=>{if(!BYH){BYH={};VA.forEach(x=>{const h=x.h.replace(/な$/,'');(BYH[h]=BYH[h]||[]).push(x);(BYH[h+'@'+x.y.replace(/な$/,'')]=BYH[h+'@'+x.y.replace(/な$/,'')]||[]).push(x)})}return BYH[k]||[]};
 let ANTI=null;function ANT(o){if(!ANTI){ANTI={};const lk=(a,b)=>byh(a).forEach(x=>{ANTI[x.id]=ANTI[x.id]||[];byh(b).forEach(y=>{if(!ANTI[x.id].includes(y))ANTI[x.id].push(y)})});[...(VD.N1.antp||[]),...(VD.N1.antp2||[])].forEach(([a,b])=>{lk(a,b);lk(b,a)})}return (ANTI[o.id]||[]).slice(0,8)}
-let RELI=null;function REL(o){if(!RELI){RELI={};const lk=(a,b)=>byh(a).forEach(x=>{RELI[x.id]=RELI[x.id]||[];byh(b).forEach(y=>{if(y.id!==x.id&&!RELI[x.id].includes(y))RELI[x.id].push(y)})});(VD.N1.relp||[]).forEach(([a,b])=>{lk(a,b);lk(b,a)})}const sy=new Set([...SYN(o),...ANT(o)].map(x=>x.id));return (RELI[o.id]||[]).filter(x=>!sy.has(x.id)).slice(0,6)}
+let RELI=null;function REL(o){if(!RELI){RELI={};const lk=(a,b)=>byh(a).forEach(x=>{RELI[x.id]=RELI[x.id]||[];byh(b).forEach(y=>{if(y.id!==x.id&&!RELI[x.id].includes(y))RELI[x.id].push(y)})});(VD.N1.relp||[]).forEach(([a,b])=>{lk(a,b);lk(b,a)})}const sy=new Set([...SYN(o),...ANT(o)].map(x=>x.id));return (RELI[o.id]||[]).filter(x=>!sy.has(x.id)).slice(0,12)}
 /* a related word written in another form (心配する / 心配, 挨拶 / あいさつ) still belongs to a listed word: find it */
 let RXI=null;const RXNO=new Set(['いや','共に','要するに','まともに','どんなに','非常','せい','ほうき','ただ','織る','個々','翌','網','余り','応える']),RXM={};
 function RX(t){if(t in RXM)return RXM[t];
@@ -807,7 +807,7 @@ function drawD0(){
   const acts=`<div class="acts"><button id="lb" class="${M.learned[o.id]?'on':''}">${M.learned[o.id]?'✓ မှတ်မိပြီ':'မှတ်မယ်'}</button><button id="sb" class="${M.star[o.id]?'son':''}">${M.star[o.id]?'★ သိမ်းထားပြီ':'☆ သိမ်းမယ်'}</button></div><div class="fcount">${i+1} / ${seq.length}</div>`;
   const top=`<div class="shd"><button id="bk" aria-label="နောက်သို့">←</button><div class="gt">${isV?`${o.vl} ${o.nan?'漢字':'語彙'} · ${esc(o.tn)}`:`${o.lv} · ${esc(o.g.name)}`}</div><button id="pv" aria-label="ယခင်" ${i<=0?'disabled':''}>‹</button><button id="nx" aria-label="နောက်" ${i>=seq.length-1?'disabled':''}>›</button><button data-home="1" aria-label="ပင်မစာမျက်နှာ (Home) ကို သွားမယ်">✕</button></div>`;
   if(isV){
-    const SM=new Set(o.grp.filter(g=>g.gid==='same').flatMap(g=>g.ids.filter(Boolean).map(x=>x.id)));SM.delete(o.id);
+    const SM=new Set(SYN(o).map(x=>x.id));
     const gr=o.grp.filter(g=>g.gid!=='same'&&!(g.gid==='topic'&&VD[o.vl].afx.has(g.nm))).sort((a,b)=>({affix:0,topic:1}[a.gid]??2)-({affix:0,topic:1}[b.gid]??2)).map(g=>`<div class="sec${g.gid==='affix'||VD[o.vl].afx.has(g.nm)?' nofu':''}"><h3>${GN[g.gid]} · ${esc(g.nm)}</h3>${VD[o.vl].n[g.nm]?`<div class="my" style="font-size:13.5px">${esc(VD[o.vl].n[g.nm])}</div>`:''}<div class="chips">${(g.gid==='topic'?[...g.ids.filter(x=>x&&SM.has(x.id)),...g.ids.filter(x=>x&&!SM.has(x.id)&&x.pos===o.pos)]:g.ids.filter(Boolean)).map(x=>`<button class="chip${x.id===o.id?' me':''}${SM.has(x.id)&&g.gid==='topic'?' sm':''}" data-id="${x.id}">${SM.has(x.id)&&g.gid==='topic'?'≈ ':''}${esc(x.h)}${x.k&&g.ids.some(z=>z&&z!==x&&z.h===x.h)?`<small> ${esc(x.y)}</small>`:''}</button>`).join('')}</div>
       <div style="margin-top:6px">${g.ids.filter(x=>x&&x.id!==o.id).map(x=>`<button class="rel chip0" data-id="${x.id}"><b>${esc(x.h)}${x.k?`<small>${esc(x.y)}</small>`:''}</b><span>${esc(x.m)}</span></button>`).join('')}</div></div>`).join('');
     sh.innerHTML=top+`<div class="dbody"><div class="vk">${o.k?`<div class="y">${esc(o.y)}</div>`:''}<div class="k" style="--n:${o.h.length}">${esc(o.h)}</div><small class="vno">${vno(o)}</small><span class="pos">${POS[o.pos]||''}</span> <button class="say" data-say="${esc(o.y||o.h)}" aria-label="အသံဖွင့်">🔊</button></div>
@@ -1081,7 +1081,9 @@ const FX={"N1":"1 2 3 46 47 48 49 84 188|4 75 77 78|5 6 44 45 225 226 230|8 30 3
 /* patterns that could fit the same gap (same group, or listed together in FX) are never offered as wrong answers */
 const fxNo=id=>{const [lv,no]=id.split('-'),s=new Set([id]);(FX[lv]||'').split('|').forEach(c=>{const a=c.split(' ');if(a.includes(no))a.forEach(n=>s.add(lv+'-'+n))});const g=BY[id];GA.forEach(x=>{if(x.lv===g.lv&&x.gi===g.gi)s.add(x.id)});const t=new Set();s.forEach(i=>(Q.byF[i]||[]).forEach(x=>t.add(x.a)));return t};
 /* words that mean nearly the same as o */
-const synNo=o=>new Set([o.id,...SYN(o).map(x=>x.id)]);
+const synNo=o=>new Set([o.id,...SYN(o).map(x=>x.id),...REL(o).map(x=>x.id)]);
+/* true synonyms that can be the answer of a closest-meaning question: same part of speech, not from a higher level */
+const iiMates=o=>SYN(o).filter(x=>x.pos===o.pos&&x.vl>=o.vl);
 const B={
   yomi(id){const o=BY[id];return mkq({t:'yomi',id,body:`<div class="qs big"><span class="ul">${esc(o.k)}</span></div>`,opts:[o.y,...shuf(o.rd).slice(0,3)],note:`${esc(o.k)}（${esc(o.y)}）= ${esc(o.m)}`})},
   imi(id){const o=BY[id],ex=new Set([id]);const d=samePos(o,ex).filter(x=>x.m!==o.m).slice(0,3);
@@ -1093,8 +1095,8 @@ const B={
     mates=shuf(mates).slice(0,3);const ex=new Set([id,...mates.map(x=>x.id)]);
     if(mates.length<3)mates=[...mates,...shuf(VD[o.vl].arr.filter(x=>x.k&&!ex.has(x.id)&&x.y.slice(0,2)===o.y.slice(0,2))),...samePos(o,ex).filter(x=>x.k)].slice(0,3);
     return mkq({t:'doon',id,body:`<div class="qs mym">${esc(o.m)}</div>`,fillB:`<div class="qs mym">${esc(o.m)}<small>${esc(o.y)}</small></div>`,opts:[o.k,...mates.map(x=>x.k)],om:[o.y,...mates.map(x=>x.y)],note:''})},
-  iikae(id){const o=BY[id],g=o.grp.find(x=>x.gid==='same');const mates=g.ids.filter(x=>x&&x.id!==id);const a=shuf(mates)[0];
-    const ex=new Set(g.ids.filter(Boolean).map(x=>x.id));const d=samePos(o,ex).slice(0,3);
+  iikae(id){const o=BY[id],a=shuf(iiMates(o))[0],na=synNo(a);
+    const ex=new Set([...na,...o.grp.filter(g=>g.gid==='same').flatMap(g=>g.ids.filter(Boolean).map(x=>x.id))]);const d=samePos(o,ex).slice(0,3);
     return mkq({t:'iikae',id,body:`<div class="qs big"><span class="ul">${esc(o.h)}</span></div>`,opts:[a.h,...d.map(x=>x.h)],om:[a.m,...d.map(x=>x.m)],note:`${esc(o.h)} = ${esc(o.m)}`})},
   bun(it){const id=V.head[it.w];const p=it.s.split('（　）');
     return mkq({t:'bun',id,body:`<div class="qs">${esc(p[0])}<span class="blank">　</span>${esc(p[1]||'')}</div>`,opts:it.o.slice(),om:it.o.map(()=>''),my:0,tr:it.my,fill:x=>`<div class="qs">${esc(p[0])}<span class="blank f">${esc(x)}</span>${esc(p[1]||'')}</div>`,note:`${esc(it.w)} = ${esc(meanOf(it.w))}`})},
@@ -1168,7 +1170,7 @@ const CAND={
   kon:()=>vids(o=>o.grp.some(g=>g.gid==='confuse')),
   doon:()=>vids(o=>o.k&&o.grp.some(g=>g.gid==='sound'&&g.ids.filter(x=>x&&x.k&&x.k!==o.k).length>=1)),
   bunx:()=>vids(o=>o.ex&&(o.ex[0].match(/\{(.*?)\}/)||[])[1]===o.h),
-  iikae:()=>vids(o=>o.grp.some(g=>g.gid==='same'&&g.ids.length>=2)),
+  iikae:()=>vids(o=>iiMates(o).length>0),
 };
 function authPick(arr,n){const by=shuf(arr).sort((a,b)=>{const A=isDue(V.head[a.w])?0:M.srs[V.head[a.w]]?2:1,Bb=isDue(V.head[b.w])?0:M.srs[V.head[b.w]]?2:1;return A-Bb});return by.slice(0,n)}
 function gramIds(type,lv){const p=type==='star'?Q.byS:Q.byF;return GA.filter(o=>o.lv===lv&&p[o.id]).map(o=>o.id)}
@@ -1794,7 +1796,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='204';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='205';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
