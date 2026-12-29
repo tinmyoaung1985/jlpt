@@ -852,6 +852,7 @@ const sayK=(k,s)=>/^[一-龯々]$/.test(k)?/^[^}]*\}[一-龯々]/.test(s.split('
 const exSay=o=>{let s=waB(String((o&&o.ex&&o.ex[0])||''));const k=(o.k||'').replace(/[～〜]/g,''),y=(o.y||'').replace(/[～〜（(].*$/,'').replace(/[～〜]/g,'');if(k&&y&&/[\u4e00-\u9fff々]/.test(k)&&!sayK(k,s)){const m=k.match(/[ぁ-ん]+$/),r=m?m[0]:'';let ks=k,ys=y;if(r&&y.endsWith(r)){ks=k.slice(0,-r.length);ys=y.slice(0,-r.length)}if(ks&&ys&&/^[\u4e00-\u9fff々ぁ-ん]+$/.test(ks))s=s.replace(/\{([^}]*)\}/g,(a,b)=>'{'+b.split(ks).join(ys)+'}')}return ttsFix(clean(s))};
 const jread=o=>clean(o.y||o.h).replace(/（.*?）|\(.*?\)/g,'');
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const MOB=IOS||/Android/i.test(navigator.userAgent);
 window._uq=[];
 function chunks(t){t=String(t||'').replace(/[{}]/g,'').trim();if(!t)return[];
   const parts=(t.match(/[^。！？!?\n]+[。！？!?\n]*|[。！？!?\n]+/g)||[t]).map(x=>x.trim()).filter(Boolean),out=[];
@@ -956,8 +957,8 @@ const P={q:[],i:0,on:false,run:0,name:'',wl:null,full:true,
     <p class="pnote">ဖုန်း/ကွန်ပျူတာရဲ့ အသံအကျယ်ထက် ပိုကျယ်အောင် မလုပ်နိုင်ပါ — 100% က စက်ရဲ့ အသံအတိုင်း ဖြစ်ပြီး အဲဒီထက် တိုးချင်ရင် ဘေးက အသံခလုတ်နဲ့ တိုးပါ။</p>
     <div class="prow"><span>အမြန်နှုန်း</span>${[.6,.8,.9,1,1.2].map(v=>`<button data-pr="${v}" aria-pressed="${O.rate==v}">${v}x</button>`).join('')}</div>
     <div class="prow"><span>စကားလုံး ပီသအောင်</span>${[.55,.7,.85,1].map(v=>`<button data-pwr="${v}" aria-pressed="${O.wr==v}">${['အရမ်းဖြည်း','ဖြည်း','သာမန်','မြန်'][[.55,.7,.85,1].indexOf(v)]}</button>`).join('')}</div>
-    <div class="pvb"><b>ဂျပန်အသံ ရွေးရန် (${jaVoices().length} မျိုး)</b> <small>(▶ နဲ့ စမ်းနားထောင်ပြီး နာမည်ကို နှိပ်ရွေးပါ)</small>${IOS?`<div class="pvr"><button data-pvt="@sys" aria-label="စမ်းနားထောင်">▶</button><button data-pvn="@sys" aria-pressed="${vSys()}">📱 iPhone Settings မှာ ရွေးထားတဲ့ အသံ <small style="color:inherit;opacity:.75">စမ်းသပ်ဆဲ</small></button></div>`:''}${(()=>{const vs=jaVoices();return vs.length?vs.map(v=>`<div class="pvr"><button data-pvt="${esc(vKey(v))}" aria-label="စမ်းနားထောင်">▶</button><button data-pvn="${esc(vKey(v))}" aria-pressed="${!!jaV&&vKey(jaV)===vKey(v)}">${esc(v.name)}${vScore(v)>=10?' ⭐':''}${vLow(v)?' <small style="color:inherit;opacity:.75">အရည်အသွေးနိမ့်</small>':/\.compact\./i.test(v.voiceURI||'')?' <small style="color:inherit;opacity:.75">ပုံမှန်</small>':''}${vWho(v)?` <small style="color:inherit;opacity:.75">${vWho(v)}</small>`:''}</button></div>`).join(''):'<p class="pnote">ဂျပန်အသံ မတွေ့ပါ</p>'})()}
-    <p class="pnote">💡 ${IOS?'ဒီစာရင်းက iPhone က app ကို သုံးခွင့်ပေးထားတဲ့ ဂျပန်အသံ အားလုံးပါ။ Siri အသံနဲ့ Settings ထဲမှာ ကိုယ်တိုင် download လုပ်ထားတဲ့ အသံတွေကို iPhone က app ကို ပေးမသုံးတာ များပါတယ်။':'⭐ ပါတဲ့ အသံက အရည်အသွေး ပိုကောင်းပါတယ်။ Chrome မှာ "Google 日本語" က ပီသပါတယ်။'}</p></div>
+    <div class="pvb"><b>ဂျပန်အသံ ရွေးရန်</b> <small>(▶ နဲ့ စမ်းနားထောင်ပြီး နာမည်ကို နှိပ်ရွေးပါ)</small>${MOB?`<div class="pvr"><button data-pvt="@sys" aria-label="စမ်းနားထောင်">▶</button><button data-pvn="@sys" aria-pressed="${vSys()}">📱 ဖုန်း Settings မှာ ရွေးထားတဲ့ အသံ</button></div>`:''}${(()=>{const vs=jaVoices();return vs.length?vs.map(v=>`<div class="pvr"><button data-pvt="${esc(vKey(v))}" aria-label="စမ်းနားထောင်">▶</button><button data-pvn="${esc(vKey(v))}" aria-pressed="${!!jaV&&vKey(jaV)===vKey(v)}">${esc(v.name)}${vScore(v)>=10?' ⭐':''}${vLow(v)?' <small style="color:inherit;opacity:.75">အရည်အသွေးနိမ့်</small>':/\.compact\./i.test(v.voiceURI||'')?' <small style="color:inherit;opacity:.75">ပုံမှန်</small>':''}${vWho(v)?` <small style="color:inherit;opacity:.75">${vWho(v)}</small>`:''}</button></div>`).join(''):'<p class="pnote">ဂျပန်အသံ မတွေ့ပါ</p>'})()}
+    <p class="pnote">💡 ${MOB?'📱 က ဖုန်းရဲ့ Settings မှာ သတ်မှတ်ထားတဲ့ ဂျပန်အသံနဲ့ ဖတ်ပါတယ်။ အသံပြောင်းချင်ရင် ဖုန်း Settings ရဲ့ စာဖတ်သံ (Read &amp; Speak / Text-to-speech) မှာ ပြောင်းပြီး app ကို ပြန်ဖွင့်ပါ။ မပြောင်းရင် အောက်က အသံတွေထဲက ရွေးပါ။':'⭐ ပါတဲ့ အသံက အရည်အသွေး ပိုကောင်းပါတယ်။ Chrome မှာ "Google 日本語" က ပီသပါတယ်။'}</p></div>
     <div class="prow"><span>အသံ အနိမ့်အမြင့်</span>${[[.75,'နိမ့်'],[1,'ပုံမှန်'],[1.2,'မြင့်'],[1.4,'ပိုမြင့်']].map(([v,t])=>`<button data-ppit="${v}" aria-pressed="${(O.pit||1)==v}">${t}</button>`).join('')}</div>
     <div class="prow"><span>ဂျပန်စကားလုံး</span>${[1,2,3].map(v=>`<button data-prep="${v}" aria-pressed="${O.rep==v}">${v} ခါ</button>`).join('')}</div>
     <div class="prow"><span>တစ်လုံးပြီးရင် နား</span>${[0,1,3].map(v=>`<button data-pg="${v}" aria-pressed="${O.gap==v}">${['မနား','ခဏ','ကြာကြာ'][[0,1,3].indexOf(v)]}</button>`).join('')}</div>
@@ -1049,6 +1050,8 @@ const meanOf=h=>{const id=V.head[h];return id?BY[id].m:''};
 const sayMsg=m=>{let d=document.getElementById('saymsg');if(!d){d=document.createElement('div');d.id='saymsg';d.style.cssText='position:fixed;left:12px;right:12px;bottom:84px;z-index:9999;background:#1d2030;color:#fff;border-radius:14px;padding:12px 14px;font:500 14px/1.6 "Noto Sans Myanmar",sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.3)';d.onclick=()=>d.remove();document.body.appendChild(d)}d.textContent=m;clearTimeout(d._t);d._t=setTimeout(()=>d.remove(),7000)};
 let jaV=null;const vOdd=v=>/Eddy|Flo\b|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|eloquence/i.test(v.name+' '+(v.voiceURI||''));const vLow=v=>/super-?compact/i.test(v.voiceURI||'');const vScore=v=>(vOdd(v)?-20:0)+(vLow(v)?-8:0)+(/Enhanced|Premium|拡張|高品質|Neural|Natural|Online|premium|enhanced/i.test(v.name+' '+(v.voiceURI||''))?10:0)+(/Kyoko|O-ren|Otoya|Hattori|Nanami|Google|Siri/i.test(v.name)?5:0)+(v.localService===false?1:0);
 /* '@sys': no voice is named, so the phone may use the one chosen in its own settings */
+/* every phone, iPhone or Android, starts on the voice set in its own settings (switched over once; a later choice is kept) */
+try{if(MOB&&!localStorage.getItem('jlptg-vd')){localStorage.setItem('jlptg-vn','@sys');localStorage.setItem('jlptg-vd','1')}}catch(e){}
 const vSys=()=>{try{return localStorage.getItem('jlptg-vn')==='@sys'}catch(e){return false}};
 const vKey=v=>v.voiceURI||v.name;
 const vWho=v=>{const t=v.name+' '+(v.voiceURI||'');return /Grandma/i.test(t)?'👵 အဘွားသံ':/Grandpa/i.test(t)?'👴 အဘိုးသံ':/Otoya|Hattori|Eddy|Reed|Rocko|Keita|Ichiro/i.test(t)?'👨 ယောက်ျားသံ':/Kyoko|O-ren|Flo\b|Sandy|Shelley|Nanami|Haruka|Ayumi/i.test(t)?'👩 မိန်းမသံ':''};
@@ -1768,7 +1771,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='172';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='173';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
