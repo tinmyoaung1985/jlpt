@@ -738,7 +738,7 @@ function SYN(o){if(!SYNI){SYNI={};VA.forEach(x=>synCore(x.m,6).forEach(c=>(SYNI[
  (SYNP[o.id]||[]).forEach(add);(SYNP2[o.id]||[]).forEach(x=>{if(x&&!seen.has(x.id)&&x.h!==o.h){seen.add(x.id);out.push(x)}});
  return out.slice(0,10)}
 const vno=x=>`${x.vl} #${x.no}`;
-let BYH=null;const byh=k=>{if(!BYH){BYH={};VA.forEach(x=>{const h=x.h.replace(/な$/,'');(BYH[h]=BYH[h]||[]).push(x);(BYH[h+'@'+x.y.replace(/な$/,'')]=BYH[h+'@'+x.y.replace(/な$/,'')]||[]).push(x)})}return BYH[k]||[]};
+let BYH=null;const byh=k=>{if(!BYH){BYH={};VA.forEach(x=>{const h=x.h.replace(/な$/,'');(BYH[h]=BYH[h]||[]).push(x);(BYH[h+'@'+x.y.replace(/な$/,'')]=BYH[h+'@'+x.y.replace(/な$/,'')]||[]).push(x)})}return BYH[k]||BYH[k.replace(/な$/,'')]||[]};
 let ANTI=null;function ANT(o){if(!ANTI){ANTI={};const lk=(a,b)=>byh(a).forEach(x=>{ANTI[x.id]=ANTI[x.id]||[];byh(b).forEach(y=>{if(!ANTI[x.id].includes(y))ANTI[x.id].push(y)})});[...(VD.N1.antp||[]),...(VD.N1.antp2||[])].forEach(([a,b])=>{lk(a,b);lk(b,a)})}return (ANTI[o.id]||[]).slice(0,8)}
 let RELI=null;function REL(o){if(!RELI){RELI={};const lk=(a,b)=>byh(a).forEach(x=>{RELI[x.id]=RELI[x.id]||[];byh(b).forEach(y=>{if(y.id!==x.id&&!RELI[x.id].includes(y))RELI[x.id].push(y)})});(VD.N1.relp||[]).forEach(([a,b])=>{lk(a,b);lk(b,a)})}const sy=new Set([...SYN(o),...ANT(o)].map(x=>x.id));return (RELI[o.id]||[]).filter(x=>!sy.has(x.id)).slice(0,12)}
 /* a related word written in another form (心配する / 心配, 挨拶 / あいさつ) still belongs to a listed word: find it */
@@ -1796,7 +1796,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='205';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='206';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
