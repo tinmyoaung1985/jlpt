@@ -843,10 +843,13 @@ const waOK=(t,i)=>i>0&&!/[\s。、「『（(・]/.test(t[i-1])&&!WAX.test(t.slic
 const waM=t=>{let o='';for(let i=0;i<t.length;i++){o+=t[i];if((t[i]==='は'||t[i]==='へ')&&waOK(t,i))o+='\u2060'}return o};
 /* group title without its furigana */
 const ghN=g=>{const b=g.querySelector('.gh b');if(!b)return'';const c=b.cloneNode(true);c.querySelectorAll('rt').forEach(x=>x.remove());return c.textContent};
-const waS=t=>t.replace(/は\u2060/g,'わ').replace(/へ\u2060/g,'え').replace(/\u2060/g,'');
+const waS=t=>t.replace(/([一-龯々ァ-ヶー])(?<!今日)([はへ])\u2060/g,'$1$2').replace(/は\u2060/g,'わ').replace(/へ\u2060/g,'え').replace(/\u2060/g,'');
 /* braces only mark the taught word, so they are looked through when finding particles */
 const waB=s=>{const t=s.replace(/[{}]/g,'');let o='',j=0;for(const c of s){o+=c;if(c==='{'||c==='}')continue;if((c==='は'||c==='へ')&&waOK(t,j))o+='\u2060';j++}return o};
-const exSay=o=>{let s=waB(String((o&&o.ex&&o.ex[0])||''));const k=(o.k||'').replace(/[～〜]/g,''),y=(o.y||'').replace(/[～〜（(].*$/,'').replace(/[～〜]/g,'');if(k&&y&&/[\u4e00-\u9fff々]/.test(k)){const m=k.match(/[ぁ-ん]+$/),r=m?m[0]:'';let ks=k,ys=y;if(r&&y.endsWith(r)){ks=k.slice(0,-r.length);ys=y.slice(0,-r.length)}if(ks&&ys&&/^[\u4e00-\u9fff々ぁ-ん]+$/.test(ks))s=s.replace(/\{([^}]*)\}/g,(a,b)=>'{'+b.split(ks).join(ys)+'}')}return ttsFix(clean(s))};
+/* words a voice may misread: these are spoken from kana. Every other word stays in kanji, which keeps the accent and rhythm of the sentence */
+const KANAW=new Set('お世辞を言う お兄さん お姉さん お札 お母さん お父さん この頃 ご無沙汰 どっと来る はみ出る 一人 一人住まい 一対 一年中 一戸建て 一日 一日中 一昨年 一昨日 一時 一晩中 一月 一期一会 一泊 一軒家 七日 三日 三日月 上手 下手 不器用 不気味 世界中 並び 中国人 中腹 主原因 二人 二十歳 二日 五分五分 人手不足 人気 今夜 今日 今朝 仕事漬け 仕入れ 他人 何か 何かと 何が何でも 何もかも 何やら 何人 何分 何時 何曜日 何気ない 便秘気味 停留所 八つ 六つ 再来月 出生率 分別 初対面 初日 利益 剥がす 労う 十中八九 十分 反比例 古文書 古新聞 品がある 品がない 四つ 四六時中 四年制 四年制大学 四日 土曜日 変化 外国人 大事 大勢 大家 大掃除 大阪着 定休日 家中 寒気 工場 市場 心地 怒る 悪口 意気地 意気込み 意気込む 手持無沙汰な 手短に言う 抱く 捏造 改札口 放っておく 文庫本 日曜日 日本人 日本流 日本製 日本語 日本風 明後日 明日 昨夜 昨日 時々 時間切れ 最中 月曜日 有名人 期限切れ 木曜日 末期 来る 東京行き 根本 案内所 止める 正念場 気に入る 気質 水曜日 水蒸気 汚す 汚れ 注ぎ込む 注ぐ 洗濯物 洗面所 活字離れ 深い 温泉三昧 潜る 火曜日 無愛想 無精 無遠慮 現実離れ 生野菜 用心深い 留まる 疫病 疲れ気味 白髪 目下 目覚しい 目覚まし時計 睡眠不足 瞬く間に 研究所 空く 空港行き 箇条書き 紅葉 素性 素振り 経験不足 線路沿い 緩い 老若男女 船便 芸能人 蒸す 行う 行き詰る 行く先 被る 覆る 見物 言う 誕生日 読書三昧 車離れ 辛い 近所付き合い 退く 退ける 遅れ気味 運動不足 金曜日 鈍い 開く 電池切れ 非常口 風邪気味 鶏肉'.split(' '));
+const sayK=(k,s)=>/^[一-龯々]$/.test(k)?/^[^}]*\}[一-龯々]/.test(s.split('{')[1]||''):/^[一-龯々ぁ-ん]+$/.test(k)&&!KANAW.has(k);
+const exSay=o=>{let s=waB(String((o&&o.ex&&o.ex[0])||''));const k=(o.k||'').replace(/[～〜]/g,''),y=(o.y||'').replace(/[～〜（(].*$/,'').replace(/[～〜]/g,'');if(k&&y&&/[\u4e00-\u9fff々]/.test(k)&&!sayK(k,s)){const m=k.match(/[ぁ-ん]+$/),r=m?m[0]:'';let ks=k,ys=y;if(r&&y.endsWith(r)){ks=k.slice(0,-r.length);ys=y.slice(0,-r.length)}if(ks&&ys&&/^[\u4e00-\u9fff々ぁ-ん]+$/.test(ks))s=s.replace(/\{([^}]*)\}/g,(a,b)=>'{'+b.split(ks).join(ys)+'}')}return ttsFix(clean(s))};
 const jread=o=>clean(o.y||o.h).replace(/（.*?）|\(.*?\)/g,'');
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 window._uq=[];
@@ -854,14 +857,16 @@ function chunks(t){t=String(t||'').replace(/[{}]/g,'').trim();if(!t)return[];
   const parts=(t.match(/[^。！？!?\n]+[。！？!?\n]*|[。！？!?\n]+/g)||[t]).map(x=>x.trim()).filter(Boolean),out=[];
   for(const p of parts){if(p.length<=70){out.push(p);continue}
     let buf='';for(const q of (p.match(/[^、，,]+[、，,]*|[、，,]+/g)||[p])){if((buf+q).length>70&&buf){out.push(buf);buf=''}buf+=q}if(buf)out.push(buf)}
-  return out}
+  /* short sentences go to the voice together: started one by one, each begins cold and the speech sounds chopped */
+  return out.reduce((a,p)=>{const l=a.length-1;if(l>=0&&(a[l]+p).length<=140)a[l]+=p;else a.push(p);return a},[])}
 let sayGen=0;
 function jaPit(){try{const v=+P.o.pit;return v>=.5&&v<=2?v:1}catch(e){return 1}}
 function jaVol(){try{const v=+P.o.vol;return v>0&&v<=1?v:1}catch(e){return 1}}
 /* one voice at a time: a new sound first silences the old one and leaves iOS a short gap, else the two run together or the first syllable is lost */
 let cutAt=0;const cutSay=()=>{try{const S2=speechSynthesis;if(S2.speaking||S2.pending){S2.cancel();cutAt=Date.now()}}catch(e){}};
 /* spoken form: "A / B" gets a pause between, the same reading is not said twice */
-const spk=t=>{const p=waS(ttsFix(String(t||''))).split(/\s*[\/／]\s*/).map(x=>x.trim()).filter(Boolean);return p.filter((x,i)=>p.indexOf(x)===i).join('。')};
+const noSp=t=>/[。！？]/.test(t)?t.replace(/([ぁ-んァ-ヶー一-龯々、。！？」』])[ \u3000]+(?=[ぁ-んァ-ヶー一-龯々「『])/g,'$1'):t;
+const spk=t=>{t=noSp(String(t||''));const p=waS(ttsFix(String(t||''))).split(/\s*[\/／]\s*/).map(x=>x.trim()).filter(Boolean);return p.filter((x,i)=>p.indexOf(x)===i).join('。')};
 async function jaSpeak(text,rate,gen,vo){const S2=window.speechSynthesis;if(!S2)return;
   const w=cutAt+(IOS?220:80)-Date.now();if(w>0)await new Promise(r=>setTimeout(r,w));
   for(const c of chunks(spk(text))){if(gen!==undefined&&gen!==sayGen)return;
@@ -951,7 +956,7 @@ const P={q:[],i:0,on:false,run:0,name:'',wl:null,full:true,
     <p class="pnote">ဖုန်း/ကွန်ပျူတာရဲ့ အသံအကျယ်ထက် ပိုကျယ်အောင် မလုပ်နိုင်ပါ — 100% က စက်ရဲ့ အသံအတိုင်း ဖြစ်ပြီး အဲဒီထက် တိုးချင်ရင် ဘေးက အသံခလုတ်နဲ့ တိုးပါ။</p>
     <div class="prow"><span>အမြန်နှုန်း</span>${[.6,.8,.9,1,1.2].map(v=>`<button data-pr="${v}" aria-pressed="${O.rate==v}">${v}x</button>`).join('')}</div>
     <div class="prow"><span>စကားလုံး ပီသအောင်</span>${[.55,.7,.85,1].map(v=>`<button data-pwr="${v}" aria-pressed="${O.wr==v}">${['အရမ်းဖြည်း','ဖြည်း','သာမန်','မြန်'][[.55,.7,.85,1].indexOf(v)]}</button>`).join('')}</div>
-    <div class="pvb"><b>ဂျပန်အသံ ရွေးရန် (${jaVoices().length} မျိုး)</b> <small>(▶ နဲ့ စမ်းနားထောင်ပြီး နာမည်ကို နှိပ်ရွေးပါ)</small>${(()=>{const vs=jaVoices();return vs.length?vs.map(v=>`<div class="pvr"><button data-pvt="${esc(vKey(v))}" aria-label="စမ်းနားထောင်">▶</button><button data-pvn="${esc(vKey(v))}" aria-pressed="${!!jaV&&vKey(jaV)===vKey(v)}">${esc(v.name)}${vScore(v)>=10?' ⭐':''}${vWho(v)?` <small style="color:inherit;opacity:.75">${vWho(v)}</small>`:''}</button></div>`).join(''):'<p class="pnote">ဂျပန်အသံ မတွေ့ပါ</p>'})()}
+    <div class="pvb"><b>ဂျပန်အသံ ရွေးရန် (${jaVoices().length} မျိုး)</b> <small>(▶ နဲ့ စမ်းနားထောင်ပြီး နာမည်ကို နှိပ်ရွေးပါ)</small>${(()=>{const vs=jaVoices();return vs.length?vs.map(v=>`<div class="pvr"><button data-pvt="${esc(vKey(v))}" aria-label="စမ်းနားထောင်">▶</button><button data-pvn="${esc(vKey(v))}" aria-pressed="${!!jaV&&vKey(jaV)===vKey(v)}">${esc(v.name)}${vScore(v)>=10?' ⭐':''}${vLow(v)?' <small style="color:inherit;opacity:.75">အရည်အသွေးနိမ့်</small>':/\.compact\./i.test(v.voiceURI||'')?' <small style="color:inherit;opacity:.75">ပုံမှန်</small>':''}${vWho(v)?` <small style="color:inherit;opacity:.75">${vWho(v)}</small>`:''}</button></div>`).join(''):'<p class="pnote">ဂျပန်အသံ မတွေ့ပါ</p>'})()}
     <p class="pnote">💡 ${IOS?'ဒီစာရင်းက iPhone က app ကို သုံးခွင့်ပေးထားတဲ့ ဂျပန်အသံ အားလုံးပါ။ Siri အသံနဲ့ Settings ထဲမှာ ကိုယ်တိုင် download လုပ်ထားတဲ့ အသံတွေကို iPhone က app ကို ပေးမသုံးတာ များပါတယ်။':'⭐ ပါတဲ့ အသံက အရည်အသွေး ပိုကောင်းပါတယ်။ Chrome မှာ "Google 日本語" က ပီသပါတယ်။'}</p></div>
     <div class="prow"><span>အသံ အနိမ့်အမြင့်</span>${[[.75,'နိမ့်'],[1,'ပုံမှန်'],[1.2,'မြင့်'],[1.4,'ပိုမြင့်']].map(([v,t])=>`<button data-ppit="${v}" aria-pressed="${(O.pit||1)==v}">${t}</button>`).join('')}</div>
     <div class="prow"><span>ဂျပန်စကားလုံး</span>${[1,2,3].map(v=>`<button data-prep="${v}" aria-pressed="${O.rep==v}">${v} ခါ</button>`).join('')}</div>
@@ -1042,7 +1047,7 @@ const T=new Proxy({},{get:(o,t)=>KN[t]?'問題'+KN[t]+' '+TN[t]:TL(t,QZ&&QZ.lv||
 const samePos=(o,ex)=>{const A=VD[o.vl].arr.filter(x=>!ex.has(x.id));return [...shuf(A.filter(x=>x.pos===o.pos)),...shuf(A.filter(x=>x.pos!==o.pos))]};
 const meanOf=h=>{const id=V.head[h];return id?BY[id].m:''};
 const sayMsg=m=>{let d=document.getElementById('saymsg');if(!d){d=document.createElement('div');d.id='saymsg';d.style.cssText='position:fixed;left:12px;right:12px;bottom:84px;z-index:9999;background:#1d2030;color:#fff;border-radius:14px;padding:12px 14px;font:500 14px/1.6 "Noto Sans Myanmar",sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.3)';d.onclick=()=>d.remove();document.body.appendChild(d)}d.textContent=m;clearTimeout(d._t);d._t=setTimeout(()=>d.remove(),7000)};
-let jaV=null;const vOdd=v=>/Eddy|Flo\b|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|eloquence/i.test(v.name+' '+(v.voiceURI||''));const vScore=v=>(vOdd(v)?-20:0)+(/Enhanced|Premium|拡張|高品質|Neural|Natural|Online|premium|enhanced/i.test(v.name+' '+(v.voiceURI||''))?10:0)+(/Kyoko|O-ren|Otoya|Hattori|Nanami|Google|Siri/i.test(v.name)?5:0)+(v.localService===false?1:0);
+let jaV=null;const vOdd=v=>/Eddy|Flo\b|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|eloquence/i.test(v.name+' '+(v.voiceURI||''));const vLow=v=>/super-?compact/i.test(v.voiceURI||'');const vScore=v=>(vOdd(v)?-20:0)+(vLow(v)?-8:0)+(/Enhanced|Premium|拡張|高品質|Neural|Natural|Online|premium|enhanced/i.test(v.name+' '+(v.voiceURI||''))?10:0)+(/Kyoko|O-ren|Otoya|Hattori|Nanami|Google|Siri/i.test(v.name)?5:0)+(v.localService===false?1:0);
 const vKey=v=>v.voiceURI||v.name;
 const vWho=v=>{const t=v.name+' '+(v.voiceURI||'');return /Grandma/i.test(t)?'👵 အဘွားသံ':/Grandpa/i.test(t)?'👴 အဘိုးသံ':/Otoya|Hattori|Eddy|Reed|Rocko|Keita|Ichiro/i.test(t)?'👨 ယောက်ျားသံ':/Kyoko|O-ren|Flo\b|Sandy|Shelley|Nanami|Haruka|Ayumi/i.test(t)?'👩 မိန်းမသံ':''};
 const jaVoices=()=>{try{const seen=new Set();return speechSynthesis.getVoices().filter(v=>/^ja/i.test(v.lang)&&!seen.has(vKey(v))&&seen.add(vKey(v))).sort((a,b)=>vScore(b)-vScore(a))}catch(e){return[]}};
@@ -1051,7 +1056,7 @@ try{if(window.speechSynthesis){pickV();speechSynthesis.onvoiceschanged=pickV}}ca
 const say=t=>{try{const S2=window.speechSynthesis;if(!S2||typeof SpeechSynthesisUtterance==='undefined'){sayMsg('ဒီ browser/app မှာ အသံထွက် မရပါ။ Safari ဒါမှမဟုတ် Chrome နဲ့ ဖွင့်ကြည့်ပါ။');return}
  const w0=S2.speaking||S2.pending;if(P.on)P.pause();cutSay();if(w0)cutAt=Date.now();const g=++sayGen;
  let ok=false;const chk=setInterval(()=>{if(S2.speaking){ok=true;clearInterval(chk)}},100);setTimeout(()=>clearInterval(chk),2500);
- jaSpeak(t,clean(t).length<=8?.75:.85,g);setTimeout(()=>{if(!ok&&!S2.speaking&&g===sayGen)sayMsg(S2.getVoices().some(v=>/^ja/i.test(v.lang))?'အသံ မထွက်ရင် ဖုန်းဘေးက Silent (အသံပိတ်) ခလုတ်ကို ဖွင့်ပြီး volume တိုးပါ။ Claude app ထဲမှာ မရရင် Safari နဲ့ ဖွင့်ကြည့်ပါ။':'ဒီဖုန်း/app မှာ ဂျပန်အသံ မရှိသေးပါ။ Settings → Accessibility → Read & Speak (ဒါမှမဟုတ် Spoken Content) → Voices → 日本語 ထည့်ပါ။ ဒါမှမဟုတ် Safari နဲ့ ဖွင့်ကြည့်ပါ။')},2600)}catch(e){sayMsg('အသံဖွင့်လို့ မရပါ: '+e.message)}};
+ jaSpeak(t,clean(t).length<=8?.8:.95,g);setTimeout(()=>{if(!ok&&!S2.speaking&&g===sayGen)sayMsg(S2.getVoices().some(v=>/^ja/i.test(v.lang))?'အသံ မထွက်ရင် ဖုန်းဘေးက Silent (အသံပိတ်) ခလုတ်ကို ဖွင့်ပြီး volume တိုးပါ။ Claude app ထဲမှာ မရရင် Safari နဲ့ ဖွင့်ကြည့်ပါ။':'ဒီဖုန်း/app မှာ ဂျပန်အသံ မရှိသေးပါ။ Settings → Accessibility → Read & Speak (ဒါမှမဟုတ် Spoken Content) → Voices → 日本語 ထည့်ပါ။ ဒါမှမဟုတ် Safari နဲ့ ဖွင့်ကြည့်ပါ။')},2600)}catch(e){sayMsg('အသံဖွင့်လို့ မရပါ: '+e.message)}};
 if(!('speechSynthesis' in window))document.documentElement.classList.add('nosay');
 const exHL=t=>esc(t).replace(/\{(.*?)\}/,'<b class="hl" style="--c:var(--red)">$1</b>');
 const uname=(u,vl=S.vlv)=>true?(['','あ行','か行','さ行','た行','な行','は行','ま行','や行','ら行','わ行'][u]||''):(['','နာမ်','ကြိယာ','နာမဝိသေသန','ကြိယာဝိသေသန','ရှေ့ထား'][u]||'');
@@ -1761,7 +1766,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='169';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='170';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
