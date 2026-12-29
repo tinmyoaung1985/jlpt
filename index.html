@@ -530,7 +530,7 @@ body:has(#plb:not([hidden])) main{padding-bottom:150px}body.plon main{padding-bo
 #gs.on{display:flex}
 #gs .gsh{display:flex;gap:8px;align-items:center;padding:calc(env(safe-area-inset-top) + 10px) 12px 10px;background:var(--hd);max-width:none}
 #gs input{flex:1;min-height:46px;border:0;border-radius:12px;padding:0 14px;font:16px "Noto Sans JP","Noto Sans Myanmar",sans-serif;background:#fff;color:#222}
-#gs .gsx{border:0;background:rgba(0,0,0,.25);color:#fff;border-radius:12px;min-width:46px;min-height:46px;font-size:18px}
+#gs .gsw{position:relative;flex:1;min-width:0;display:flex}#gs .gsw input{width:100%;padding-right:52px}#gsi::-webkit-search-cancel-button{-webkit-appearance:none;display:none}#gsd{position:absolute;right:2px;top:0;bottom:0;width:48px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff}#gsd[hidden]{display:none}#gsd svg{box-sizing:content-box;padding:7px;border-radius:50%;background:#5b6070}#gs .gsx{border:0;background:rgba(0,0,0,.25);color:#fff;border-radius:12px;min-width:46px;min-height:46px;font-size:18px}
 #gs .gsb{flex:1;overflow-y:auto;padding:10px 10px calc(env(safe-area-inset-bottom) + 30px);max-width:780px;width:100%;margin:0 auto;box-sizing:border-box}
 #gs .gst{display:flex;gap:6px;overflow-x:auto;margin:2px 0 10px}
 #gs .gst button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:6px 14px;min-height:40px;font-size:14px;color:var(--ink)}
@@ -538,7 +538,7 @@ body:has(#plb:not([hidden])) main{padding-bottom:150px}body.plon main{padding-bo
 #gs h3{font-size:14px;color:var(--mut);margin:14px 4px 6px;font-weight:600}
 #gs .gsn{color:var(--mut);text-align:center;margin-top:40px;line-height:1.9;font-size:15px}
 </style>
-<div id="gs"><div class="gsh"><input id="gsi" type="search" placeholder="ဂျပန် / かな / မြန်မာ နဲ့ ရှာပါ" autocomplete="off" enterkeyhint="search"><button class="gsx" id="gsc" aria-label="ပိတ်">✕</button></div><div class="gsb" id="gsr"></div></div>
+<div id="gs"><div class="gsh"><div class="gsw"><input id="gsi" type="search" placeholder="ဂျပန် / かな / မြန်မာ နဲ့ ရှာပါ" autocomplete="off" enterkeyhint="search"><button type="button" id="gsd" aria-label="စာလုံး အကုန်ဖျက်မယ်" hidden><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><button class="gsx" id="gsc">ပိတ်</button></div><div class="gsb" id="gsr"></div></div>
 <script>
 {
 const LV=['N1','N2','N3','N4','N5'],POS={n:'နာမ်',v:'ကြိယာ',a:'နာမဝိသေသန',d:'ကြိယာဝိသေသန',c:'သမ္ဗန္ဓ',r:'ရှေ့ထား'};
@@ -1541,7 +1541,7 @@ let GF='all',gT=null,last=[];
 const rank=(o,q)=>{const a=[o.h,o.k&&o.sec!=='gram'?o.k:'',o.y,o.sec==='gram'?strip(o.p):'',o.ms||o.m].map(hira);
   if(a.some(x=>x&&x.replace(/[～〜~\s]/g,'')===q))return 0;if(a.some(x=>x&&x.replace(/^[～〜~\s]+/,'').startsWith(q)))return 1;if(a.some(x=>x&&x.includes(q)))return 2;return 3};
 function idx(o){if(o._gs==null)o._gs=hira(o.sec==='gram'?o.k:o.s);return o._gs}
-function run(){const raw=$('gsi').value.trim(),q=hira(raw),box=$('gsr');
+function run(){$('gsd').hidden=!$('gsi').value;const raw=$('gsi').value.trim(),q=hira(raw),box=$('gsr');
   const tabs=[['all','အားလုံး'],['voc','語彙 ဝေါဟာရ'],['gram','文法 သဒ္ဒါ'],['kan','漢字']].map(([k,t])=>`<button data-gsf="${k}" aria-pressed="${GF===k}">${t}</button>`).join('');
   if(!q){box.innerHTML=`<div class="gst">${tabs}</div><div class="gsn">N1〜N5 ဝေါဟာရ၊ သဒ္ဒါ၊ ကန်ဂျီ အားလုံးထဲမှာ ရှာပေးပါတယ်။<br>ဥပမာ — 配慮 ・ はいりょ ・ ငဲ့ညှာ ・ ～にもかかわらず</div>`;last=[];return}
   const secs=[['voc','語彙 · ဝေါဟာရ',VA.filter(o=>!o.nan)],['gram','文法 · သဒ္ဒါ',GA],['kan','漢字 · ကန်ဂျီ',[...VA.filter(o=>o.nan),...Object.values(KC)]]];
@@ -1552,10 +1552,11 @@ function run(){const raw=$('gsi').value.trim(),q=hira(raw),box=$('gsr');
     h+=`<h3>${t} — ${r.length} ခု${r.length>lim?` (ပထမ ${lim} ခု)`:''}</h3><div class="grp open"><div class="items">${r.slice(0,lim).map(o=>{last.push(o.id);return row(o,1,o.sec==='voc'?`<span class="lvtag">${o.vl}</span>`:'')}).join('')}</div></div>`}
   box.innerHTML=n?h:h+'<div class="gsn">ရှာမတွေ့ပါ</div>'}
 window.openGS=()=>{if(!G)return;$('gs').classList.add('on');run();setTimeout(()=>$('gsi').focus(),50)};
-$('gsi').addEventListener('input',()=>{clearTimeout(gT);gT=setTimeout(run,180)});
+$('gsi').addEventListener('input',()=>{$('gsd').hidden=!$('gsi').value;clearTimeout(gT);gT=setTimeout(run,180)});
 document.addEventListener('click',e=>{
   if(e.target.closest('#gsb')){e.preventDefault();e.stopPropagation();openGS();return}
   if(!e.target.closest('#gs'))return;e.stopPropagation();
+  if(e.target.closest('#gsd')){clearTimeout(gT);$('gsi').value='';run();$('gsr').scrollTop=0;$('gsi').focus();return}
   if(e.target.closest('#gsc')){$('gs').classList.remove('on');return}
   const f=e.target.closest('[data-gsf]');if(f){GF=f.dataset.gsf;run();return}
   const it=e.target.closest('.it');if(it){$('gsi').blur();openD(it.dataset.id,last.slice())}},true);
@@ -1793,7 +1794,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='202';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='203';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
