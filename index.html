@@ -1052,7 +1052,7 @@ let jaV=null;const vOdd=v=>/Eddy|Flo\b|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|
 const vSys=()=>{try{return localStorage.getItem('jlptg-vn')==='@sys'}catch(e){return false}};
 const vKey=v=>v.voiceURI||v.name;
 const vWho=v=>{const t=v.name+' '+(v.voiceURI||'');return /Grandma/i.test(t)?'👵 အဘွားသံ':/Grandpa/i.test(t)?'👴 အဘိုးသံ':/Otoya|Hattori|Eddy|Reed|Rocko|Keita|Ichiro/i.test(t)?'👨 ယောက်ျားသံ':/Kyoko|O-ren|Flo\b|Sandy|Shelley|Nanami|Haruka|Ayumi/i.test(t)?'👩 မိန်းမသံ':''};
-const jaVoices=()=>{try{const seen=new Set();return speechSynthesis.getVoices().filter(v=>/^ja/i.test(v.lang)&&!seen.has(vKey(v))&&seen.add(vKey(v))).sort((a,b)=>vScore(b)-vScore(a))}catch(e){return[]}};
+const jaVoices=()=>{try{const seen=new Set(),L=speechSynthesis.getVoices().filter(v=>/^ja/i.test(v.lang)&&!seen.has(vKey(v))&&seen.add(vKey(v))),H=L.filter(v=>!vLow(v));/* the low-quality copy is hidden unless the phone has nothing else */return (H.length?H:L).sort((a,b)=>vScore(b)-vScore(a))}catch(e){return[]}};
 const pickV=()=>{try{const vs=jaVoices();let n='';try{n=localStorage.getItem('jlptg-vn')||''}catch(e){}jaV=n==='@sys'?null:(n&&(vs.find(v=>vKey(v)===n)||vs.find(v=>v.name===n)))||vs[0]||null}catch(e){}};
 try{if(window.speechSynthesis){pickV();speechSynthesis.onvoiceschanged=pickV}}catch(e){}
 const say=t=>{try{const S2=window.speechSynthesis;if(!S2||typeof SpeechSynthesisUtterance==='undefined'){sayMsg('ဒီ browser/app မှာ အသံထွက် မရပါ။ Safari ဒါမှမဟုတ် Chrome နဲ့ ဖွင့်ကြည့်ပါ။');return}
@@ -1768,7 +1768,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='171';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='172';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
