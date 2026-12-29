@@ -7,7 +7,7 @@ Words that are not in the app get their meaning from tools/exam_gloss.json
 ({"word": ["reading", "meaning"]}, or null for a word that needs no entry).
 
   pip install fugashi unidic-lite
-  python3 tools/exam_words.py          # fills w; prints words that still need a gloss
+  python3 tools/exam_words.py          # fills w, then f (exam_furi.py); prints words that still need a gloss
 """
 import json,re,sys,os,collections
 import fugashi
@@ -26,8 +26,9 @@ for l in LV:
 T=fugashi.Tagger(); G=json.load(open(R+'tools/exam_gloss.json',encoding='utf8')) if os.path.exists(R+'tools/exam_gloss.json') else {}
 SKIP={'助詞','助動詞','補助記号','記号','空白','接尾辞','接頭辞'}
 def words(text):
-    """yield (kind, word, level, head, reading) in order of appearance"""
-    t=list(T(text)); i=0
+    """yield (kind, word, level, head, reading, start, end) in order of appearance"""
+    t=list(T(text)); i=0; at=[]; c=0
+    for s in t: c=text.index(s.surface,c); at.append((c,c+len(s.surface))); c+=len(s.surface)
     while i<len(t):
         hit=None
         for n in range(min(6,len(t)-i),0,-1):
@@ -46,7 +47,8 @@ def words(text):
                 if m: hit=(n,pre+base,m[0])
             if hit: break
         if hit:
-            yield ('app',hit[1],*hit[2]) if hit[2] else ('new',hit[1],None,hit[1],''); i+=hit[0]; continue
+            e=(at[i][0],at[i+hit[0]-1][1])
+            yield ('app',hit[1],*hit[2],*e) if hit[2] else ('new',hit[1],None,hit[1],'',*e); i+=hit[0]; continue
         s=t[i]; f=s.feature
         if f.pos1 not in SKIP and f.pos2 not in('数詞','固有名詞') and f.pos1 not in('代名詞','感動詞') and (isk(s.surface) or f.pos1 in('動詞','形容詞','副詞','形状詞','名詞')):
             # join a run of kanji nouns / suffixes: that is how an unlisted compound is learnt
@@ -55,7 +57,7 @@ def words(text):
                 while j<len(t) and isk(t[j].surface) and t[j].feature.pos1 in('名詞','接尾辞') and t[j].feature.pos2!='数詞' and not any(''.join(x.surface for x in t[j:j+k]) in H for k in(1,2,3)) and not any(G.get(''.join(x.surface for x in t[j:j+k])) for k in(1,2,3)): w+=t[j].surface; j+=1
             else: w=f.orthBase or w
             rd=''.join(hira(x.feature.kana) for x in t[i:j]) if j>i+1 or f.pos1 not in('動詞','形容詞') else hira(f.kanaBase)
-            yield ('new',w,None,w,rd); i=j; continue
+            yield ('new',w,None,w,rd,at[i][0],at[j-1][1]); i=j; continue
         i+=1
 def texts(x):
     for p in x['p']:
@@ -73,7 +75,7 @@ def fill(d):
         if x.get('s')!='R': continue
         lv=LV.index(x['lv']); seen=set(); out=[]
         for s in texts(x):
-            for k,w,l,h,y in words(s):
+            for k,w,l,h,y,*_ in words(s):
                 if h in seen: continue
                 seen.add(h)
                 if k=='app':
@@ -100,6 +102,8 @@ if __name__=='__main__':
             if x['s']=='R': x['w']=x.pop('_w')
         open(R+'exam.json','w',encoding='utf8').write(json.dumps(d,ensure_ascii=False,separators=(',',':')))
         print('items',sum(x['s']=='R' for x in d),'entries',sum(len(x.get('w',[])) for x in d))
+    if '--stat' not in sys.argv:
+        import exam_furi; exam_furi.run()
     skip=set(open(R+'tools/exam_skip.txt',encoding='utf8').read().split()) if os.path.exists(R+'tools/exam_skip.txt') else set()
     n=[(w,v) for w,v in m.items() if w not in skip and isk(w+'') or (w not in skip and len(w)>2)]
     print('not in the app and without a gloss (add to exam_gloss.json, or to exam_skip.txt if too easy or not a word):',len(n))
