@@ -656,6 +656,8 @@ Promise.all(['data.json','quiz.json','vocab.json','vocab_n2.json','vocab_n3.json
     remapLS(RR,G._gremap33);M.dd33=1;save()}
   if(!M.dd34){const RR={V:VD.N1.remap34||{},V2:VD.N2.remap34||{},V3:VD.N3.remap34||{},V4:VD.N4.remap34||{},V5:VD.N5.remap34||{}};for(const o of [M.srs,M.wrong,M.learned,M.star]){const n={};for(const k of Object.keys(o)){const m=k.match(/^(V[2345]?)-(\d+)$/);const t=(m&&RR[m[1]][m[2]])||(G._gremap34||{})[k]||k;if(t&&t!=='-'&&!(t in n))n[t]=o[k]}for(const k of Object.keys(o))delete o[k];Object.assign(o,n)}
     remapLS(RR,G._gremap34);M.dd34=1;save()}
+  if(!M.dd35){const RR={V:VD.N1.remap35||{},V2:VD.N2.remap35||{},V3:VD.N3.remap35||{},V4:VD.N4.remap35||{},V5:VD.N5.remap35||{}};for(const o of [M.srs,M.wrong,M.learned,M.star]){const n={};for(const k of Object.keys(o)){const m=k.match(/^(V[2355]?)-(\d+)$/);const t=(m&&RR[m[1]][m[2]])||(G._gremap35||{})[k]||k;if(t&&t!=='-'&&!(t in n))n[t]=o[k]}for(const k of Object.keys(o))delete o[k];Object.assign(o,n)}
+    remapLS(RR,G._gremap35);M.dd35=1;save()}
   posPre();render();posPost();window.__spl&&__spl()}).catch(()=>{window.__spl&&__spl();$('main').innerHTML='<div class="empty">Data ဖွင့်လို့ မရပါ။ ပြန်ဖွင့်ကြည့်ပါ။</div>'});
 
 const pool=sec=>sec==='voc'?V.arr.filter(o=>!o.nan):sec==='kan'?[...VD[S.klv].nan,...KD[S.klv]]:GA.filter(o=>o.lv===S.lv);
@@ -1780,7 +1782,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='176';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='177';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
