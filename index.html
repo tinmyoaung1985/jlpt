@@ -833,7 +833,7 @@ const xs=f=>(f||'').replace(/(ます|ない)-stem/g,'<span class="xs">$1</span>'
 const gnLv=(o,g)=>{const m=o&&/^V([2-5]?)-/.exec(o.id||''),l=o&&(o.lv||(m&&'N'+(m[1]||1)));return l&&!/^N[1-5]/.test(g||'')?l+' → '+g:g};
 const gsay=p=>clean(rubyRd(p)).replace(/は(?!ず|じめ|や|ばか)/g,'わ').replace(/へ(?=$|[\s\/／)）])/g,'え').replace(/(^|[\s\/／(（])[~～〜]/g,'$1').replace(/[~～〜]/g,'、').replace(/\uE002/g,'は').replace(/\uE003/g,'へ');
 /* kanji the phone voices tend to misread: spoken text only, what is shown stays as written (no lookbehind: old iOS) */
-const TTSFIX=[[/応え/g,'こたえ'],[/一日に([一二三四五六七八九十0-9])/g,'いちにちに$1'],[/その他/g,'そのた'],[/共働き/g,'ともばたらき'],[/私立/g,'しりつ'],[/男気/g,'おとこぎ'],[/花盛り/g,'はなざかり'],[/寝心地/g,'ねごこち'],[/期待薄/g,'きたいうす'],[/面白味/g,'おもしろみ'],[/窓越し/g,'まどごし'],[/丸一日/g,'まるいちにち'],[/隔週/g,'かくしゅう'],[/素顔/g,'すがお'],[/直輸入/g,'ちょくゆにゅう'],[/案じる/g,'あんじる'],
+const TTSFIX=[[/応え/g,'こたえ'],[/満腹/g,'まんぷく'],[/一日に([一二三四五六七八九十0-9])/g,'いちにちに$1'],[/その他/g,'そのた'],[/共働き/g,'ともばたらき'],[/私立/g,'しりつ'],[/男気/g,'おとこぎ'],[/花盛り/g,'はなざかり'],[/寝心地/g,'ねごこち'],[/期待薄/g,'きたいうす'],[/面白味/g,'おもしろみ'],[/窓越し/g,'まどごし'],[/丸一日/g,'まるいちにち'],[/隔週/g,'かくしゅう'],[/素顔/g,'すがお'],[/直輸入/g,'ちょくゆにゅう'],[/案じる/g,'あんじる'],
  [/その後(?![ろ一-龥])/g,'そのご'],[/([のたる])後(?![ろほ一-龥])/g,'$1あと'],[/([のた])後片/g,'$1あとかた'],[/(^|[^一-龥])後で/g,'$1あとで'],[/真後ろ/g,'まうしろ'],[/後ろ/g,'うしろ'],
  [/年配の方/g,'年配のかた'],[/あの方は/g,'あのかたは'],[/明け方/g,'あけがた'],[/な方([をへがに])/g,'なほう$1'],
  [/束の間/g,'つかのま'],[/和室の間/g,'和室のま'],[/瞬く間/g,'またたくま'],[/という間/g,'というま'],[/([のいる])間(?=[、にでかも]|$)/g,'$1あいだ'],
@@ -1785,7 +1785,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='193';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='194';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
