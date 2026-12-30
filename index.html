@@ -39,7 +39,7 @@ ruby rt{font-size:.55em;font-weight:400}
 .fsa{text-align:center;font:500 15px/1.7 "Noto Sans JP","Noto Sans Myanmar",sans-serif;color:var(--ink);margin:-6px 0 10px}.fsa b{color:var(--acct);margin-inline-end:6px}.fsa em{font-style:normal;font-size:11px;font-weight:700;color:var(--mut);margin-inline-start:3px}.fsa i{font-style:normal;color:var(--mut);margin:0 4px}
 </style>
 <script>/* APPV: version. HV, HH: written by tools/build.py; the address of a data file carries its fingerprint, so it is loaded again only when it changed */
-const APPV='256',HV='256',HH={"data.json":"6c9f4f37","quiz.json":"b6825171","furi.json":"d5b08679","kanji.json":"f08c46c7","mock.json":"fe0ac6d2","vocab.json":"a3a77fe9","vocab_n2.json":"a90be305","vocab_n3.json":"c2d06fee","vocab_n4.json":"c20edcf6","vocab_n5.json":"5109bf73","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"f6c98fa7"};
+const APPV='257',HV='257',HH={"data.json":"6c9f4f37","quiz.json":"b6825171","furi.json":"d5b08679","kanji.json":"f08c46c7","mock.json":"fe0ac6d2","vocab.json":"a3a77fe9","vocab_n2.json":"a90be305","vocab_n3.json":"c2d06fee","vocab_n4.json":"c20edcf6","vocab_n5.json":"5109bf73","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"f6c98fa7"};
 const hu=f=>f+'?h='+(HV===APPV&&HH[f]||'v'+APPV);</script>
 <script>
 window.TPAL={
@@ -1367,7 +1367,7 @@ function qEnd(){const c=QZ.code,u=qLeft(c),due=/-due$/.test(c)?(c==='all-due'?Ob
 function renderQuiz(){
   const m=$('main');
   if(QZ&&QZ.sec!==S.sec&&!QZ.mock&&!QZ.all&&QZ.sec)QZ=null;
-  if(!QZ){m.innerHTML='<button class="qbtn" data-exq="1" style="margin-bottom:12px"><b>読解</b><small style="display:block">စာပိုဒ်ဖတ်ပြီး ဖြေ</small></button><button class="qbtn" data-exd="1" style="margin-bottom:12px"><b>毎日問題</b><small style="display:block">သဒ္ဒါ၊ ဝေါဟာရ၊ ကန်ဂျီ — ကြားရက်တိုင်း အသစ်</small></button>'+((S.sec==='voc'?S.vlv:S.sec==='kan'?S.klv:S.lv)==='N1'?'<button class="qbtn" data-mxo="N1" style="margin-bottom:12px"><b>模擬試験 N1</b><small style="display:block">စာမေးပွဲပုံစံ အပြည့် တစ်စုံ · ၇၁ ပုဒ် · ၁၁၀ မိနစ်</small></button>':'')+quizHome();return}
+  if(!QZ){m.innerHTML='<button class="qbtn" data-exq="1" style="margin-bottom:12px"><b>読解</b><small style="display:block">စာပိုဒ်ဖတ်ပြီး ဖြေ</small></button><button class="qbtn" data-exd="1" style="margin-bottom:12px"><b>毎日問題</b><small style="display:block">သဒ္ဒါ၊ ဝေါဟာရ၊ ကန်ဂျီ — တစ်ပတ် ၃ ရက် အသစ်</small></button>'+((S.sec==='voc'?S.vlv:S.sec==='kan'?S.klv:S.lv)==='N1'?'<button class="qbtn" data-mxo="N1" style="margin-bottom:12px"><b>模擬試験 N1</b><small style="display:block">စာမေးပွဲပုံစံ အပြည့် တစ်စုံ · ၇၁ ပုဒ် · ၁၁၀ မိနစ်</small></button>':'')+quizHome();return}
   const L=QZ.list;
   if(QZ.i>=L.length){m.innerHTML=results();return}
   const x=L[QZ.i],done=x.pick!==null,isOk=x.pick===x.ans,o=x.id?BY[x.id]:null;
@@ -1480,7 +1480,7 @@ const EX=(()=>{const X=$('exm');let D=null,L='N1',K='A',x=null,pk=[],od=[],bk=-1
   const list=back=>{x=null;const HK=k=>k!=='cmp'||D.some(o=>o.lv===L&&kd(o)==='cmp');if(!HK(K))K='A';const A=D.filter(fit);if(isD())A.sort((a,b)=>a.d===b.d?0:a.d<b.d?1:-1);
     X.innerHTML=top(ttl(),'close')+`<div class="exw"><div class="hml">${LV.map(l=>`<button data-el="${l}" aria-pressed="${l===L}">${l}</button>`).join('')}</div><div class="exk"${isD()?' hidden':''}>${Object.keys(NM).filter(HK).map(k=>`<button data-ek="${k}" aria-pressed="${k===K}"><span class="jpf">${NM[k][0]}</span><small>${NM[k][1]}</small></button>`).join('')}</div>
     ${A.map((o,i)=>`<button class="exi" data-ei="${o.id}"><i>${i+1}</i><span><b class="jpf">${esc(o.n)}</b><small>${K==='long'||K==='info'||K==='cmp'||isD()?'':esc(o.t)+' · '}${isD()?DT[o.t]+' · ':''}မေးခွန်း ${nq(o)} ခု${isD()?'':` · ${len(o).toLocaleString('en')}字`}</small></span>${R[o.id]?`<em class="${R[o.id][0]===R[o.id][1]?'ok':''}">${R[o.id][0]}/${R[o.id][1]}</em>`:''}</button>`).join('')}
-    ${isD()&&!A.length?'<p class="exn">မေးခွန်း မရောက်သေးပါ။</p>':''}<p class="exn">${isD()?'တနင်္လာကနေ သောကြာအထိ သဒ္ဒါ၊ ဝေါဟာရ၊ ကန်ဂျီ အလှည့်ကျ အသစ်ရောက်ပါမယ်။<br>':''}JLPT ပုံစံအတိုင်း App အတွက် အသစ်ရေးထားတဲ့ မေးခွန်းတွေပါ။ မေးခွန်းဟောင်း မဟုတ်ပါ။</p></div>`;
+    ${isD()&&!A.length?'<p class="exn">မေးခွန်း မရောက်သေးပါ။</p>':''}<p class="exn">${isD()?'တနင်္လာ၊ ဗုဒ္ဓဟူး၊ သောကြာမှာ သဒ္ဒါ၊ ဝေါဟာရ၊ ကန်ဂျီ အသစ်ရောက်ပါမယ်။<br>':''}JLPT ပုံစံအတိုင်း App အတွက် အသစ်ရေးထားတဲ့ မေးခွန်းတွေပါ။ မေးခွန်းဟောင်း မဟုတ်ပါ။</p></div>`;
     if(!back){X.scrollTop=0;return}X.scrollTop=LY[L+K]||0;const b=X.querySelector(`[data-ei="${last}"]`);if(!b)return;const see=()=>{const q=b.getBoundingClientRect();if(q.top<70||q.bottom>innerHeight-20)b.scrollIntoView({block:'center'})};see();requestAnimationFrame(see);b.classList.add('flash')};
   const item=()=>{const A=D.filter(fit);if(isD())A.sort((a,b)=>a.d===b.d?0:a.d<b.d?1:-1);const i=A.indexOf(x),dn=all(),wait=TM&&!run&&!dn,fresh=pk.every(p=>p===null);
     const mode=fresh?`<div class="exm2"><button data-et="0" aria-pressed="${!TM}">ပုံမှန်<small>အချိန်မကန့်သတ်</small></button><button data-et="1" aria-pressed="${TM}">⏱ အချိန်ပိတ်<small>${mmss(lim(x))} မိနစ်</small></button></div>`:'';
