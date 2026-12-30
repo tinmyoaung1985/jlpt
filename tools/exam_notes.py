@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fill `j` of every reading item in exam.json: the notes under the passage, as in the real exam.
 
-A word beyond the item's level gets *1, *2 ... where it first appears, and is explained under
+A word beyond the item's level that is written with kanji gets *1, *2 ... where it first appears, and is explained under
 the passage in Japanese that stays within the level. The explanations are kept in
 tools/exam_notes.json ({level: {word: explanation}}); null = needs no note.
 j = [[text number, end, word, reading, explanation], ...] in reading order; texts are numbered
@@ -12,6 +12,7 @@ import json,re,sys,os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import exam_words as W
 def run():
+    KJ=re.compile('[一-鿿]'); KL={k[0]:W.LV.index(k[1]) for k in json.load(open(W.R+'kanji.json',encoding='utf8'))['k']}
     N=json.load(open(W.R+'tools/exam_notes.json',encoding='utf8')); d=json.load(open(W.R+'exam.json',encoding='utf8')); miss={}; n=0
     for x in d:
         if x.get('s')!='R': continue
@@ -20,13 +21,14 @@ def run():
             for k,w,l,h,y,a,b in W.words(t):
                 if h in seen: continue
                 r=y if k=='app' else W.G[w][0] if W.G.get(w) else ''
+                if not KJ.search(t[a:b]): continue          # written in kana: no note (owner's rule, 30 Dec 2026)
                 if M.get(h): seen.add(h); o=w in W.AL and not w.endswith('する'); y0=r or rd.get(h,''); J.append([i,b,w if o else h,y0[:-1] if o and h[-1]=='な' and w[-1]!='な' else y0,M[h]])
                 elif h not in M and k=='app' and W.LV.index(l)>lv and not W.bad(h,x['lv']): miss.setdefault((x['lv'],h),t[:40])
         # words the tokenizer cuts differently (idioms): look for them as written
         for h,e in M.items():
             if not e or h in seen: continue
             s=h[:-2] if h.endswith('する') else h[:-1] if len(h)>3 and h[-1] in 'うくぐすつぬぶむる' else h
-            if len(s)<2 and not re.match('[一-鿿]',s): continue
+            if not KJ.search(s): continue
             for i,t in enumerate([x['n'],*W.texts(x)]):
                 a=t.find(s)
                 if a>=0 and not(len(s)==1 and re.match('[一-鿿]',t[a+1:a+2] or ' ')):
@@ -38,6 +40,8 @@ def run():
     for (l,h),t in miss.items(): print('  needs a note in exam_notes.json (or null):',l,h,'|',t)
     for l,m in N.items():
         for h,e in m.items():
+            b=[c for c in e or '' if KJ.match(c) and KL.get(c,9)>W.LV.index(l)]
+            if b: print('  kanji beyond the level in the note:',l,h,''.join(b),'|',e)
             for k,w,q,g,*_ in W.words(e or ''):
                 if k=='app' and W.LV.index(q)>W.LV.index(l) and not W.bad(g,l): print('  note beyond its level:',l,h,'uses',g,q,'|',e)
 if __name__=='__main__': run()
