@@ -59,7 +59,7 @@ When older questions are reviewed, bring those that fall short up to this standa
 
 ### Older reading items: a few at a time (the owner's wish of 31 December 2026)
 Many older 読解 items are shorter or easier than the real exam. They are brought up to it little by little, one by one, never all at once.
-- Done on Tuesday and Thursday by the weekday job, and on Sunday by the weekly check of the whole app: 5 items each time, one from each level N1 to N5. Take them from `python3 tools/level_check.py` (it lists every item still outside), the furthest from its length first; when a level has none left, take one more from the level with the most. No other job changes older items.
+- Done on Tuesday and Thursday by the weekday job, and on Sunday by the weekly check of the whole app: 5 items each time, one from each level N1 to N5. The right length is not enough: judge also whether each is too easy for its level (tools/WEEKDAY.md, day B). Take them from `python3 tools/level_check.py` (it lists every item still outside), the furthest from its length first; when a level has none left, take one more from the level with the most. No other job changes older items.
 - Keep the id, the place, the title and the subject. Write the passage up to the real length, add the conditions or the turn in thought that make it hard, renew the questions and explanations to fit, and put it through the level check above. Solve it again without the key.
 - 長文 does not exist in the exam at N2, N4 and N5. At N2 turn it into 主張理解 (t "主張理解": the writer's argument, last question on the main claim). At N4 and N5 shorten it to 内容理解.
 - Then run exam_words.py, raise the version, build and push. Report only the numbers: how many were improved at each level and how many are left.
