@@ -1235,15 +1235,17 @@ function startQuiz(code){
   if(!list.length)return;
   QZ={code,list,i:0,mock,title,lv:qlv,t0:Date.now(),all:code.startsWith('all-')};if(QZ.all)S.view[S.sec]='quiz';render();scrollTo(0,0)}
 
+/* how many questions there are and how many one round asks; a type with none at this level has no button */
+const mmD=n=>String(n).replace(/\d/g,d=>'၀၁၂၃၄၅၆၇၈၉'[d]),ofN=(t,n)=>t<=n?mmD(t)+' ပုဒ်':mmD(t)+' ပုဒ်ထဲက '+mmD(n);
 function kanHome(p,du,nw,wr,btn){const n=t=>kids(t).length;
   return `<div class="qz"><div class="qstat"><div class="due"><b>${du}</b>ယနေ့ ပြန်လေ့ကျင့်ရန်</div><div><b>${nw}</b>မလေ့ကျင့်ရသေးတာ</div></div>
   <button class="mock" data-q="k-mock" style="background:linear-gradient(120deg,var(--kan),var(--ind))"><b>${S.klv} 漢字テスト</b><span>熟語の読み 8 · 漢字表記 6 · 読み方 3 · 意味 3 = ၂၀ ပုဒ်<br>${S.klv} ကန်ဂျီ ${KD[S.klv].length} လုံးထဲက · A/B/C အဆင့်နဲ့ ရလဒ်ပြ</span></button>
   <div class="qgrid">
-    ${btn('k-kword','問題1 熟語の読み','ကန်ဂျီစကားလုံး ဖတ်သံ · ၁၀ ပုဒ်','',!n('kword'))}
-    ${btn('k-khyo','問題2 漢字表記','□ ထဲ ကန်ဂျီ ရွေး · ၁၀ ပုဒ်','',!n('khyo'))}
-    ${btn('k-kyomi','問題3 漢字の読み方','音・訓 ဖတ်သံ · ၁၀ ပုဒ်')}
-    ${btn('k-kimi','問題4 漢字の意味','မြန်မာ အဓိပ္ပါယ် · ၁၀ ပုဒ်','alt')}
-    ${btn('k-nan','難しい読み方','ဖတ်ရခက်တဲ့ စကားလုံး ဖတ်သံ · ၁၀ ပုဒ်','wide',VD[S.klv].nan.filter(okY).length<4)}
+    ${n('kword')?btn('k-kword','問題1 熟語の読み','ကန်ဂျီစကားလုံး ဖတ်သံ · '+ofN(n('kword'),10)):''}
+    ${n('khyo')?btn('k-khyo','問題2 漢字表記','□ ထဲ ကန်ဂျီ ရွေး · '+ofN(n('khyo'),10)):''}
+    ${btn('k-kyomi','問題3 漢字の読み方','音・訓 ဖတ်သံ · '+ofN(n('kyomi'),10))}
+    ${btn('k-kimi','問題4 漢字の意味','မြန်မာ အဓိပ္ပါယ် · '+ofN(n('kimi'),10),'alt')}
+    ${(c=>c<4?'':btn('k-nan','難しい読み方','ဖတ်ရခက်တဲ့ စကားလုံး ဖတ်သံ · '+ofN(c,10),'wide'))(VD[S.klv].nan.filter(okY).length)}
     ${btn('k-due','ပြန်လေ့ကျင့်ရန်',du?`ယနေ့ ${Math.min(du,20)} ပုဒ်`:'ယနေ့ မရှိသေး','alt wide',!du)}</div>
   ${wr.length?`<h3 class="qh3">မကြာခဏ မှားတာတွေ</h3><div class="grp open rl"><div class="items">${wr.map(o=>row(o,0,`<span class="mk n">✗${M.wrong[o.id]}</span>`)).join('')}</div></div>`:''}
   <p class="note">漢字表記 — ဖတ်သံတူ ကန်ဂျီ (ဥပမာ 確認・確任) တွေကို မှားအဖြေအဖြစ် ထည့်ထားလို့ တကယ့် JLPT ပုံစံနဲ့ တူပါတယ်။ ကန်ဂျီတစ်လုံးကို ဖွင့်ရင် ဖတ်သံတူ ကန်ဂျီတွေကိုပါ တွဲပြပါတယ်။</p></div>`}
@@ -1254,20 +1256,21 @@ function quizHome(){
   let body;
   if(S.sec==='kan')return kanHome(p,du,nw,wr,btn);
   const lvv=S.vlv,AU=V.auth,L=t=>TL(t,lvv),hasH=(AU.hyouki||[]).length,hasG=(AU.gokei||[]).length;
-  if(isV)body=`<div class="qgrid">
-    ${btn('v-yomi',L('yomi'),'ကန်ဂျီ ဖတ်သံ · ၁၀ ပုဒ်')}
-    ${hasH?btn('v-hyo',L('hyo'),'ဟိရဂနာ → ကန်ဂျီ · '+hasH+' ပုဒ်ထဲက ၁၀'):''}
-    ${hasG?btn('v-gok',L('gok'),'ရှေ့ဆက်・နောက်ဆက် · '+hasG+' ပုဒ်ထဲက ၁၀'):''}
-    ${btn('v-bun',L('bun'),'စာကြောင်းထဲ ကွက်လပ် · '+(AU.bunmyaku.length?(lvv==='N5'?'၁၀ ပုဒ်':AU.bunmyaku.length+' ပုဒ်ထဲက ၁၀'):'ဥပမာစာကြောင်းကနေ ၁၀'))}
-    ${btn('v-iikae',L('iikae'),'အဓိပ္ပါယ်တူ ရွေး · ၁၀ ပုဒ်')}
-    ${btn('v-yoho',L('yoho'),AU.yoho.length?'မှန်တဲ့ သုံးပုံ ရွေး · '+Math.min(6,AU.yoho.length)+' ပုဒ်':'မရှိသေး','',!AU.yoho.length)}
-    ${btn('v-kon','混同語','မှားတတ်တဲ့ အုပ်စု ခွဲခြား · ၁၀','alt',!CAND.kon().length)}
-    ${btn('v-doon','同音異義語','ဖတ်သံတူ ကန်ဂျီ ခွဲ · ၁၀','alt',!CAND.doon().length)}
-    ${btn('v-imi','意味','မြန်မာ အဓိပ္ပါယ် ရွေး · ၁၀','alt')}
-    ${btn('v-due','ပြန်လေ့ကျင့်ရန်',du?`ယနေ့ ${Math.min(du,20)} ပုဒ်`:'ယနေ့ မရှိသေး','alt',!du)}</div>`;
+  if(isV){const c=t=>CAND[t]().length,a=t=>(AU[t]||[]).length,bn=a('bunmyaku'),W=[
+    ['v-yomi',L('yomi'),'ကန်ဂျီ ဖတ်သံ',a('yomi')+c('yomi')],
+    ['v-hyo',L('hyo'),'ဟိရဂနာ → ကန်ဂျီ',hasH],
+    ['v-gok',L('gok'),'ရှေ့ဆက်・နောက်ဆက်',hasG],
+    ['v-bun',L('bun'),'စာကြောင်းထဲ ကွက်လပ်',lvv==='N5'||bn<10?bn+c('bunx'):bn],
+    ['v-iikae',L('iikae'),'အဓိပ္ပါယ်တူ ရွေး',a('iikae')+c('iikae')],
+    ['v-yoho',L('yoho'),'မှန်တဲ့ သုံးပုံ ရွေး',a('yoho'),6],
+    ['v-kon','混同語','မှားတတ်တဲ့ အုပ်စု ခွဲခြား',c('kon'),10,'alt'],
+    ['v-doon','同音異義語','ဖတ်သံတူ ကန်ဂျီ ခွဲ',c('doon'),10,'alt'],
+    ['v-imi','意味','မြန်မာ အဓိပ္ပါယ် ရွေး',c('imi'),10,'alt']].filter(x=>x[3]);
+    body=`<div class="qgrid">${W.map(x=>btn(x[0],x[1],x[2]+' · '+ofN(x[3],x[4]||10),x[5])).join('')}
+    ${btn('v-due','ပြန်လေ့ကျင့်ရန်',du?`ယနေ့ ${Math.min(du,20)} ပုဒ်`:'ယနေ့ မရှိသေး','alt'+(W.length%2?'':' wide'),!du)}</div>`}
   else body=`<div class="qgrid">
-    ${btn('g-fill',TL('fill',S.lv),S.lv+' · ကွက်လပ်ဖြည့် · ၁၀ ပုဒ်')}
-    ${btn('g-star',TL('star',S.lv)+' ★',S.lv+' · စာကြောင်းစီ · ၅ ပုဒ်')}
+    ${btn('g-fill',TL('fill',S.lv),S.lv+' · ကွက်လပ်ဖြည့် · '+ofN(gramIds('fill',S.lv).reduce((s,i)=>s+Q.byF[i].length,0),10))}
+    ${btn('g-star',TL('star',S.lv)+' ★',S.lv+' · စာကြောင်းစီ · '+ofN(gramIds('star',S.lv).reduce((s,i)=>s+Q.byS[i].length,0),5))}
     ${btn('g-due','ပြန်လေ့ကျင့်ရန်',du?`ယနေ့ ${Math.min(du,20)} ပုဒ်`:'ယနေ့ မရှိသေး','alt wide',!du)}</div>
     <h3 class="qh3">${TL('psg',S.lv)} — စာပိုဒ်</h3>
     <div class="psl">${VD.N1.auth.passages.map((P,i)=>P.lv!==S.lv?'':`<button data-q="p-${i}"><span class="lvtag">${P.lv}</span><b>${esc(P.title)}</b><span style="color:var(--mut);font-size:13px">ကွက်လပ် ၅</span></button>`).join('')}</div>`;
@@ -1859,7 +1862,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='231';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='232';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
