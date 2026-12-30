@@ -810,7 +810,7 @@ function drawD0(){
   const top=`<div class="shd"><button id="bk" aria-label="နောက်သို့">←</button><div class="gt">${isV?`${o.vl} ${o.nan?'漢字':'語彙'} · ${esc(o.tn)}`:`${o.lv} · ${esc(o.g.name)}`}</div><button id="pv" aria-label="ယခင်" ${i<=0?'disabled':''}>‹</button><button id="nx" aria-label="နောက်" ${i>=seq.length-1?'disabled':''}>›</button><button data-home="1" aria-label="ပင်မစာမျက်နှာ (Home) ကို သွားမယ်">✕</button></div>`;
   if(isV){
     const SM=new Set(SYN(o).map(x=>x.id));
-    const gr=o.grp.filter(g=>g.gid!=='same'&&!(g.gid==='topic'&&VD[o.vl].afx.has(g.nm))).sort((a,b)=>({affix:0,topic:1}[a.gid]??2)-({affix:0,topic:1}[b.gid]??2)).map(g=>`<div class="sec${g.gid==='affix'||VD[o.vl].afx.has(g.nm)?' nofu':''}"><h3>${GN[g.gid]} · ${esc(g.nm)}</h3>${VD[o.vl].n[g.nm]?`<div class="my" style="font-size:13.5px">${esc(VD[o.vl].n[g.nm])}</div>`:''}<div class="chips">${(g.gid==='topic'?[...g.ids.filter(x=>x&&SM.has(x.id)),...g.ids.filter(x=>x&&!SM.has(x.id)&&x.pos===o.pos)]:g.ids.filter(Boolean)).map(x=>`<button class="chip${x.id===o.id?' me':''}${SM.has(x.id)&&g.gid==='topic'?' sm':''}" data-id="${x.id}">${SM.has(x.id)&&g.gid==='topic'?'≈ ':''}${esc(x.h)}${x.k&&g.ids.some(z=>z&&z!==x&&z.h===x.h)?`<small> ${esc(x.y)}</small>`:''}</button>`).join('')}</div>
+    const gr=o.grp.filter(g=>g.gid!=='same'&&!(g.gid==='topic'&&VD[o.vl].afx.has(g.nm))).sort((a,b)=>({affix:0,topic:1}[a.gid]??2)-({affix:0,topic:1}[b.gid]??2)).map(g=>`<div class="sec${g.gid==='affix'||VD[o.vl].afx.has(g.nm)?' nofu':''}"><h3>${/^ဖတ်ရခက်/.test(g.nm)?'ဖတ်ရခက်တဲ့ တခြားစကားလုံးများ':GN[g.gid]+' · '+esc(g.nm)}</h3>${VD[o.vl].n[g.nm]?`<div class="my" style="font-size:13.5px">${esc(VD[o.vl].n[g.nm])}</div>`:''}<div class="chips">${(g.gid==='topic'?[...g.ids.filter(x=>x&&SM.has(x.id)),...g.ids.filter(x=>x&&!SM.has(x.id)&&x.pos===o.pos)]:g.ids.filter(Boolean)).map(x=>`<button class="chip${x.id===o.id?' me':''}${SM.has(x.id)&&g.gid==='topic'?' sm':''}" data-id="${x.id}">${SM.has(x.id)&&g.gid==='topic'?'≈ ':''}${esc(x.h)}${x.k&&g.ids.some(z=>z&&z!==x&&z.h===x.h)?`<small> ${esc(x.y)}</small>`:''}</button>`).join('')}</div>
       <div style="margin-top:6px">${g.ids.filter(x=>x&&x.id!==o.id).map(x=>`<button class="rel chip0" data-id="${x.id}"><b>${esc(x.h)}${x.k?`<small>${esc(x.y)}</small>`:''}</b><span>${esc(x.m)}</span></button>`).join('')}</div></div>`).join('');
     sh.innerHTML=top+`<div class="dbody"><div class="vk">${o.k?`<div class="y">${esc(o.y)}</div>`:''}<div class="k" style="--n:${o.h.length}">${esc(o.h)}</div><small class="vno">${vno(o)}</small><span class="pos">${POS[o.pos]||''}</span> <button class="say" data-say="${esc(o.y||o.h)}" aria-label="အသံဖွင့်">🔊</button></div>
     ${sec('mean'+(/[～〜]/.test(o.h)?' nofu':''),'အဓိပ္ပါယ်',esc(o.m))}
@@ -1599,7 +1599,7 @@ addEventListener('pagehide',savePos);setInterval(savePos,4000);
 
 /* ---------- resume per group ---------- */
 function remapLS(RR,GR){const mp=v=>{if(typeof v!=='string')return v;const m=v.match(/^(V[2345]?)-(\d+)$/);const t=(m&&RR&&RR[m[1]]&&RR[m[1]][m[2]])||(GR||{})[v];return t===undefined?v:(t==='-'?null:t)};const walk=o=>{if(Array.isArray(o))return o.map(walk).filter(x=>x!==null);if(o&&typeof o==='object'){const n={};for(const k in o){const w=walk(o[k]);if(w!==null)n[k]=w}return n}return mp(o)};for(const lk of ['jlptg-pos','jlptg-gp','jlptg-lq'])try{const t=localStorage.getItem(lk);if(t)localStorage.setItem(lk,JSON.stringify(walk(JSON.parse(t))))}catch(e){}}
-let GP={};try{GP=JSON.parse(localStorage.getItem('jlptg-gp')||'{}')}catch(e){}
+let GP={};try{GP=JSON.parse((localStorage.getItem('jlptg-gp')||'{}').split('ဖတ်ရခက် ① ထူးခြားတဲ့ ဖတ်သံ (特別な読み・訓読み)').join('ဖတ်ရခက်တဲ့ စကားလုံး ① ထူးခြားတဲ့ ဖတ်သံ').split('ဖတ်ရခက် ② 音読み မှားတတ်တာ (音読み)').join('ဖတ်ရခက်တဲ့ စကားလုံး ② အသံဖတ် (音読み)'))}catch(e){}
 function gpKey(n){return S.sec+'|'+(S.sec==='voc'?S.vlv+S.vmode:S.sec==='kan'?S.klv:S.lv)+'|'+n}
 let gpT=0;function gpSet(id,n){if(!id||!BY[id])return;const k1=gpKey(n),k2=gpKey('*');if(GP[k1]===id&&GP[k2]===id)return;GP[k1]=id;GP[k2]=id;clearTimeout(gpT);gpT=setTimeout(()=>{try{localStorage.setItem('jlptg-gp',JSON.stringify(GP))}catch(e){}markResume()},300)}
 /* 漢字: the page last read is remembered for each level, with a button that goes back to it */
@@ -1878,7 +1878,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='237';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='238';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
