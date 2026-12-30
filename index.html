@@ -1132,6 +1132,9 @@ const B={
   hyo(it){const id=V.head[it.w]||null,m=it.s.match(/^(.*?)〔(.*?)〕(.*)$/);
     const sent=f=>`<div class="qs">${esc(m[1])}<span class="ul">${f?esc(it.o[0]):esc(m[2])}</span>${esc(m[3])}</div>`;
     return mkq({t:'hyo',id,body:sent(0),fillB:sent(1),opts:it.o.slice(),tr:it.my,note:esc(it.w)+(id?' = '+esc(BY[id].m):'')+(it.ex?'<br>'+esc(it.ex):'')})},
+  yomx(it){const id=V.head[it.w]||null,m=it.s.match(/^(.*?)〔(.*?)〕(.*)$/);/* a kanji reading asked inside a sentence */
+    const sent=`<div class="qs">${esc(m[1])}<span class="ul">${esc(m[2])}</span>${esc(m[3])}</div>`;
+    return mkq({t:'yomi',id,body:sent,fillB:sent,opts:it.o.slice(),tr:it.my,note:`${esc(m[2])}（${esc(it.o[0])}）`+(id?' = '+esc(BY[id].m):'')})},
   gok(it){const p=it.s.split('（　）');
     const sent=f=>`<div class="qs">${esc(p[0])}<span class="blank${f?' f':''}">${f?esc(it.o[0]):'\u3000'}</span>${esc(p[1]||'')}</div>`;
     return mkq({t:'gok',id:null,body:sent(0),fillB:sent(1),opts:it.o.slice(),note:'<b>'+esc(it.w)+'</b> — '+esc(it.ex||'')})},
@@ -1188,14 +1191,14 @@ function startQuiz(code){
     case 'k-nan':{qlv=S.klv;list=shuf(VD[S.klv].nan.filter(okY)).slice(0,10).map(o=>B.yomi(o.id));title='ဖတ်ရခက်တဲ့ ကန်ဂျီ · '+S.klv;break}
     case 'k-due':{qlv=S.klv;list=[...VD[S.klv].nan,...KD[S.klv]].filter(o=>o.bl!=='name'&&isDue(o.id)).slice(0,20).map(o=>o.nan?(okY(o)?B.yomi(o.id):B.imi(o.id)):KCAND.kword(o)&&Math.random()<.5?B.kword(o.id):B.kimi(o.id));break}
     case 'k-mock':{mock=true;qlv=S.klv;title=S.klv+' 漢字テスト';list=[...pickIds(kids('kword'),8).map(B.kword),...pickIds(kids('khyo'),6).map(B.khyo),...pickIds(kids('kyomi'),3).map(B.kyomi),...pickIds(kids('kimi'),3).map(B.kimi)];break}
-    case 'v-yomi':list=voc('yomi',10);break;
+    case 'v-yomi':{const a=ap('yomi',5,B.yomx);list=shuf([...a,...voc('yomi',10-a.length)]);break}
     case 'v-iikae':{const a=ap('iikae',6,B.iix);list=shuf([...a,...voc('iikae',10-a.length)]);break}
     case 'v-hyo':list=ap('hyouki',10,B.hyo);break;
     case 'v-gok':list=ap('gokei',10,B.gok);break;
     case 'v-imi':list=voc('imi',10);break;
     case 'v-kon':list=voc('kon',10);break;
     case 'v-doon':list=voc('doon',10);break;
-    case 'v-bun':list=A.bunmyaku.length?authPick(A.bunmyaku,10).map(B.bun):voc('bunx',10);break;
+    case 'v-bun':{const a=ap('bunmyaku',qlv==='N5'?6:10,B.bun);list=shuf([...a,...voc('bunx',10-a.length)]);break}
     case 'v-yoho':list=authPick(A.yoho,6).map(B.yoho);break;
     case 'v-due':{const d=VL().filter(o=>!o.low&&!o.nan&&isDue(o.id)).slice(0,20);list=d.map(o=>okY(o)&&Math.random()<.5?B.yomi(o.id):B.imi(o.id));break}
     case 'g-fill':list=pickIds(gramIds('fill',S.lv),10).map(B.fill);break;
@@ -1210,7 +1213,7 @@ function startQuiz(code){
       else if(qlv==='N2')list=[...voc('yomi',5),...ap('hyouki',5,B.hyo),...ap('gokei',3,B.gok),...bun(7),...iik(5),...ap('yoho',5,B.yoho),...gram(12,5)];
       else if(qlv==='N3')list=[...voc('yomi',8),...ap('hyouki',6,B.hyo),...bun(11),...iik(5),...ap('yoho',5,B.yoho),...gram(13,5)];
       else if(qlv==='N4')list=[...voc('yomi',7),...ap('hyouki',5,B.hyo),...bun(8),...iik(4),...ap('yoho',4,B.yoho),...gram(13,4)];
-      else list=[...voc('yomi',7),...ap('hyouki',5,B.hyo),...bun(6),...iik(3),...gram(9,4)];
+      else list=[...ap('yomi',7,B.yomx),...ap('hyouki',5,B.hyo),...bun(6),...iik(3),...gram(9,4)];
       V=keep;title=qlv+' 模擬テスト';break}
     case 'all-due':{const T0=today(),due=Object.keys(M.srs).filter(id=>BY[id]&&M.srs[id].d<=T0).sort((a,b)=>M.srs[a].d<M.srs[b].d?-1:1).slice(0,30);
       list=shuf(due).map(id=>{const o=BY[id];try{if(o.sec==='gram')return Q.byF[id]?B.fill(id):null;if(o.sec==='kan')return KCAND.kword(o)&&Math.random()<.5?B.kword(id):B.kimi(id);return okY(o)&&Math.random()<.5?B.yomi(id):B.imi(id)}catch(e){return null}}).filter(Boolean);title='ယနေ့ 復習 (အားလုံး)';break}
@@ -1244,7 +1247,7 @@ function quizHome(){
     ${btn('v-yomi',L('yomi'),'ကန်ဂျီ ဖတ်သံ · ၁၀ ပုဒ်')}
     ${hasH?btn('v-hyo',L('hyo'),'ဟိရဂနာ → ကန်ဂျီ · '+hasH+' ပုဒ်ထဲက ၁၀'):''}
     ${hasG?btn('v-gok',L('gok'),'ရှေ့ဆက်・နောက်ဆက် · '+hasG+' ပုဒ်ထဲက ၁၀'):''}
-    ${btn('v-bun',L('bun'),'စာကြောင်းထဲ ကွက်လပ် · '+(AU.bunmyaku.length?AU.bunmyaku.length+' ပုဒ်ထဲက ၁၀':'ဥပမာစာကြောင်းကနေ ၁၀'))}
+    ${btn('v-bun',L('bun'),'စာကြောင်းထဲ ကွက်လပ် · '+(AU.bunmyaku.length?(lvv==='N5'?'၁၀ ပုဒ်':AU.bunmyaku.length+' ပုဒ်ထဲက ၁၀'):'ဥပမာစာကြောင်းကနေ ၁၀'))}
     ${btn('v-iikae',L('iikae'),'အဓိပ္ပါယ်တူ ရွေး · ၁၀ ပုဒ်')}
     ${btn('v-yoho',L('yoho'),AU.yoho.length?'မှန်တဲ့ သုံးပုံ ရွေး · '+Math.min(6,AU.yoho.length)+' ပုဒ်':'မရှိသေး','',!AU.yoho.length)}
     ${btn('v-kon','混同語','မှားတတ်တဲ့ အုပ်စု ခွဲခြား · ၁၀','alt',!CAND.kon().length)}
@@ -1809,7 +1812,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='225';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='226';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
