@@ -114,3 +114,4 @@ if __name__=='__main__':
     n=[(w,v) for w,v in m.items() if w not in skip and isk(w+'') or (w not in skip and len(w)>2)]
     print('not in the app and without a gloss (add to exam_gloss.json, or to exam_skip.txt if too easy or not a word):',len(n))
     for w,(y,l,t,c) in n: print(' ',l,w,y,'|',t,'|',c)
+    print('(before pushing: python3 tools/build.py, see tools/STANDARD.md)')

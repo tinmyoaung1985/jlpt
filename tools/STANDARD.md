@@ -1,3 +1,7 @@
+# Before every push: python3 tools/build.py
+
+After any change to a .json file, and after raising the version in its three places, run `python3 tools/build.py` as the last step and commit what it changes: the files in `exam/` and the line with HV and HH in index.html. This belongs to raising the version, so it is part of every job, also where the job says to change only certain files. exam.json stays the file to edit; the files in `exam/` are made from it and are never edited by hand. Thanks to this step people load about 0.1 MB after a new version, without it about 2.5 MB. After the push `python3 tools/build.py --check` must say "build up to date".
+
 # Question standard
 
 The model for every question in the app: new ones, and older ones when they are reviewed.
