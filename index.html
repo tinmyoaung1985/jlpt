@@ -39,7 +39,7 @@ ruby rt{font-size:.55em;font-weight:400}
 .fsa{text-align:center;font:500 15px/1.7 "Noto Sans JP","Noto Sans Myanmar",sans-serif;color:var(--ink);margin:-6px 0 10px}.fsa b{color:var(--acct);margin-inline-end:6px}.fsa em{font-style:normal;font-size:11px;font-weight:700;color:var(--mut);margin-inline-start:3px}.fsa i{font-style:normal;color:var(--mut);margin:0 4px}
 </style>
 <script>/* APPV: version. HV, HH: written by tools/build.py; the address of a data file carries its fingerprint, so it is loaded again only when it changed */
-const APPV='242',HV='242',HH={"data.json":"c8a329a0","quiz.json":"b6825171","furi.json":"b5099fc9","kanji.json":"3fae6cb4","mock.json":"fe0ac6d2","vocab.json":"51be2729","vocab_n2.json":"bce0cbc4","vocab_n3.json":"db7ac3dc","vocab_n4.json":"6ac19332","vocab_n5.json":"60a5de52","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"56e09cee"};
+const APPV='243',HV='243',HH={"data.json":"c8a329a0","quiz.json":"b6825171","furi.json":"b5099fc9","kanji.json":"3fae6cb4","mock.json":"fe0ac6d2","vocab.json":"51be2729","vocab_n2.json":"bce0cbc4","vocab_n3.json":"db7ac3dc","vocab_n4.json":"6ac19332","vocab_n5.json":"60a5de52","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"56e09cee"};
 const hu=f=>f+'?h='+(HV===APPV&&HH[f]||'v'+APPV);</script>
 <script>
 window.TPAL={
@@ -586,7 +586,10 @@ Promise.all(['data.json','quiz.json','vocab.json','vocab_n2.json','vocab_n3.json
     /* X.all keeps every entry at its own number; X.arr leaves out the hidden ones (affixes that are a grammar pattern or stand in a lower level) */
     X.all=X.arr;X.arr=X.all.filter(o=>!HD.has(o.i));X.afx=new Map(((X.g.find(g=>g[0]==='affix')||[])[2]||[]).map((t,i)=>[t[0],i<(X.npre||0)?0:1]))}
   KSRC=kj.src;KALT=kj.alt||{};kj.k.forEach(([k,kl,m,on,kun,st,fr,ex,vr,bl])=>{const o={sec:'kan',kl,id:'K-'+k,k,h:k,m,on,kun,st,fr,ex,vr:vr||[],bl:bl||''};
-    o.s=[k,m,...on,...kun,...ex.map(e=>e[0]+' '+e[1]+' '+e[2])].join(' ').toLowerCase();KD[kl].push(o);KC[k]=o;BY[o.id]=o});window.__kl=c=>KC[c]&&KC[c].kl;
+    o.s=[k,m,...on,...kun,...ex.map(e=>e[0]+' '+e[1]+' '+e[2])].join(' ').toLowerCase();KD[kl].push(o);KC[k]=o;BY[o.id]=o});/* N3 to N1: a word of the level's own list (or an easier one) stands without furigana in questions, even when its kanji is harder (祝う is an N3 word); in N5 and N4 such words keep it. Gives the places in t that such words cover */
+const WLs={};window.__wl=(t,l)=>{const P=new Set();if(l>3)return P;if(!WLs[l]){const m=WLs[l]=new Map();VA.forEach(o=>{if(+o.vl[1]<l||!/[一-鿿]/.test(o.k||''))return;const w=o.k.replace(/[~～〜（(].*$/,''),s=(w.match(/^.*[一-鿿々]/)||[''])[0],k=w.slice(s.length);if(s)(m.get(s)||m.set(s,[]).get(s)).push(k)})}
+ const M=WLs[l],K=c=>/[一-鿿々]/.test(c||'');for(let a=0;a<t.length;a++)for(let n=8;n;n--){const s=t.substr(a,n),L=s.length===n&&M.get(s);if(!L||K(t[a+n])||K(s[0])&&K(t[a-1]))continue;const x=t.slice(a+n);if(L.some(k=>!k||k==='な'||(k.length>1?x.startsWith(k.slice(0,-1)):/^[ぁ-ん]/.test(x)))){for(let i=a;i<a+n;i++)P.add(i);break}}return P};
+window.__kl=c=>KC[c]&&KC[c].kl;
   const KNUM='零一二三四五六七八九十百千万億兆',kn=o=>{const i=KNUM.indexOf(o.k);return i<0?99:i};/* number kanji first, in counting order */
   for(const l in KD)KD[l].sort((a,b)=>kn(a)-kn(b)||a.fr-b.fr);
   for(const l of LV){const a=VD[l].auth;if(a&&a.hyouki)a.hyouki=a.hyouki.filter(x=>okW(x.o[0],l))}
@@ -1677,7 +1680,7 @@ function segs0(t){const L=FD.L,F=FD.F,S=[],n=t.length;let i=0;
   const f=F[c];if(f)S.push([i,1,(isH(t[i+1]||'')&&!isK(t[i-1]||''))?f[1]:f[0],1]);i++}
  return S}
 /* a word can be split over several text nodes (highlighted parts), so its reading is looked up in the whole line */
-function rend(T,kp){const J=T.join(''),S=kp?segs(J).filter(s=>[...J.substr(s[0],s[1])].some(kp)):segs(J),F=FD.F;let b=0;return T.map(t=>{const e=b+t.length;let o='',p=b,ch=false;const put=(x,y,r,g)=>{o+=esc1(t.slice(p-b,x-b))+`<ruby class="${kp?'fl':'fu'+(g?' g':'')}">${esc1(t.slice(x-b,y-b))}<rt>${r}</rt></ruby>`;p=y;ch=true};
+function rend(T,kp,ql){const J=T.join(''),W=ql&&window.__wl?__wl(J,ql):null,S=kp?segs(J).filter(s=>[...J.substr(s[0],s[1])].some((c,i)=>kp(c)&&!(W&&W.has(s[0]+i)))):segs(J),F=FD.F;let b=0;return T.map(t=>{const e=b+t.length;let o='',p=b,ch=false;const put=(x,y,r,g)=>{o+=esc1(t.slice(p-b,x-b))+`<ruby class="${kp?'fl':'fu'+(g?' g':'')}">${esc1(t.slice(x-b,y-b))}<rt>${r}</rt></ruby>`;p=y;ch=true};
   for(const[x,l,r,g]of S){if(x+l<=b||x>=e)continue;if(x>=b&&x+l<=e){put(x,x+l,r,g);continue}
    const Y=share(T,x,l,r).find(y=>y[0]>=b&&y[0]<e);if(Y&&Y[2])put(Y[0],Y[0]+Y[1],Y[2],1)}
   o+=esc1(t.slice(p-b));b=e;return ch?o:null})}
@@ -1701,7 +1704,7 @@ async function lift(){const whole=(h,y,kp)=>{const m=(h.match(/[ぁ-ん]+$/)||['
  for(const root of R){if(!root.isConnected||root.dataset.fd)continue;root.dataset.fd=1;const l=+root.dataset.fl[1],kp=c=>/[一-鿿]/.test(c)&&!(+(window.__kl(c)||'N0')[1]>=l),G=[];let g=null,bk=null;const SK='ruby,rt,small,em,i,.my,[data-nl]';
   const tw=document.createTreeWalker(root,5,{acceptNode:n=>{if(n.nodeType===1){if(n!==root&&n.matches(SK)){g=null;return 2}if(n.tagName==='BR')g=null;return 3}return 1}});
   while(tw.nextNode()){const n=tw.currentNode,k=n.parentElement.closest(BLK);if(!g||k!==bk){g=[];G.push(g);bk=k}g.push(n)}
-  for(const q of G){if(!q.some(n=>[...n.nodeValue].some(kp)))continue;const w=q.length===1&&root.dataset.fh===q[0].nodeValue&&root.dataset.fy?whole(root.dataset.fh,root.dataset.fy,kp):'',H=w?[w]:rend(q.map(n=>n.nodeValue),kp);q.forEach((n,i)=>{if(H[i]){const sp=document.createElement('span');sp.innerHTML=H[i];n.replaceWith(sp)}})}}}
+  for(const q of G){if(!q.some(n=>[...n.nodeValue].some(kp)))continue;const w=l>3&&q.length===1&&root.dataset.fh===q[0].nodeValue&&root.dataset.fy?whole(root.dataset.fh,root.dataset.fy,kp):'',H=w?[w]:rend(q.map(n=>n.nodeValue),kp,l);q.forEach((n,i)=>{if(H[i]){const sp=document.createElement('span');sp.innerHTML=H[i];n.replaceWith(sp)}})}}}
 window.__lift=lift;lift();
 window.__furiP=()=>{if(on&&FD)document.querySelectorAll('#pbr.full .fseg.j').forEach(walk)};
 const roots=()=>[document.querySelector('main'),document.querySelector('.sheet'),document.getElementById('exm'),document.getElementById('mxm')].filter(Boolean);
