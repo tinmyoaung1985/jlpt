@@ -573,11 +573,11 @@ Promise.all(['data.json','quiz.json','vocab.json','vocab_n2.json','vocab_n3.json
     o.ms=strip((it.m||'').replace(/<br\s*\/?>/g,' ')).replace(/\s+/g,' ').trim();GA.push(o);BY[o.id]=o}));
   Q={byF:{},byS:{}};q.fill.forEach(x=>(Q.byF[x.id]=Q.byF[x.id]||[]).push(x));q.star.forEach(x=>(Q.byS[x.id]=Q.byS[x.id]||[]).push(x));
   VD={N1:v,N2:v2,N3:v3,N4:v4,N5:v5};
-  for(const [vl,X] of Object.entries(VD)){const pre={N1:'V-',N2:'V2-',N3:'V3-',N4:'V4-',N5:'V5-'}[vl];X.arr=[];X.head={};const HD=new Set(X.hide||[]);const LOW=new Set(X.low||[]);
+  for(const [vl,X] of Object.entries(VD)){const pre={N1:'V-',N2:'V2-',N3:'V3-',N4:'V4-',N5:'V5-'}[vl];X.arr=[];X.head={};const HD=new Set(X.hide||[]);const LOW=new Set(X.low||[]),SD=new Set(X.snd||[]);/* snd: the Burmese meaning is the sound of the word, so its meaning is not asked */
     const NO={};let nn=0;/* the hard-to-read kanji words live in the 漢字 section, not in the vocabulary topics */
     const isN=t=>/^ဖတ်ရခက်/.test(t[0]),NS=new Set(X.g[0][2].filter(isN).flatMap(t=>t[1]));X.nan=[];
     [...X.g[0][2].filter(t=>!isN(t)),...X.g[0][2].filter(isN)].forEach(t=>t[1].forEach(i=>{NO[i]=++nn}));
-    X.w.forEach((w,i)=>{const o={sec:'voc',vl,id:pre+i,i,no:NO[i]||i+1,k:w[0],y:w[1],h:w[0]||w[1],m:w[2],u:w[3],rel:w[4],pos:w[5],rd:X.rd[i]||[],grp:[],ex:w[6]||null,low:LOW.has(i),nan:NS.has(i)};
+    X.w.forEach((w,i)=>{const o={sec:'voc',vl,id:pre+i,i,no:NO[i]||i+1,k:w[0],y:w[1],h:w[0]||w[1],m:w[2],u:w[3],rel:w[4],pos:w[5],rd:X.rd[i]||[],grp:[],ex:w[6]||null,low:LOW.has(i),snd:SD.has(i),nan:NS.has(i)};
       o.s=[w[0],w[1],w[2],...w[4].flat()].join(' ').toLowerCase();X.arr.push(o);BY[o.id]=o;if(HD.has(i))return;VA.push(o);X.head[o.h]=o.id});
     X.g.forEach(([gid,gname,list])=>list.forEach(([nm,ids],gi)=>ids.forEach(i=>X.arr[i]&&X.arr[i].grp.push({gid,nm,ids:ids.map(j=>X.arr[j]),key:gid+gi}))));X.arr.forEach(o=>{const t=o.grp.find(g=>g.gid==='topic');o.tn=t?t.nm.replace(/\s*\(.*$/,''):''});X.g[0][2].filter(isN).forEach(t=>t[1].forEach(i=>X.nan.push(X.arr[i])));
     /* X.all keeps every entry at its own number; X.arr leaves out the hidden ones (affixes that are a grammar pattern or stand in a lower level) */
@@ -1094,10 +1094,13 @@ const fxNo=id=>{const [lv,no]=id.split('-'),s=new Set([id]);(FX[lv]||'').split('
 const synNo=o=>new Set([o.id,...SYN(o).map(x=>x.id),...REL(o).map(x=>x.id)]);
 /* true synonyms that can be the answer of a closest-meaning question: same part of speech, not from a higher level */
 const iiMates=o=>SYN(o).filter(x=>x.pos===o.pos&&x.vl>=o.vl);
+/* an English word in brackets in the meaning gives the answer away: left out of the options */
+const noEn=m=>m.replace(/\s*\([A-Za-zÀ-ÿ ,.\/-]+\)\s*/g,' ').trim()||m;
+const imiQ=id=>{const o=BY[id];return !o.snd?B.imi(id):okY(o)&&o.rd.length>2?B.yomi(id):CAND1(o)?B.bunx(id):null},CAND1=o=>o.ex&&(o.ex[0].match(/\{(.*?)\}/)||[])[1]===o.h;
 const B={
   yomi(id){const o=BY[id];return mkq({t:'yomi',id,body:`<div class="qs big"><span class="ul">${esc(o.k)}</span></div>`,opts:[o.y,...shuf(o.rd).slice(0,3)],note:`${esc(o.k)}（${esc(o.y)}）= ${esc(o.m)}`})},
-  imi(id){const o=BY[id],ex=new Set([id]);const d=samePos(o,ex).filter(x=>x.m!==o.m).slice(0,3);
-    return mkq({t:'imi',id,my:1,body:`<div class="qs big"><span class="kq0">${esc(o.h)}</span></div>`,fillB:`<div class="qs big">${esc(o.h)}${o.k?`<small class="jpf">${esc(o.y)}</small>`:''}</div>`,opts:[o.m,...d.map(x=>x.m)],om:[o.h,...d.map(x=>x.h)],note:''})},
+  imi(id){const o=BY[id],ex=new Set([id]);const d=[],sm=new Set([noEn(o.m)]);for(const x of samePos(o,ex)){if(d.length>2)break;const t=noEn(x.m);if(!sm.has(t)){sm.add(t);d.push(x)}}
+    return mkq({t:'imi',id,my:1,body:`<div class="qs big"><span class="kq0">${esc(o.h)}</span></div>`,fillB:`<div class="qs big">${esc(o.h)}${o.k?`<small class="jpf">${esc(o.y)}</small>`:''}</div>`,opts:[o.m,...d.map(x=>x.m)].map(noEn),om:[o.h,...d.map(x=>x.h)],note:''})},
   kon(id){const o=BY[id],g=o.grp.find(x=>x.gid==='confuse');let mates=g?g.ids.filter(x=>x&&x.id!==id&&x.h!==o.h):[];
     mates=shuf(mates).slice(0,3);const ex=new Set([id,...mates.map(x=>x.id)]);mates=[...mates,...samePos(o,ex)].slice(0,3);
     return mkq({t:'kon',id,body:`<div class="qs mym">${esc(o.m)}<small>${POS[o.pos]||''}</small></div>`,opts:[o.h,...mates.map(x=>x.h)],om:[o.m,...mates.map(x=>x.m)],note:''})},
@@ -1182,7 +1185,7 @@ const KCAND={kyomi:o=>o.on.length+o.kun.length>0,kimi:()=>true,kword:o=>o.ex.som
 const kids=t=>KD[S.klv].filter(o=>o.bl!=='name').filter(KCAND[t]).map(o=>o.id);
 const CAND={
   yomi:()=>vids(okY),
-  imi:()=>vids(()=>true),
+  imi:()=>vids(o=>!o.snd),
   kon:()=>vids(o=>o.grp.some(g=>g.gid==='confuse')),
   doon:()=>vids(o=>o.k&&okW(o.k,o.vl)&&o.grp.some(g=>g.gid==='sound'&&g.ids.filter(x=>x&&x.k&&x.k!==o.k).length>=1)),
   bunx:()=>vids(o=>o.ex&&(o.ex[0].match(/\{(.*?)\}/)||[])[1]===o.h),
@@ -1208,7 +1211,7 @@ function startQuiz(code){
     case 'v-doon':list=voc('doon',10);break;
     case 'v-bun':{const a=ap('bunmyaku',qlv==='N5'?6:10,B.bun);list=shuf([...a,...voc('bunx',10-a.length)]);break}
     case 'v-yoho':list=authPick(A.yoho,6).map(B.yoho);break;
-    case 'v-due':{const d=VL().filter(o=>!o.low&&!o.nan&&isDue(o.id)).slice(0,20);list=d.map(o=>okY(o)&&Math.random()<.5?B.yomi(o.id):B.imi(o.id));break}
+    case 'v-due':{const d=VL().filter(o=>!o.low&&!o.nan&&isDue(o.id)).slice(0,20);list=d.map(o=>okY(o)&&Math.random()<.5?B.yomi(o.id):imiQ(o.id)).filter(Boolean);break}
     case 'g-fill':list=pickIds(gramIds('fill',S.lv),10).map(B.fill);break;
     case 'g-star':list=pickIds(gramIds('star',S.lv),5).map(B.star);break;
     case 'g-due':list=GA.filter(o=>o.lv===S.lv&&isDue(o.id)&&Q.byF[o.id]).slice(0,20).map(o=>B.fill(o.id));break;
@@ -1224,9 +1227,9 @@ function startQuiz(code){
       else list=[...ap('yomi',7,B.yomx),...ap('hyouki',5,B.hyo),...bun(6),...iik(3),...gram(9,4)];
       V=keep;title=qlv+' 模擬テスト';break}
     case 'all-due':{const T0=today(),due=Object.keys(M.srs).filter(id=>BY[id]&&M.srs[id].d<=T0).sort((a,b)=>M.srs[a].d<M.srs[b].d?-1:1).slice(0,30);
-      list=shuf(due).map(id=>{const o=BY[id];try{if(o.sec==='gram')return Q.byF[id]?B.fill(id):null;if(o.sec==='kan')return KCAND.kword(o)&&Math.random()<.5?B.kword(id):B.kimi(id);return okY(o)&&Math.random()<.5?B.yomi(id):B.imi(id)}catch(e){return null}}).filter(Boolean);title='ယနေ့ 復習 (အားလုံး)';break}
+      list=shuf(due).map(id=>{const o=BY[id];try{if(o.sec==='gram')return Q.byF[id]?B.fill(id):null;if(o.sec==='kan')return KCAND.kword(o)&&Math.random()<.5?B.kword(id):B.kimi(id);return okY(o)&&Math.random()<.5?B.yomi(id):imiQ(id)}catch(e){return null}}).filter(Boolean);title='ယနေ့ 復習 (အားလုံး)';break}
     case 'all-wrong':{const ws=Object.keys(M.wrong).filter(id=>BY[id]).sort((a,b)=>M.wrong[b]-M.wrong[a]).slice(0,20);
-      list=shuf(ws).map(id=>{const o=BY[id];try{if(o.sec==='gram')return Q.byF[id]?B.fill(id):null;if(o.sec==='kan')return B.kimi(id);return B.imi(id)}catch(e){return null}}).filter(Boolean);title='မှားဖူးတာ ပြန်လေ့ကျင့်';break}
+      list=shuf(ws).map(id=>{const o=BY[id];try{if(o.sec==='gram')return Q.byF[id]?B.fill(id):null;if(o.sec==='kan')return B.kimi(id);return imiQ(id)}catch(e){return null}}).filter(Boolean);title='မှားဖူးတာ ပြန်လေ့ကျင့်';break}
     default:if(code.startsWith('p-')){const P=VD.N1.auth.passages[+code.slice(2)];list=B.psg(P);title=P.title}
   }
   if(!list.length)return;
@@ -1856,7 +1859,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='230';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='231';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
