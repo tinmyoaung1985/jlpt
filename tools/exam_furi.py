@@ -30,7 +30,7 @@ def spans(t,lv):
     for k,w,l,h,y,a,b in W.words(t):
         if k=='app':
             if W.LV.index(l)>n and not W.bad(h,lv): S.append((a,b,w))
-            elif W.LV.index(l)<=n: low.update(range(a,b))
+            elif W.LV.index(l)<=n and all(c in h for c in w if K.match(c)): low.update(range(a,b))
         elif W.G.get(w): S.append((a,b,w))
     c={i for a,b,_ in S for i in range(a,b)}
     S+=[(m.start(),m.end(),m[0]) for m in K.finditer(t) if m.start() not in c|low and KL.get(m[0],9)>n and m[0]!='々']

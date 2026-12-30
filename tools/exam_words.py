@@ -23,7 +23,13 @@ for l in LV:
         for a in dict.fromkeys([norm(h),re.sub('(な|する|と|に)$','',norm(h)) if len(norm(h))>2 else norm(h)]):
             H.setdefault(a,(l,h,w[1]))
         for a in dict.fromkeys([hira(norm(w[1])),re.sub('な$','',hira(norm(w[1])))]): Y[a].append((l,h,w[1]))
+# another way of writing a word the app has: linked to that word, not listed as missing from the vocabulary
+AL={"空しい": "むなしい", "仕掛け": "しかけ", "手持ちぶさた": "手持無沙汰な", "呼びかける": "呼び掛ける", "当てはまる": "あてはまる", "思いがけない": "思い掛けない", "勤勉": "勤勉な", "便せん": "便箋", "思いつく": "思い付く", "鳩": "ハト", "とりあえず": "取りあえず", "しっかりする": "しっかり", "うっかりする": "うっかり", "寝坊する": "寝坊", "わたす": "渡す", "たのむ": "頼む", "塩からい": "塩辛い", "さんせいする": "賛成", "出発する": "出発", "引っこす": "引っ越す", "引っこし": "引っ越し", "保存する": "保存", "はくしゅ": "拍手", "まん中": "真ん中", "あたたかい": "暖かい", "やわらかい": "柔らかい", "夕がた": "夕方", "先ぱい": "先輩", "意外に": "意外"}
+for a,b in AL.items():
+    if norm(b) in H: H[a]=H[norm(b)]
+    else: print('alias target not in the app:',b)
 T=fugashi.Tagger(); G=json.load(open(R+'tools/exam_gloss.json',encoding='utf8')) if os.path.exists(R+'tools/exam_gloss.json') else {}
+for a in AL: G.pop(a,None)
 SKIP={'助詞','助動詞','補助記号','記号','空白','接尾辞','接頭辞'}
 def words(text):
     """yield (kind, word, level, head, reading, start, end) in order of appearance"""
@@ -85,7 +91,7 @@ def fill(d):
                     if G[w]: out.append([w,G[w][0],G[w][1]])
                 else: miss.setdefault(w,(y,x['lv'],x['n'],s[:40]))
         # entries written by hand stay
-        old=[e for e in x.get("w",[]) if e[2] and e[0] not in G]
+        old=[e for e in x.get("w",[]) if e[2] and e[0] not in G and e[0] not in AL and not(norm(e[0]) in H and H[norm(e[0])][2]==e[1] and any(o[0]==H[norm(e[0])][1] for o in out))]
         for e in old:
             if any(o[1]==e[0] and not o[2] for o in out): continue
             k=next((i for i,o in enumerate(out) if o[0]==e[0]),None)

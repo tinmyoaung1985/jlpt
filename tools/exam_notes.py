@@ -20,7 +20,7 @@ def run():
             for k,w,l,h,y,a,b in W.words(t):
                 if h in seen: continue
                 r=y if k=='app' else W.G[w][0] if W.G.get(w) else ''
-                if M.get(h): seen.add(h); J.append([i,b,h,r or rd.get(h,''),M[h]])
+                if M.get(h): seen.add(h); o=w in W.AL and not w.endswith('する'); y0=r or rd.get(h,''); J.append([i,b,w if o else h,y0[:-1] if o and h[-1]=='な' and w[-1]!='な' else y0,M[h]])
                 elif h not in M and k=='app' and W.LV.index(l)>lv and not W.bad(h,x['lv']): miss.setdefault((x['lv'],h),t[:40])
         # words the tokenizer cuts differently (idioms): look for them as written
         for h,e in M.items():
