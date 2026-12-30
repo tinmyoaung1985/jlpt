@@ -333,7 +333,7 @@ button.rel b{min-width:6em;max-width:55%}
 .card .ans{border-top:1px solid var(--line);padding-top:12px}
 .card .ans .mean{font-size:17px;font-weight:700;margin-bottom:8px}
 .reveal{width:100%;min-height:52px;border:0;border-radius:14px;background:var(--hd);color:#fff;font-size:16px;margin-top:12px}
-.judge{display:flex;gap:8px;margin-top:12px}
+.flip{display:grid;perspective:1400px;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}.flip>.card{grid-area:1/1;min-width:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .55s cubic-bezier(.4,.1,.2,1)}.flip>.fb2{transform:rotateY(180deg)}.flip.on>.ff{transform:rotateY(-180deg)}.flip.on>.fb2{transform:rotateY(0)}.flip>.fb2 .ans{border-top:0;margin:auto 0;padding:12px 0;text-align:center}.flip .fk{font:700 22px/1.6 "Noto Sans JP",sans-serif;color:var(--mut)}.flip .fy{font:700 30px/1.6 "Noto Sans JP",sans-serif}.card .ans .mean{margin-top:8px}.flip .fex{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}.flip .fex .jp{font-size:16.5px}.flip .krd{grid-template-columns:auto auto!important;column-gap:12px}.flip .rel{text-align:start}.fhint{text-align:center;color:var(--mut);font-size:13px}.fafter[hidden]{display:none}.judge{display:flex;gap:8px;margin-top:12px}
 .judge button{flex:1;min-height:52px;border:0;border-radius:14px;font-size:15px;color:#fff}
 .judge .no{background:var(--acc)}.judge .yes{background:var(--ok)}
 .fcount{text-align:center;color:var(--mut);font-size:13px;margin-top:10px}
@@ -1021,16 +1021,22 @@ function renderFlash(){
   const sets=[['todo','မမှတ်မိသေးတာ'],['due','ယနေ့ ပြန်ရန်'],['all','အားလုံး'],['star','★']].map(([k,t])=>`<button data-fs="${k}" aria-pressed="${S.fset===k}">${t}</button>`).join('');
   if(fi>=fq.length){m.innerHTML=`<div class="fc"><div class="fset">${sets}</div><div class="empty">${fq.length?'ဒီအစုံ ပြီးသွားပါပြီ 🎉':'ဒီအစုံမှာ ကတ်မရှိပါ'}<br><button class="reveal" id="again" style="max-width:260px">ပြန်စမယ်</button></div></div>`;return}
   const o=BY[fq[fi]],isV=o.sec==='voc',isK=o.sec==='kan',c=isK?'var(--kan)':isV?'var(--red)':GC(o.g.color);
-  let front,back;
-  if(isK){front=`<span style="font-size:1.6em">${esc(o.k)}</span>`;back=`<div class="krd" style="justify-content:center">${o.on.length?`<b>${esc(o.on.join('・'))}</b><span>音</span>`:''}${o.kun.length?`<b>${esc(o.kun.join('・'))}</b><span>訓</span>`:''}</div><div class="mean">${esc(o.m)}</div>${o.ex.slice(0,3).map(e=>`<div class="rel"><b>${esc(e[0])}<small style="display:block;font-weight:400;font-size:.72em;color:var(--mut)">${esc(e[1])}</small></b><span>${esc(e[2])}</span></div>`).join('')}`}
-  else if(isV){front=esc(o.h);back=`${o.k?`<div class="jpf" style="font-size:20px;text-align:center">${esc(o.y)}</div>`:''}<div class="mean">${esc(o.m)}</div>${o.ex?`<div class="jp" style="font-size:16px">${exHL(o.ex[0])}</div><div class="my">${esc(o.ex[1])}</div>`:''}${o.rel.slice(0,2).map(r=>`<div class="rel"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join('')}`}
-  else{const d=document.createElement('div');d.innerHTML=o.e;const e=d.querySelector('.ex');front=o.p;back=`<div class="mean">${o.m}</div><div style="--c:${c}">${e?e.outerHTML:''}</div>`}
+  let front,back,sp;const sb=t=>`<button class="say" data-say="${esc(t)}" aria-label="အသံဖွင့်">🔊</button>`;
+  if(isK){sp=[...o.on,...o.kun].map(npr).join('、');front=`<span style="font-size:1.6em">${esc(o.k)}</span>`;back=`<div class="fk">${esc(o.k)} ${sb(sp)}</div><div class="krd" style="justify-content:center">${o.on.length?`<b>${esc(o.on.join('・'))}</b><span>音</span>`:''}${o.kun.length?`<b>${esc(o.kun.join('・'))}</b><span>訓</span>`:''}</div><div class="mean">${esc(o.m)}</div>${o.ex.slice(0,3).map(e=>`<div class="rel"><b>${esc(e[0])}<small style="display:block;font-weight:400;font-size:.72em;color:var(--mut)">${esc(e[1])}</small></b><span>${esc(e[2])}</span></div>`).join('')}`}
+  else if(isV){sp=o.y||o.h;front=esc(o.h);back=`${o.k?`<div class="fk">${esc(o.k)}</div>`:''}<div class="fy">${esc(o.y||o.h)} ${sb(sp)}</div><div class="mean">${esc(o.m)}</div>${o.ex?`<div class="fex"><div class="jp">${exHL(o.ex[0])} <button class="say sm" data-say="${esc(exSay(o))}" aria-label="အသံဖွင့်">🔊</button></div><div class="my">${esc(o.ex[1])}</div></div>`:''}`}
+  else{sp=gsay(o.p);const d=document.createElement('div');d.innerHTML=o.e;const e=d.querySelector('.ex');front=o.p;back=`<div class="fk">${o.p} ${sb(sp)}</div><div class="mean">${o.m}</div><div class="fex" style="--c:${c}">${e?e.outerHTML:''}</div>`}
+  const meta=`<div class="meta">${isK?`${o.kl} 漢字 · ${o.st} ချက်`:isV?`${o.vl} ${o.nan?'漢字':'語彙'} · ${esc(o.tn)} · ${POS[o.pos]||''}`:`${o.lv} #${o.no} · ${esc(o.g.name)}`}</div>`;
   m.innerHTML=`<div class="fc"><div class="fset">${sets}</div>
-  <div class="card" style="--c:${c}"><div class="meta">${isK?`${o.kl} 漢字 · ${o.st} ချက်`:isV?`${o.vl} ${o.nan?'漢字':'語彙'} · ${esc(o.tn)} · ${POS[o.pos]||''}`:`${o.lv} #${o.no} · ${esc(o.g.name)}`}</div>
-  <div class="big">${front}</div>${shown?`<div class="ans">${back}</div>`:''}</div>
-  ${shown?`<div class="judge"><button class="no" id="jn">မမှတ်မိသေး</button><button class="yes" id="jy">မှတ်မိတယ် ✓</button></div><button class="more" id="fdet" data-id="${o.id}">အသေးစိတ် ကြည့်မယ်</button>`:`<button class="reveal" id="rv">${isV||isK?'ဖတ်သံ・အဓိပ္ပါယ် ကြည့်မယ်':'အဓိပ္ပါယ် ကြည့်မယ်'}</button>`}
+  <div class="flip${shown?' on':''}" id="rv" role="button" tabindex="0" data-sp="${esc(sp)}" aria-label="ကတ်ကို လှန်မယ်" style="--c:${c}">
+   <div class="card ff" ${shown?'aria-hidden="true"':''}>${meta}<div class="big">${front}</div><div class="fhint">ထိပြီး လှန်ကြည့်ပါ</div></div>
+   <div class="card fb2" ${shown?'':'aria-hidden="true" inert'}>${meta}<div class="ans">${back}</div></div></div>
+  <div class="fafter"${shown?'':' hidden'}><div class="judge"><button class="no" id="jn">မမှတ်မိသေး</button><button class="yes" id="jy">မှတ်မိတယ် ✓</button></div><button class="more" id="fdet" data-id="${o.id}">အသေးစိတ် ကြည့်မယ်</button></div>
   <div class="fcount">${fi+1} / ${fq.length}</div></div>`;
 }
+/* a tap turns the card over, another tap turns it back; the first turn also says the word */
+function flipCard(){const f=$('rv');if(!f)return;const on=f.classList.toggle('on'),[a,b]=f.children,first=!shown;
+  a.setAttribute('aria-hidden',on);b.setAttribute('aria-hidden',!on);b.inert=!on;
+  if(first){shown=true;document.querySelector('.fafter').hidden=false;if('speechSynthesis' in window&&!P.on&&f.dataset.sp&&speechSynthesis.getVoices().some(v=>/^ja/i.test(v.lang)))say(f.dataset.sp)}}
 
 /* ---------- question builders ---------- */
 function pickIds(ids,n){const T=today();
@@ -1378,6 +1384,7 @@ document.addEventListener('click',e=>{
     let at=0;if(pl.dataset.play==='grp'){const g=pl.closest('.grp'),its=[...g.querySelectorAll('.it')].map(b=>b.dataset.id),sv=GP[gpKey(ghN(g))];const f=(sv&&its.includes(sv))?sv:its[0];at=f?Math.max(0,ids.indexOf(f)):0}
     else{const sv=GP[gpKey('*')];if(sv&&ids.includes(sv))at=ids.indexOf(sv)}
     P.start(ids,'အစအဆုံး',gn,at);return}
+  if(e.target.closest('.flip')&&!e.target.closest('button')){flipCard();return}
   const t=e.target.closest('button,.xr,.my');if(!t)return;
   const d=t.dataset;
   if(d.sec){if(S.sec!==d.sec){S.sec=d.sec;S.f='all';save();if($('sheet').classList.contains('on'))closeD();render();scrollTo(0,0)}return}
@@ -1405,7 +1412,6 @@ document.addEventListener('click',e=>{
     case 'lb':M.learned[cur.id]?delete M.learned[cur.id]:M.learned[cur.id]=1;save();drawD();header();break;
     case 'sb':M.star[cur.id]?delete M.star[cur.id]:M.star[cur.id]=1;save();drawD();break;
     case 'trb':S.hideTr=!S.hideTr;drawD();break;
-    case 'rv':shown=true;renderFlash();break;
     case 'jy':grade(fq[fi],true);M.learned[fq[fi]]=1;save();header();fi++;shown=false;renderFlash();break;
     case 'jn':grade(fq[fi],false);header();fq.push(fq[fi]);fi++;shown=false;renderFlash();break;
     case 'again':buildFq();renderFlash();break;
@@ -1554,9 +1560,9 @@ addEventListener('keydown',e=>{
     return}
   if(!fq_||e.repeat)return;
   if(v==='flash'){
-    if(sp){if(tap('#main #rv')||tap('#main #again')){eat();kSp=true}return}
-    if(k==='ArrowRight'&&tap('#main #jy')){eat();return}
-    if(k==='ArrowLeft'&&tap('#main #jn')){eat();return}}
+    if(sp||k==='Enter'&&tg&&tg.id==='rv'){if(tap('#main #rv')||tap('#main #again')){eat();kSp=true}return}
+    if(k==='ArrowRight'&&shown&&tap('#main #jy')){eat();return}
+    if(k==='ArrowLeft'&&shown&&tap('#main #jn')){eat();return}}
   else{
     if(/^[1-4]$/.test(k)){const b=document.querySelectorAll('#main [data-opt]')[+k-1];if(b){eat();b.click()}return}
     if((sp||k==='Enter'||k==='ArrowRight')&&tap('#main #qnext')){eat();kSp=sp}}
@@ -1874,7 +1880,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='233';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='234';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
