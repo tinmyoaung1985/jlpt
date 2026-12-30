@@ -585,6 +585,7 @@ Promise.all(['data.json','quiz.json','vocab.json','vocab_n2.json','vocab_n3.json
     o.s=[k,m,...on,...kun,...ex.map(e=>e[0]+' '+e[1]+' '+e[2])].join(' ').toLowerCase();KD[kl].push(o);KC[k]=o;BY[o.id]=o});
   const KNUM='零一二三四五六七八九十百千万億兆',kn=o=>{const i=KNUM.indexOf(o.k);return i<0?99:i};/* number kanji first, in counting order */
   for(const l in KD)KD[l].sort((a,b)=>kn(a)-kn(b)||a.fr-b.fr);
+  for(const l of LV){const a=VD[l].auth;if(a&&a.hyouki)a.hyouki=a.hyouki.filter(x=>okW(x.o[0],l))}
   V=VD[S.vlv]||VD.N1;
   if(!M.n1o){const mg=VD.N1.mig||{};for(const o of [M.srs,M.wrong,M.learned,M.star]){const n={};for(const k of Object.keys(o)){let t=k;if(/^V-\d+$/.test(k)){const j=mg[k.slice(2)];t=j==null?null:(typeof j==='string'?j:'V-'+j)}if(t&&t!=='-'&&!(t in n))n[t]=o[k]}for(const k of Object.keys(o))delete o[k];Object.assign(o,n)}
     for(const lk of ['jlptg-pos','jlptg-gp'])try{const t=localStorage.getItem(lk);if(t&&/"V-\d/.test(t))localStorage.removeItem(lk)}catch(e){}M.n1o=1;M.dd1=1;M.dd2=1;M.dd3=1;M.dd4=1;M.dd5=1;M.dd6=1;M.dd7=1;M.dd8=1;save()}
@@ -1113,15 +1114,16 @@ const B={
     return mkq({t:'kyomi',id,body:`<div class="qs"><span class="kq">${esc(o.k)}</span></div>`,opts:[a,...d],note:`${esc(o.k)} — 音: ${esc(npl(o.on)||'—')} ／ 訓: ${esc(npl(o.kun)||'—')} · ${esc(o.m)}`})},
   kimi(id){const o=BY[id],d=[...new Set(shuf(KD[o.kl].filter(x=>x!==o)).map(x=>x.m))].filter(m=>m!==o.m).slice(0,3);
     return mkq({t:'kimi',id,my:1,body:`<div class="qs"><span class="kq">${esc(o.k)}</span></div>`,opts:[o.m,...d],note:`${esc(npl(o.on))} ${esc(npl(o.kun))}`})},
-  kword(id){const o=BY[id],c=shuf(o.ex.filter(e=>/^[ぁ-ゖー]+$/.test(e[1])&&e[0].length>1))[0]||shuf(o.ex.filter(e=>/^[ぁ-ゖー]+$/.test(e[1])))[0];
+  kword(id){const o=BY[id],E=o.ex.filter(e=>/^[ぁ-ゖー]+$/.test(e[1])&&okW(e[0],o.kl)),c=shuf(E.filter(e=>e[0].length>1))[0]||shuf(E)[0];
     const w=c[3]&&BY[c[3]],seen=new Set([c[1]]),d=[];const add=r=>{if(r&&!seen.has(r)&&d.length<3){seen.add(r);d.push(r)}};
     if(w&&w.rd)shuf(w.rd).forEach(add);
     const hk=s=>s.replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96));
     for(const on of o.on){const h=on.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));if(c[1].includes(h))for(const x of shuf(KD[o.kl]).slice(0,40))for(const r of x.on){const rh=r.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));if(rh!==h)add(c[1].replace(h,rh))}}
     for(const v of kanaMut(c[1]))add(v);
+    if(d.length<3)shuf(KD[o.kl].flatMap(x=>x.ex)).filter(e=>/^[ぁ-ゖー]+$/.test(e[1])&&e[0]!==c[0]&&e[1].slice(-1)===c[1].slice(-1)&&Math.abs(e[1].length-c[1].length)<=1).forEach(e=>add(e[1]));if(d.length<3)shuf(KD[o.kl].flatMap(x=>x.ex)).filter(e=>/^[ぁ-ゖー]+$/.test(e[1])&&e[0]!==c[0]&&Math.abs(e[1].length-c[1].length)<=1).forEach(e=>add(e[1]));
     return mkq({t:'kword',id,body:`<div class="qs big"><span class="ul">${esc(c[0])}</span></div>`,opts:[c[1],...d],note:`${esc(c[0])}（${esc(c[1])}）= ${esc(c[2])}`})},
-  khyo(id){const o=BY[id],kc=w=>(w.match(/[一-鿿]/g)||[]).length,c=shuf(o.ex.filter(e=>kc(e[0])>1))[0]||shuf(o.ex.filter(e=>e[0].length>1))[0]||o.ex[0],bad=new Set(KALT[c[0].replace(o.k,'□')]||'');
-    const cand=[...new Set(o.on.flatMap(r=>Object.values(KC).filter(x=>x!==o&&x.on.includes(r))))].filter(x=>!bad.has(x.k));
+  khyo(id){const o=BY[id],kc=w=>(w.match(/[一-鿿]/g)||[]).length,E=o.ex.filter(e=>okW(e[0],o.kl)),c=shuf(E.filter(e=>kc(e[0])>1))[0]||shuf(E.filter(e=>e[0].length>1))[0]||E[0]||o.ex[0],bad=new Set(KALT[c[0].replace(o.k,'□')]||'');
+    const cand=[...new Set(o.on.flatMap(r=>Object.values(KC).filter(x=>x!==o&&x.kl[1]>=o.kl[1]&&x.on.includes(r))))].filter(x=>!bad.has(x.k));
     const d=[...shuf(cand.filter(x=>x.kl===o.kl)),...shuf(cand)].filter((x,j,a)=>a.indexOf(x)===j).slice(0,3);
     if(d.length<3)d.push(...shuf(KD[o.kl].filter(x=>x!==o&&!d.includes(x)&&!bad.has(x.k)&&Math.abs(x.st-o.st)<=3)).slice(0,3-d.length));
     if(d.length<3)d.push(...shuf(Object.values(KC).filter(x=>x!==o&&!d.includes(x)&&!bad.has(x.k)&&x.bl!=='name')).slice(0,3-d.length));
@@ -1158,18 +1160,20 @@ const B={
 };
 const vids=f=>VL().filter(o=>!o.low).filter(f).map(o=>o.id);
 const rdH=(o,a)=>a.map(r=>o.vr.length&&!o.vr.includes(r)?`<i style="font-style:normal;opacity:.45;font-weight:400">${esc(r)}</i>`:esc(r)).join('・');
+/* a kanji question may only use kanji of its own level or below, also when the word itself stands in the vocabulary of that level (鍵, 封筒 in N5) */
+const okW=(w,l)=>[...String(w||'')].every(c=>!/[一-鿿]/.test(c)||(KC[c]?KC[c].kl[1]>=l[1]:l==='N1')),okY=o=>o.rd.length>=3&&okW(o.k,o.vl);
 function kanaMut(r){const out=new Set(),D='かがきぎくぐけげこごさざしじすずせぜそぞただちぢつづてでとどはばひびふぶへべほぼ',P='はぱひぴふぷへぺほぽ';
   for(let i=0;i<r.length;i++){const c=r[i],j=D.indexOf(c);if(j>=0)out.add(r.slice(0,i)+D[j%2?j-1:j+1]+r.slice(i+1));const p=P.indexOf(c);if(p>=0)out.add(r.slice(0,i)+P[p%2?p-1:p+1]+r.slice(i+1))}
   out.add(r.replace(/([おこそとのほもよろごぞどぼぽょ])う/,'$1'));out.add(r.replace(/([おこそとのほもよろごぞどぼぽょ])(?!う)/,'$1う'));
   out.add(r.replace(/っ/,''));out.add(r.replace(/^(.)([かきくけこさしすせそたちつてとぱぴぷぺぽ])/,'$1っ$2'));out.add(r.replace(/ん/,''));
   out.delete(r);return shuf([...out].filter(x=>x.length>1))}
-const KCAND={kyomi:o=>o.on.length+o.kun.length>0,kimi:()=>true,kword:o=>o.ex.some(e=>/^[ぁ-ゖー]+$/.test(e[1])),khyo:o=>o.ex.some(e=>e[0].length>1)&&o.on.length};
+const KCAND={kyomi:o=>o.on.length+o.kun.length>0,kimi:()=>true,kword:o=>o.ex.some(e=>/^[ぁ-ゖー]+$/.test(e[1])&&okW(e[0],o.kl)),khyo:o=>o.ex.some(e=>e[0].length>1&&okW(e[0],o.kl))&&o.on.length};
 const kids=t=>KD[S.klv].filter(o=>o.bl!=='name').filter(KCAND[t]).map(o=>o.id);
 const CAND={
-  yomi:()=>vids(o=>o.rd.length>=3),
+  yomi:()=>vids(okY),
   imi:()=>vids(()=>true),
   kon:()=>vids(o=>o.grp.some(g=>g.gid==='confuse')),
-  doon:()=>vids(o=>o.k&&o.grp.some(g=>g.gid==='sound'&&g.ids.filter(x=>x&&x.k&&x.k!==o.k).length>=1)),
+  doon:()=>vids(o=>o.k&&okW(o.k,o.vl)&&o.grp.some(g=>g.gid==='sound'&&g.ids.filter(x=>x&&x.k&&x.k!==o.k).length>=1)),
   bunx:()=>vids(o=>o.ex&&(o.ex[0].match(/\{(.*?)\}/)||[])[1]===o.h),
   iikae:()=>vids(o=>iiMates(o).length>0),
 };
@@ -1181,8 +1185,8 @@ function startQuiz(code){
   const voc=(t,n)=>pickIds(CAND[t](),n).map(id=>B[t](id));
   switch(code){
     case 'k-kword':case 'k-khyo':case 'k-kyomi':case 'k-kimi':{const t=code.slice(2);list=pickIds(kids(t),10).map(id=>B[t](id));qlv=S.klv;break}
-    case 'k-nan':{qlv=S.klv;list=shuf(VD[S.klv].nan.filter(o=>o.rd.length>=3)).slice(0,10).map(o=>B.yomi(o.id));title='ဖတ်ရခက်တဲ့ ကန်ဂျီ · '+S.klv;break}
-    case 'k-due':{qlv=S.klv;list=[...VD[S.klv].nan,...KD[S.klv]].filter(o=>o.bl!=='name'&&isDue(o.id)).slice(0,20).map(o=>o.nan?(o.rd.length>=3?B.yomi(o.id):B.imi(o.id)):KCAND.kword(o)&&Math.random()<.5?B.kword(o.id):B.kimi(o.id));break}
+    case 'k-nan':{qlv=S.klv;list=shuf(VD[S.klv].nan.filter(okY)).slice(0,10).map(o=>B.yomi(o.id));title='ဖတ်ရခက်တဲ့ ကန်ဂျီ · '+S.klv;break}
+    case 'k-due':{qlv=S.klv;list=[...VD[S.klv].nan,...KD[S.klv]].filter(o=>o.bl!=='name'&&isDue(o.id)).slice(0,20).map(o=>o.nan?(okY(o)?B.yomi(o.id):B.imi(o.id)):KCAND.kword(o)&&Math.random()<.5?B.kword(o.id):B.kimi(o.id));break}
     case 'k-mock':{mock=true;qlv=S.klv;title=S.klv+' 漢字テスト';list=[...pickIds(kids('kword'),8).map(B.kword),...pickIds(kids('khyo'),6).map(B.khyo),...pickIds(kids('kyomi'),3).map(B.kyomi),...pickIds(kids('kimi'),3).map(B.kimi)];break}
     case 'v-yomi':list=voc('yomi',10);break;
     case 'v-iikae':{const a=ap('iikae',6,B.iix);list=shuf([...a,...voc('iikae',10-a.length)]);break}
@@ -1193,7 +1197,7 @@ function startQuiz(code){
     case 'v-doon':list=voc('doon',10);break;
     case 'v-bun':list=A.bunmyaku.length?authPick(A.bunmyaku,10).map(B.bun):voc('bunx',10);break;
     case 'v-yoho':list=authPick(A.yoho,6).map(B.yoho);break;
-    case 'v-due':{const d=VL().filter(o=>!o.low&&!o.nan&&isDue(o.id)).slice(0,20);list=d.map(o=>o.rd.length>=3&&Math.random()<.5?B.yomi(o.id):B.imi(o.id));break}
+    case 'v-due':{const d=VL().filter(o=>!o.low&&!o.nan&&isDue(o.id)).slice(0,20);list=d.map(o=>okY(o)&&Math.random()<.5?B.yomi(o.id):B.imi(o.id));break}
     case 'g-fill':list=pickIds(gramIds('fill',S.lv),10).map(B.fill);break;
     case 'g-star':list=pickIds(gramIds('star',S.lv),5).map(B.star);break;
     case 'g-due':list=GA.filter(o=>o.lv===S.lv&&isDue(o.id)&&Q.byF[o.id]).slice(0,20).map(o=>B.fill(o.id));break;
@@ -1209,7 +1213,7 @@ function startQuiz(code){
       else list=[...voc('yomi',7),...ap('hyouki',5,B.hyo),...bun(6),...iik(3),...gram(9,4)];
       V=keep;title=qlv+' 模擬テスト';break}
     case 'all-due':{const T0=today(),due=Object.keys(M.srs).filter(id=>BY[id]&&M.srs[id].d<=T0).sort((a,b)=>M.srs[a].d<M.srs[b].d?-1:1).slice(0,30);
-      list=shuf(due).map(id=>{const o=BY[id];try{if(o.sec==='gram')return Q.byF[id]?B.fill(id):null;if(o.sec==='kan')return KCAND.kword(o)&&Math.random()<.5?B.kword(id):B.kimi(id);return o.rd.length>=3&&Math.random()<.5?B.yomi(id):B.imi(id)}catch(e){return null}}).filter(Boolean);title='ယနေ့ 復習 (အားလုံး)';break}
+      list=shuf(due).map(id=>{const o=BY[id];try{if(o.sec==='gram')return Q.byF[id]?B.fill(id):null;if(o.sec==='kan')return KCAND.kword(o)&&Math.random()<.5?B.kword(id):B.kimi(id);return okY(o)&&Math.random()<.5?B.yomi(id):B.imi(id)}catch(e){return null}}).filter(Boolean);title='ယနေ့ 復習 (အားလုံး)';break}
     case 'all-wrong':{const ws=Object.keys(M.wrong).filter(id=>BY[id]).sort((a,b)=>M.wrong[b]-M.wrong[a]).slice(0,20);
       list=shuf(ws).map(id=>{const o=BY[id];try{if(o.sec==='gram')return Q.byF[id]?B.fill(id):null;if(o.sec==='kan')return B.kimi(id);return B.imi(id)}catch(e){return null}}).filter(Boolean);title='မှားဖူးတာ ပြန်လေ့ကျင့်';break}
     default:if(code.startsWith('p-')){const P=VD.N1.auth.passages[+code.slice(2)];list=B.psg(P);title=P.title}
@@ -1225,7 +1229,7 @@ function kanHome(p,du,nw,wr,btn){const n=t=>kids(t).length;
     ${btn('k-khyo','問題2 漢字表記','□ ထဲ ကန်ဂျီ ရွေး · ၁၀ ပုဒ်','',!n('khyo'))}
     ${btn('k-kyomi','問題3 漢字の読み方','音・訓 ဖတ်သံ · ၁၀ ပုဒ်')}
     ${btn('k-kimi','問題4 漢字の意味','မြန်မာ အဓိပ္ပါယ် · ၁၀ ပုဒ်','alt')}
-    ${btn('k-nan','難しい読み方','ဖတ်ရခက်တဲ့ စကားလုံး ဖတ်သံ · ၁၀ ပုဒ်','wide',VD[S.klv].nan.filter(o=>o.rd.length>=3).length<4)}
+    ${btn('k-nan','難しい読み方','ဖတ်ရခက်တဲ့ စကားလုံး ဖတ်သံ · ၁၀ ပုဒ်','wide',VD[S.klv].nan.filter(okY).length<4)}
     ${btn('k-due','ပြန်လေ့ကျင့်ရန်',du?`ယနေ့ ${Math.min(du,20)} ပုဒ်`:'ယနေ့ မရှိသေး','alt wide',!du)}</div>
   ${wr.length?`<h3 class="qh3">မကြာခဏ မှားတာတွေ</h3><div class="grp open rl"><div class="items">${wr.map(o=>row(o,0,`<span class="mk n">✗${M.wrong[o.id]}</span>`)).join('')}</div></div>`:''}
   <p class="note">漢字表記 — ဖတ်သံတူ ကန်ဂျီ (ဥပမာ 確認・確任) တွေကို မှားအဖြေအဖြစ် ထည့်ထားလို့ တကယ့် JLPT ပုံစံနဲ့ တူပါတယ်။ ကန်ဂျီတစ်လုံးကို ဖွင့်ရင် ဖတ်သံတူ ကန်ဂျီတွေကိုပါ တွဲပြပါတယ်။</p></div>`}
@@ -1797,7 +1801,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='212';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='213';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
