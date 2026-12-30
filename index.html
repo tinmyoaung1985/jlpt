@@ -39,7 +39,7 @@ ruby rt{font-size:.55em;font-weight:400}
 .fsa{text-align:center;font:500 15px/1.7 "Noto Sans JP","Noto Sans Myanmar",sans-serif;color:var(--ink);margin:-6px 0 10px}.fsa b{color:var(--acct);margin-inline-end:6px}.fsa em{font-style:normal;font-size:11px;font-weight:700;color:var(--mut);margin-inline-start:3px}.fsa i{font-style:normal;color:var(--mut);margin:0 4px}
 </style>
 <script>/* APPV: version. HV, HH: written by tools/build.py; the address of a data file carries its fingerprint, so it is loaded again only when it changed */
-const APPV='243',HV='243',HH={"data.json":"c8a329a0","quiz.json":"b6825171","furi.json":"b5099fc9","kanji.json":"3fae6cb4","mock.json":"fe0ac6d2","vocab.json":"51be2729","vocab_n2.json":"bce0cbc4","vocab_n3.json":"db7ac3dc","vocab_n4.json":"6ac19332","vocab_n5.json":"60a5de52","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"56e09cee"};
+const APPV='244',HV='244',HH={"data.json":"c8a329a0","quiz.json":"b6825171","furi.json":"b5099fc9","kanji.json":"3fae6cb4","mock.json":"fe0ac6d2","vocab.json":"fb8e63e6","vocab_n2.json":"bce0cbc4","vocab_n3.json":"578aa010","vocab_n4.json":"cf694fe8","vocab_n5.json":"3facfcd7","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"56e09cee"};
 const hu=f=>f+'?h='+(HV===APPV&&HH[f]||'v'+APPV);</script>
 <script>
 window.TPAL={
@@ -1080,7 +1080,7 @@ const TL=(t,lv)=>{const n=(NUM[lv]||NUM.N1)[t];return (['N3','N4','N5'].includes
 const KN={kword:1,khyo:2,kyomi:3,kimi:4};
 const T=new Proxy({},{get:(o,t)=>KN[t]?'問題'+KN[t]+' '+TN[t]:TL(t,QZ&&QZ.lv||(S.sec==='voc'?S.vlv:S.lv))});
 const samePos=(o,ex)=>{const sy=synNo(o),A=VD[o.vl].arr.filter(x=>!ex.has(x.id)&&!sy.has(x.id)&&x.h!==o.h);return [...shuf(A.filter(x=>x.pos===o.pos)),...shuf(A.filter(x=>x.pos!==o.pos))]};
-const meanOf=h=>{const id=V.head[h];return id?BY[id].m:''};
+const meanOf=h=>{const id=V.head[h];return id?BY[id].m:(V.all.find(o=>o.h===h)||{m:''}).m};
 const sayMsg=m=>{let d=document.getElementById('saymsg');if(!d){d=document.createElement('div');d.id='saymsg';d.style.cssText='position:fixed;left:12px;right:12px;bottom:84px;z-index:9999;background:#1d2030;color:#fff;border-radius:14px;padding:12px 14px;font:500 14px/1.6 "Noto Sans Myanmar",sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.3)';d.onclick=()=>d.remove();document.body.appendChild(d)}d.textContent=m;clearTimeout(d._t);d._t=setTimeout(()=>d.remove(),7000)};
 let jaV=null;const vOdd=v=>/Eddy|Flo\b|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|eloquence/i.test(v.name+' '+(v.voiceURI||''));const vLow=v=>/super-?compact/i.test(v.voiceURI||'');const vScore=v=>(vOdd(v)?-20:0)+(vLow(v)?-8:0)+(/Enhanced|Premium|拡張|高品質|Neural|Natural|Online|premium|enhanced/i.test(v.name+' '+(v.voiceURI||''))?10:0)+(/Kyoko|O-ren|Otoya|Hattori|Nanami|Google|Siri/i.test(v.name)?5:0)+(v.localService===false?1:0);
 /* '@sys': no voice is named, so the phone may use the one chosen in its own settings */
