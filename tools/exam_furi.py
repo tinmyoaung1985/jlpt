@@ -33,7 +33,7 @@ def spans(t,lv):
             elif W.LV.index(l)<=n and all(c in h for c in w if K.match(c)): low.update(range(a,b))
         elif W.G.get(w): S.append((a,b,w))
     c={i for a,b,_ in S for i in range(a,b)}
-    S+=[(m.start(),m.end(),m[0]) for m in K.finditer(t) if m.start() not in c|low and KL.get(m[0],9)>n and m[0]!='々']
+    S+=[(m.start(),m.end(),m[0]) for m in K.finditer(t) if m.start() not in c and KL.get(m[0],9)>n and m[0]!='々']
     return S
 def run(show=False):
     d=json.load(open(W.R+'exam.json',encoding='utf8')); R=[x for x in d if x.get('s')=='R']

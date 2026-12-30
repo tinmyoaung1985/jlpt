@@ -23,7 +23,7 @@ def run():
                 if h in seen: continue
                 r=y if k=='app' else W.G[w][0] if W.G.get(w) else ''
                 if not KJ.search(t[a:b]): continue          # written in kana: no note (owner's rule, 30 Dec 2026)
-                if M.get(h): seen.add(h); o=w in W.AL and not w.endswith('する'); y0=r or rd.get(h,''); J.append([i,b,w if o else h,y0[:-1] if o and h[-1]=='な' and w[-1]!='な' else y0,M[h]])
+                if M.get(h): seen.add(h); o=w in W.AL and not w.endswith('する') or h==w+'に'; y0=r or rd.get(h,''); J.append([i,b,w if o else h,y0[:-1] if o and h[-1]=='な' and w[-1]!='な' else y0,M[h]])
                 elif h not in M and k=='app' and W.LV.index(l)>lv and not W.bad(h,x['lv']): miss.setdefault((x['lv'],h),t[:40])
         # words the tokenizer cuts differently (idioms): look for them as written
         for h,e in M.items():
@@ -32,7 +32,7 @@ def run():
             if not KJ.search(s): continue
             for i,t in enumerate([x['n'],*W.texts(x)]):
                 a=t.find(s)
-                if a>=0 and not(len(s)==1 and re.match('[一-鿿]',t[a+1:a+2] or ' ')):
+                if a>=0 and not(len(s)==1 and KJ.search(t[max(0,a-1):a]+t[a+1:a+2])):
                     seen.add(h); J.append([i,a+len(s),h,rd.get(h,'') or (W.G.get(h) or [''])[0],e]); break
         # about four notes at most, as in the real exam (owner's rule, 30 Dec 2026): the passage itself before the
         # questions, then words with a kanji beyond the level, then the words furthest above the level
