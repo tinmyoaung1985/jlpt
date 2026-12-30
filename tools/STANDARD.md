@@ -52,7 +52,15 @@ Every new question or passage goes through this check after it is written. Only 
 2. Not above the level: the tested word, pattern or kanji is of that level, and everything needed to find the answer is of that level or easier.
 3. Not below the level: a learner who has only passed the level below must not be able to answer it. If the tested point is of a lower level, or the answer can be found by matching words, it is too easy: rewrite it.
 4. Beside the real thing: put the question next to the model of the same type and level (named above). It must be at least as hard in the thinking it asks for. For each wrong option name the reason a learner of that level would choose it; an option nobody would choose is replaced.
-5. A question that fails is rewritten once or twice, then dropped. Fewer good questions are better than the full number. If too few pass on a day, publish nothing that day and say so; the next run goes on with the same topic. The owner is content with every other day.
+5. A question that fails is rewritten once or twice, then dropped. Fewer good questions are better than the full number. If too few pass on a day, publish nothing that day and say so; the next run goes on with the same topic.
 
 ## Older questions
 When older questions are reviewed, bring those that fall short up to this standard: an option that drops out at a glance, a right answer that stands out, a clue beside the gap, a second possible answer, an unnatural sentence. Keep the tested point, the id and the place in the file; change the sentence, the options or the explanation. A question that already meets the standard stays as it is.
+
+### Older reading items: a few at a time (the owner's wish of 31 December 2026)
+Many older 読解 items are shorter or easier than the real exam. They are brought up to it little by little, one by one, never all at once.
+- Done by the weekly check of the whole app: about 5 items each Sunday, as part of the older questions. Take them from `python3 tools/level_check.py` (it lists every item still outside), in turn from N1, N2, N3, N4, N5, the furthest from its length first. No other job changes older items.
+- Keep the id, the place, the title and the subject. Write the passage up to the real length, add the conditions or the turn in thought that make it hard, renew the questions and explanations to fit, and put it through the level check above. Solve it again without the key.
+- 長文 does not exist in the exam at N2, N4 and N5. At N2 turn it into 主張理解 (t "主張理解": the writer's argument, last question on the main claim). At N4 and N5 shorten it to 内容理解.
+- Then run exam_words.py, raise the version, build and push. Report only the numbers: how many were improved at each level and how many are left.
+- In new items too, this list of types and lengths goes before what an older job text says: no new 長文 at N2, N4 or N5; the long passage at N2 is 主張理解.
