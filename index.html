@@ -39,7 +39,7 @@ ruby rt{font-size:.55em;font-weight:400}
 .fsa{text-align:center;font:500 15px/1.7 "Noto Sans JP","Noto Sans Myanmar",sans-serif;color:var(--ink);margin:-6px 0 10px}.fsa b{color:var(--acct);margin-inline-end:6px}.fsa em{font-style:normal;font-size:11px;font-weight:700;color:var(--mut);margin-inline-start:3px}.fsa i{font-style:normal;color:var(--mut);margin:0 4px}
 </style>
 <script>/* APPV: version. HV, HH: written by tools/build.py; the address of a data file carries its fingerprint, so it is loaded again only when it changed */
-const APPV='250',HV='250',HH={"data.json":"c8a329a0","quiz.json":"b6825171","furi.json":"d5b08679","kanji.json":"3fae6cb4","mock.json":"fe0ac6d2","vocab.json":"a3a77fe9","vocab_n2.json":"eba9e123","vocab_n3.json":"c2d06fee","vocab_n4.json":"c20edcf6","vocab_n5.json":"eff62d9c","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"56e09cee"};
+const APPV='251',HV='251',HH={"data.json":"c8a329a0","quiz.json":"b6825171","furi.json":"d5b08679","kanji.json":"3fae6cb4","mock.json":"fe0ac6d2","vocab.json":"a3a77fe9","vocab_n2.json":"eba9e123","vocab_n3.json":"c2d06fee","vocab_n4.json":"c20edcf6","vocab_n5.json":"eff62d9c","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"56e09cee"};
 const hu=f=>f+'?h='+(HV===APPV&&HH[f]||'v'+APPV);</script>
 <script>
 window.TPAL={
@@ -680,7 +680,7 @@ function header(){
     :`<div class="lv">${LV.map(l=>`<button data-vlv="${l}" aria-pressed="${S.vlv===l}">${l}<span>${VD[l].arr.length-VD[l].nan.length} 語</span></button>`).join('')}</div>`;
   const its=pool(S.sec),n=its.filter(o=>M.learned[o.id]).length,du=its.filter(o=>isDue(o.id)).length;
   $('pbar').style.width=(its.length?n/its.length*100:0)+'%';
-  $('ptxt').innerHTML=`<span>မှတ်မိပြီ <b>${n}</b>/${its.length}</span>`+(du?`<span class="duc" title="ယနေ့ ပြန်လေ့ကျင့်ရန်">ယနေ့ ${du}</span>`:'');
+  $('ptxt').innerHTML=`<span>မှတ်မိပြီ <b>${n}</b>/${its.length}</span>`+(du?`<button class="duc" data-duc="1" aria-label="ယနေ့ ပြန်လေ့ကျင့်ရန် ${du} ခု ကြည့်မယ်">ယနေ့ ${du} ›</button>`:'');
 }
 const stat=o=>`<span class="st">${M.learned[o.id]?'<span class="ok">✓</span>':''}${M.star[o.id]?'<span class="sr">★</span>':''}</span>`;
 function row(o,tag,extra='',n){
@@ -720,6 +720,9 @@ function grpHTML(key,name,color,items,total,note){
   return `<div class="grp${op?' open':''}${af?' nofu':''}" data-k="${key}"><div class="ghw"><button class="gh" data-n="${esc(name)}" style="--g:${color}">${(([s,t,u])=>`<span class="gs" aria-hidden="true">${esc(s)}</span><span class="gt2"><b>${esc(t)}</b>${u?`<small>${esc(u)}</small>`:''}</span>`)(ghead(name))}<em>${dn?`<u>${dn}</u>/`:''}${total.length}</em><span class="ar">›</span></button><button class="gp" data-play="grp" aria-label="ဒီအုပ်စု နားထောင်မယ်">▶</button><i class="gpg" style="width:${dn/total.length*100}%"></i></div><div class="gnav"><button data-gn="up"><i class="gu"></i>ချုံ့မယ်</button>${S.sec!=='gram'?hmB('class="ghm"'):''}<button data-gn="nx" aria-label="နောက်ခေါင်းစဉ်ကို ကျော်မယ်">နောက်တစ်ခု<i class="gd"></i></button></div><div class="items">${note?`<div class="gnote">${esc(note)}</div>`:''}${items.map(o=>row(o,0,'',total.indexOf(o)+1)).join('')}</div></div>`}
 function list(){
   const q=S.q[S.sec].trim().toLowerCase(),l=$('lst');
+  /* what is to be repeated today: one plain list, with the practice on top */
+  if(S.f==='due'&&!q){const A=pool(S.sec).filter(o=>isDue(o.id)),c={voc:'v',gram:'g',kan:'k'}[S.sec]+'-due';
+    l.innerHTML=A.length?`<div class="dub"><b>ယနေ့ ပြန်လေ့ကျင့်ရန် ${mmD(A.length)} ခု</b><small>အရင် ဖြေခဲ့ဖူးပြီး မမေ့အောင် ဒီနေ့ ပြန်ကြည့်သင့်တာတွေပါ။</small><button data-dq="${c}">လေ့ကျင့်မယ် ›</button></div><div class="grp open rl"><div class="items">${A.map((o,i)=>row(o,S.sec==='gram'?1:0,'',i+1)).join('')}</div></div>`:'<div class="empty">✓ ဒီနေ့ ပြန်လေ့ကျင့်စရာ မရှိပါ</div>';return}
   if(S.sec==='kan'){const A=KD[S.klv];
     if(q){const r=Object.values(KC).filter(o=>o.s.includes(q)&&pass(o)).sort((a,b)=>(a.kl===S.klv?0:1)-(b.kl===S.klv?0:1));l.innerHTML=r.length?`<div class="grp open"><div class="items">${r.slice(0,200).map(o=>row(o,o.kl!==S.klv)).join('')}</div></div>`:'<div class="empty">ရှာမတွေ့ပါ</div>';return}
     let h='';{const X=VD[S.klv];X.g[0][2].forEach(([nm,ids],gi)=>{if(!/^ဖတ်ရခက်/.test(nm))return;const all=ids.map(i=>X.all[i]);h+=grpHTML(S.klv+'nan'+gi,nm,'var(--kan)',all.filter(pass),all,X.n[nm])})}
@@ -1405,6 +1408,8 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('button,.xr,.my');if(!t)return;
   const d=t.dataset;
   if(d.sec){if(S.sec!==d.sec){S.sec=d.sec;S.f='all';save();if($('sheet').classList.contains('on'))closeD();render();scrollTo(0,0)}return}
+  if(d.duc){QZ=null;S.view[S.sec]='list';S.f='due';if($('sheet').classList.contains('on'))closeD();render();scrollTo(0,0);return}
+  if(d.dq){S.view[S.sec]='quiz';startQuiz(d.dq);if(QZ){QZ.sec=S.sec;render()}return}
   if(d.q){startQuiz(d.q);if(QZ)QZ.sec=S.sec;return}
   if(d.opt!==undefined&&QZ){const x=QZ.list[QZ.i];if(x.pick===null){x.pick=+d.opt;seenAdd(x);grade(x.id,x.pick===x.ans);header();renderQuiz()}return}
   if(d.klv){const o0=S.klv;savePos();S.klv=d.klv;save();fkey='';QZ=null;if($('sheet').classList.contains('on'))closeD();render();if(o0===d.klv)scrollTo(0,0);else keepAt(window,PX&&PX.scroll[posKey()]||0);return}
@@ -1890,7 +1895,8 @@ body.kan .gh{padding-right:calc(14px / var(--fz,1))}
 /* header: sections, levels, then one line with the progress and the tools */
 :root{--sat:calc(env(safe-area-inset-top) * 1.35)}
 .hbot{display:flex;align-items:center;gap:8px;margin-top:9px}.hbot .ptxt{flex:1;min-width:0;margin:0;font-size:13px;line-height:1.5;opacity:1;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}.hbot .ptxt>span:first-child{white-space:nowrap;color:rgba(255,255,255,.86)}.hbot .ptxt b{color:#fff;font-size:14.5px}
-.duc{white-space:nowrap;border-radius:99px;padding:1px 9px;background:var(--gold,#ffd166);color:#1c1a14;font-size:11.5px;font-weight:700}
+.dub{display:grid;gap:4px;border:1px solid color-mix(in srgb,var(--hd) 40%,var(--line));background:color-mix(in srgb,var(--hd) 12%,var(--card));border-radius:18px;padding:14px 16px;margin-bottom:12px}.dub b{font-size:15.5px}.dub small{font-size:12.5px;color:var(--mut);line-height:1.6}.dub button{justify-self:start;margin-top:6px;min-height:40px;padding:0 20px;border:0;border-radius:99px;background:light-dark(var(--hd),var(--gold));color:light-dark(#fff,#14161d);font-size:14px;font-weight:700}
+.duc::after{content:'';position:absolute;inset:-9px}.duc{border:0;min-height:26px;position:relative;white-space:nowrap;border-radius:99px;padding:1px 9px;background:var(--gold,#ffd166);color:#1c1a14;font-size:11.5px;font-weight:700}
 html .hbot :is(#thb,#hdc,#gsb,#fub,#fzb){flex:0 0 36px!important;width:36px;min-width:36px!important;height:36px;min-height:36px!important;border-radius:50%!important;background:rgba(255,255,255,.12)!important;color:#fff!important;display:grid;place-items:center;padding:0;font-size:0;box-shadow:none!important}
 .hbot .hic{width:22px;height:22px;display:block}.hbot b{line-height:1}.hbot #fzb{display:flex!important;align-items:baseline!important;justify-content:center;line-height:36px}.hbot #fzb span{font-size:11px}.hbot #fzb b{font-size:16px}.hbot #hdc b{font-size:12px!important}
 html .hbot :is(#fub[aria-pressed=true],#fzb[aria-expanded=true]){background:#fff!important;color:var(--hd)!important}
