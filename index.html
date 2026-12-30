@@ -39,7 +39,7 @@ ruby rt{font-size:.55em;font-weight:400}
 .fsa{text-align:center;font:500 15px/1.7 "Noto Sans JP","Noto Sans Myanmar",sans-serif;color:var(--ink);margin:-6px 0 10px}.fsa b{color:var(--acct);margin-inline-end:6px}.fsa em{font-style:normal;font-size:11px;font-weight:700;color:var(--mut);margin-inline-start:3px}.fsa i{font-style:normal;color:var(--mut);margin:0 4px}
 </style>
 <script>/* APPV: version. HV, HH: written by tools/build.py; the address of a data file carries its fingerprint, so it is loaded again only when it changed */
-const APPV='247',HV='247',HH={"data.json":"c8a329a0","quiz.json":"b6825171","furi.json":"d5b08679","kanji.json":"3fae6cb4","mock.json":"fe0ac6d2","vocab.json":"a3a77fe9","vocab_n2.json":"eba9e123","vocab_n3.json":"c2d06fee","vocab_n4.json":"c20edcf6","vocab_n5.json":"eff62d9c","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"56e09cee"};
+const APPV='248',HV='248',HH={"data.json":"c8a329a0","quiz.json":"b6825171","furi.json":"d5b08679","kanji.json":"3fae6cb4","mock.json":"fe0ac6d2","vocab.json":"a3a77fe9","vocab_n2.json":"eba9e123","vocab_n3.json":"c2d06fee","vocab_n4.json":"c20edcf6","vocab_n5.json":"eff62d9c","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"56e09cee"};
 const hu=f=>f+'?h='+(HV===APPV&&HH[f]||'v'+APPV);</script>
 <script>
 window.TPAL={
@@ -78,7 +78,7 @@ TAPPLY(TGET());
 </head>
 <body>
 <style>
-header{position:sticky;top:0;z-index:5;background:var(--hd);color:#fff;padding:calc(env(safe-area-inset-top) + 8px) 12px 10px;transition:background .2s}
+header{position:sticky;top:0;z-index:5;background:var(--hd);color:#fff;padding:calc(var(--sat) + 8px) 12px 10px;transition:background .2s}
 .hw{max-width:760px;margin:0 auto}
 .toprow{display:flex;gap:8px;align-items:stretch}
 .toprow .secs{flex:1}
@@ -119,7 +119,7 @@ img,svg{image-rendering:auto}
 .prog{margin-top:8px;height:6px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden}
 .prog i{display:block;height:100%;background:#ffd166;width:0;transition:width .3s}
 .ptxt{margin-top:3px;font-size:12.5px;opacity:.95}
-header.mini{padding-top:calc(env(safe-area-inset-top) + 4px);padding-bottom:6px}
+header.mini{padding-top:calc(var(--sat) + 4px);padding-bottom:6px}
 header.mini #sub,header.mini .prog,header.mini .ptxt{display:none}
 header.mini .secs button{min-height:36px;font-size:14px;white-space:nowrap}
 .secs button{white-space:nowrap}
@@ -154,16 +154,16 @@ window.__spl=()=>{ok=true;go()};e.addEventListener('click',()=>{sk=true;go()});s
     <button data-sec="gram" aria-pressed="true">文法<small>သဒ္ဒါ</small></button>
     <button data-sec="kan" aria-pressed="false">漢字<small>ကန်ဂျီ</small></button>
     <button data-ext="1">読解<small>ဖတ်စာ</small></button>
-  </div><button id="thb" aria-label="Theme ပြောင်းရန်"><b><svg class="tic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-1.8 0-1.5-1-1.7-1-2.9 0-.9.8-1.5 1.8-1.5H17a4 4 0 0 0 4-4C21 6.300 17 3 12 3z"/><circle cx="7.600" cy="11.500" r=".7"/><circle cx="11" cy="7.600" r=".7"/><circle cx="15.600" cy="8.600" r=".7"/></svg></b></button><button id="hdc" aria-label="Header ချုံ့/ချဲ့"><b>▲</b>ချုံ့</button><button id="gsb" aria-label="အားလုံးထဲမှာ ရှာမယ်"><b><svg class="tic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.800" cy="10.800" r="6.300"/><path d="M15.600 15.600L20.500 20.500"/></svg></b></button><button id="fub" aria-label="ふりがな ဖွင့်/ပိတ်" aria-pressed="false"><b>ふ</b></button><button id="fzb" aria-label="စာလုံးအရွယ် ချိန်ရန်" aria-expanded="false"><span>A</span><b>A</b></button></div>
+  </div></div>
+  <div id="sub"></div>
+  <div class="prog"><i id="pbar"></i></div>
+  <div class="hbot"><div class="ptxt" id="ptxt">&nbsp;</div><button id="thb" aria-label="Theme ပြောင်းရန်"><b><svg class="tic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-1.8 0-1.5-1-1.7-1-2.9 0-.9.8-1.5 1.8-1.5H17a4 4 0 0 0 4-4C21 6.300 17 3 12 3z"/><circle cx="7.600" cy="11.500" r=".7"/><circle cx="11" cy="7.600" r=".7"/><circle cx="15.600" cy="8.600" r=".7"/></svg></b></button><button id="hdc" aria-label="Header ချုံ့/ချဲ့"><b>▲</b>ချုံ့</button><button id="gsb" aria-label="အားလုံးထဲမှာ ရှာမယ်"><b><svg class="tic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.800" cy="10.800" r="6.300"/><path d="M15.600 15.600L20.500 20.500"/></svg></b></button><button id="fub" aria-label="ふりがな ဖွင့်/ပိတ်" aria-pressed="false"><b>ふ</b></button><button id="fzb" aria-label="စာလုံးအရွယ် ချိန်ရန်" aria-expanded="false"><span>A</span><b>A</b></button></div>
   <div id="fzp" class="fzp" hidden>
     <div class="fzt">စာလုံးအရွယ်</div>
     <div class="fzr"><button id="fzm" aria-label="စာလုံး သေးမယ်">A−</button><input id="fzs" type="range" min="80" max="160" step="10" aria-label="စာလုံးအရွယ်"><button id="fzl" aria-label="စာလုံး ကြီးမယ်">A＋</button></div>
     <div class="fzr2"><span id="fzv">100%</span><button id="fzr">မူလအတိုင်း</button></div>
     <div class="fzx">日本語 · မြန်မာ — နမူနာ စာလုံး</div>
   </div>
-  <div id="sub"></div>
-  <div class="prog"><i id="pbar"></i></div>
-  <div class="ptxt" id="ptxt">&nbsp;</div>
   </div></header>
 
 <style>
@@ -235,7 +235,7 @@ nav button{flex:1;border:0;background:none;min-height:60px;font-size:12.5px;colo
 .hmw{max-width:560px;margin:0 auto}.hmt{text-align:center}.hmt img{width:84px;height:84px;border-radius:20px;box-shadow:0 10px 28px -12px rgba(0,0,0,.6)}.hmt h1{font:700 30px/1.3 "Noto Sans JP",sans-serif;margin:12px 0 2px}.hmt p{margin:0;color:var(--mut);font-size:15px}
 .hml{display:flex;gap:6px;margin:22px 0 12px}.hml button{flex:1;min-width:0;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);font:700 17px "Noto Sans JP",sans-serif}.hml button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 :is(#exm,#mxm){position:fixed;inset:0;z-index:61;overflow-y:auto;background:var(--bg);color:var(--ink)}:is(#exm,#mxm)[hidden]{display:none}:is(#exm,#mxm) button{color:var(--ink)}:is(#exm,#mxm) .exh button,:is(#exm,#mxm) .exk button[aria-pressed=true]{color:#fff}:is(#exm,#mxm) .hml button[aria-pressed=true],:is(#exm,#mxm) .exr button[aria-pressed=true]{color:var(--bg)}
-.exh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;background:var(--hd);color:#fff}.exh b{flex:1;text-align:center;font:700 16px "Noto Sans JP",sans-serif}.exh button{width:46px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.16);font-size:18px}
+.exh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:calc(var(--sat) + 8px) 12px 8px;background:var(--hd);color:#fff}.exh b{flex:1;text-align:center;font:700 16px "Noto Sans JP",sans-serif}.exh button{width:46px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.16);font-size:18px}
 .exw{max-width:720px;margin:0 auto;padding:4px 14px calc(env(safe-area-inset-bottom) + 40px);zoom:var(--fz,1)}.exk{display:flex;gap:8px;margin-bottom:14px}.exk button{flex:1;min-width:0;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:8px;font:700 18px "Noto Sans JP",sans-serif}.exg p{display:flex;gap:12px;justify-content:space-between;border-top:1px solid var(--line);padding:6px 0;margin:0}.exg p>span{flex:1;min-width:0}.exg p>span:first-child{font-weight:700}.hma small{font:500 14px 'Noto Sans Myanmar',sans-serif}body.furi .exg small{display:none!important}.exg small{display:block;font-weight:400;color:var(--mut)}.exj{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom) + 16px);min-height:48px;padding:0 18px;border:0;border-radius:24px;background:var(--hd);color:#fff!important;font-size:15px;font-weight:700;box-shadow:0 3px 12px rgba(0,0,0,.3)}.exk small{display:block;font:500 13px "Noto Sans Myanmar",sans-serif}.exk button[aria-pressed=true]{background:var(--hd);border-color:var(--hd);color:#fff}
 .exi{display:flex;align-items:center;gap:12px;width:100%;text-align:start;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 14px;margin-bottom:8px;min-height:60px}.exi i{font-style:normal;color:var(--mut);min-width:20px}.exi span{flex:1;min-width:0}.exi b{display:block;font-size:16px;line-height:1.5}.exi small{color:var(--mut);font-size:12.5px}.exi em{font-style:normal;font-weight:700;font-size:14px;color:var(--acct)}.exi em.ok{color:light-dark(#16704a,#5fd39b)}
 .exn{font-size:13px;color:var(--mut);text-align:center;margin:18px 0}.ext{margin:14px 0 10px}.ext b{font-size:15px}.ext small{display:block;font-size:13px;color:var(--mut)}
@@ -275,7 +275,7 @@ nav button[aria-pressed=true]{color:light-dark(var(--hd),color-mix(in srgb,var(-
 <style>
 .sheet{position:fixed;inset:0;z-index:10;background:var(--bg);overflow-y:auto;display:none;padding:0 0 calc(env(safe-area-inset-bottom) + 80px)}
 .sheet.on{display:block}
-.shd{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top) + 6px) 8px 6px;background:var(--c);color:#fff}
+.shd{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:6px;padding:calc(var(--sat) + 6px) 8px 6px;background:var(--c);color:#fff}
 .shd button{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:10px;min-width:44px;min-height:44px;font-size:18px}
 .bk2{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:3;min-height:48px;padding:0 20px;border:0;border-radius:24px;background:var(--hd);color:#fff;font:inherit;font-size:15px;box-shadow:0 8px 22px rgba(0,0,0,.35);touch-action:manipulation}.sheet>.bk2{zoom:1!important}.shd button{touch-action:manipulation;position:relative}
 .shd .gt{flex:1;font-size:13px;line-height:1.4;padding:0 4px}
@@ -533,7 +533,7 @@ body:has(#plb:not([hidden])) main{padding-bottom:150px}body.plon main{padding-bo
 #pcb{flex:0 0 28px;min-width:28px;border-radius:9px;background:rgba(255,255,255,.13);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none}#pcb b{font-size:14px}
 #gs{position:fixed;inset:0;z-index:9;background:var(--bg);display:none;flex-direction:column}
 #gs.on{display:flex}
-#gs .gsh{display:flex;gap:8px;align-items:center;padding:calc(env(safe-area-inset-top) + 10px) 12px 10px;background:var(--hd);max-width:none}
+#gs .gsh{display:flex;gap:8px;align-items:center;padding:calc(var(--sat) + 10px) 12px 10px;background:var(--hd);max-width:none}
 #gs input{flex:1;min-height:46px;border:0;border-radius:12px;padding:0 14px;font:16px "Noto Sans JP","Noto Sans Myanmar",sans-serif;background:#fff;color:#222}
 #gs .gsw{position:relative;flex:1;min-width:0;display:flex}#gs .gsw input{width:100%;padding-right:52px}#gsi::-webkit-search-cancel-button{-webkit-appearance:none;display:none}#gsd{position:absolute;right:2px;top:0;bottom:0;width:48px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff}#gsd[hidden]{display:none}#gsd svg{box-sizing:content-box;padding:7px;border-radius:50%;background:#5b6070}#gs .gsx{border:0;background:rgba(0,0,0,.25);color:#fff;border-radius:12px;min-width:46px;min-height:46px;font-size:18px}
 #gs .gsb{flex:1;overflow-y:auto;padding:10px 10px calc(env(safe-area-inset-bottom) + 30px);max-width:780px;width:100%;margin:0 auto;box-sizing:border-box}
@@ -680,7 +680,7 @@ function header(){
     :`<div class="lv">${LV.map(l=>`<button data-vlv="${l}" aria-pressed="${S.vlv===l}">${l}<span>${VD[l].arr.length-VD[l].nan.length} 語</span></button>`).join('')}</div>`;
   const its=pool(S.sec),n=its.filter(o=>M.learned[o.id]).length,du=its.filter(o=>isDue(o.id)).length;
   $('pbar').style.width=(its.length?n/its.length*100:0)+'%';
-  $('ptxt').textContent=`${S.sec==='gram'?S.lv+' · ':S.sec==='kan'?S.klv+' 漢字 · ':''}မှတ်မိပြီ ${n} / ${its.length}`+(du?` · ယနေ့ ပြန်လေ့ကျင့်ရန် ${du}`:'');
+  $('ptxt').innerHTML=`<span>မှတ်မိပြီ <b>${n}</b>/${its.length}</span>`+(du?`<span class="duc" title="ယနေ့ ပြန်လေ့ကျင့်ရန်">ယနေ့ ${du}</span>`:'');
 }
 const stat=o=>`<span class="st">${M.learned[o.id]?'<span class="ok">✓</span>':''}${M.star[o.id]?'<span class="sr">★</span>':''}</span>`;
 function row(o,tag,extra='',n){
@@ -700,14 +700,24 @@ function render(){
     const st=pool(S.sec).filter(o=>M.star[o.id]);
     m.innerHTML=st.length?`${S.sec!=='gram'?`<div class="search tb">${hmB('id="hm"')}</div>`:''}<div id="lst" class="${S.sec!=='gram'&&S.hideM?'hidem':''}"><div class="grp open rl"><div class="items">${st.map(o=>row(o,1)).join('')}</div></div></div>`:'<div class="empty">★ နှိပ်ပြီး သိမ်းထားတာ မရှိသေးပါ။<br>တစ်ခုကို ဖွင့်ပြီး "☆ သိမ်းမယ်" ကို နှိပ်ပါ။</div>';return}
   const isV=S.sec==='voc'||S.sec==='kan';
-  S.q[S.sec]='';m.innerHTML=`<div class="search tb"><button class="playall" data-play="all">▶ <b>ဆက်တိုက် အစအဆုံး</b></button>${isV?hmB('id="hm"'):''}</div>${S.sec==='kan'?'<div id="kgo"></div>':''}${S.sec==='voc'?`<div class="vms"><button data-vm="topic" aria-pressed="${S.vmode!=='affix'}">အကြောင်းအရာအလိုက်</button><button data-vm="affix" aria-pressed="${S.vmode==='affix'}">ရှေ့ဆက်・နောက်ဆက်</button></div>`:''}<div class="flt">${[['all','အားလုံး'],['todo','မမှတ်မိသေး'],['due','ယနေ့ ပြန်ရန်'],['done','မှတ်မိပြီ'],['star','★']].map(([k,t])=>`<button data-f="${k}" aria-pressed="${S.f===k}">${t}</button>`).join('')}</div><div id="lst" class="${isV&&S.hideM?'hidem':''}"></div>`;
+  S.q[S.sec]='';m.innerHTML=`<div class="search tb"><button class="playall" data-play="all">▶ <b>ဆက်တိုက် အစအဆုံး</b></button>${isV?hmB('id="hm"'):''}</div>${S.sec==='kan'?'<div id="kgo"></div>':''}${S.sec==='voc'?`<div class="vms"><button data-vm="topic" aria-pressed="${S.vmode!=='affix'}">အကြောင်းအရာအလိုက်</button><button data-vm="affix" aria-pressed="${S.vmode==='affix'}">ရှေ့ဆက်・နောက်ဆက်</button></div>`:''}<div class="flt">${[['all','အားလုံး'],['todo','မမှတ်မိသေး'],['due','ယနေ့'],['done','မှတ်မိပြီ'],['star','★']].map(([k,t])=>`<button data-f="${k}" aria-pressed="${S.f===k}">${t}</button>`).join('')}</div><div id="lst" class="${isV&&S.hideM?'hidem':''}"></div>`;
   list();
 }
+/* the heading of a group: one kanji as a sign, a short title, and the rest of the name in a smaller line */
+const GSIGN={'お金・経済':'金','仕事':'働','自然・天気':'天','動植物・農業':'花','思考・認識':'考','衣服':'服'};
+function ghead(name){const j=s=>(s.match(/[一-鿿々]/)||s.match(/[ァ-ヶぁ-ん]/)||[''])[0];let m;
+  if(m=name.match(/^အုပ်စု\s*([၀-၉]+)\s*-\s*(.*)$/)){const p=m[2].match(/^(.*?)\s*\((.*)\)$/),q=(p?p[1]:m[2]).split(' / ');return [m[1],q[0],[q.slice(1).join('・'),p&&p[2]].filter(Boolean).join(' · ')]}
+  if(/[~～〜]/.test(name)){m=name.match(/^([^()က-႟]*?)\s*\(([^)]*)\)\s*(.*)$/)||name.match(/^(\S+)()\s+(.*)$/);if(m)return [j(m[1]),m[1],[m[2],m[3]].filter(Boolean).join(' · ')]}
+  if(m=name.match(/^(\S+–\S+) · (.*)$/))return [j(m[2]),m[1],m[2]];
+  if(m=name.match(/^ဖတ်ရခက်တဲ့ စကားလုံး ([①②]) (.*)$/))return [m[1]==='①'?'訓':'音','ဖတ်ရခက်တဲ့ စကားလုံး '+m[1],m[2]];
+  if(m=name.match(/^カタカナ語 · (.*)$/))return ['ア','カタカナ語',m[1]];
+  if(m=name.match(/^(.*?)\s*\((.*)\)$/)){const p=/အီဒီယမ်/.test(m[1])?[m[1]]:m[1].split('・');return [GSIGN[m[2]]||j(m[2]),p[0],[p.slice(1).join('・'),m[2]].filter(Boolean).join(' · ')]}
+  return [j(name),name,'']}
 function grpHTML(key,name,color,items,total,note){
   if(!items.length)return '';
   const op=S.open[key]||S.f!=='all',dn=total.filter(o=>M.learned[o.id]).length;
   const af=/affix/.test(key)||(S.sec==='voc'&&V.afx.has(name));/* a lone prefix or suffix has no sure reading: no furigana there */
-  return `<div class="grp${op?' open':''}${af?' nofu':''}" data-k="${key}"><div class="ghw"><button class="gh"><span class="sw" style="background:${color}"></span><b>${esc(name)}</b><em>${dn}/${total.length}</em><span class="ar">›</span></button><button class="gp" data-play="grp" aria-label="ဒီအုပ်စု နားထောင်မယ်">▶</button></div><div class="gnav"><button data-gn="up"><i class="gu"></i>ချုံ့မယ်</button>${S.sec!=='gram'?hmB('class="ghm"'):''}<button data-gn="nx" aria-label="နောက်ခေါင်းစဉ်ကို ကျော်မယ်">နောက်တစ်ခု<i class="gd"></i></button></div><div class="items">${note?`<div class="gnote">${esc(note)}</div>`:''}${items.map(o=>row(o,0,'',total.indexOf(o)+1)).join('')}</div></div>`}
+  return `<div class="grp${op?' open':''}${af?' nofu':''}" data-k="${key}"><div class="ghw"><button class="gh" data-n="${esc(name)}" style="--g:${color}">${(([s,t,u])=>`<span class="gs" aria-hidden="true">${esc(s)}</span><span class="gt2"><b>${esc(t)}</b>${u?`<small>${esc(u)}</small>`:''}</span>`)(ghead(name))}<em>${dn?`<u>${dn}</u>/`:''}${total.length}</em><span class="ar">›</span></button><button class="gp" data-play="grp" aria-label="ဒီအုပ်စု နားထောင်မယ်">▶</button><i class="gpg" style="width:${dn/total.length*100}%"></i></div><div class="gnav"><button data-gn="up"><i class="gu"></i>ချုံ့မယ်</button>${S.sec!=='gram'?hmB('class="ghm"'):''}<button data-gn="nx" aria-label="နောက်ခေါင်းစဉ်ကို ကျော်မယ်">နောက်တစ်ခု<i class="gd"></i></button></div><div class="items">${note?`<div class="gnote">${esc(note)}</div>`:''}${items.map(o=>row(o,0,'',total.indexOf(o)+1)).join('')}</div></div>`}
 function list(){
   const q=S.q[S.sec].trim().toLowerCase(),l=$('lst');
   if(S.sec==='kan'){const A=KD[S.klv];
@@ -814,7 +824,7 @@ function drawD0(){
   sh.style.setProperty('--c',isV?'var(--red)':GC(o.g.color));
   const sec=(cls,t,v)=>v?`<div class="sec ${cls}"><h3>${t}</h3><div class="v">${v}</div></div>`:'';
   const acts=`<div class="acts"><button id="lb" class="${M.learned[o.id]?'on':''}">${M.learned[o.id]?'✓ မှတ်မိပြီ':'မှတ်မယ်'}</button><button id="sb" class="${M.star[o.id]?'son':''}">${M.star[o.id]?'★ သိမ်းထားပြီ':'☆ သိမ်းမယ်'}</button></div><div class="fcount">${i+1} / ${seq.length}</div>`;
-  const top=`<div class="shd"><button id="bk" aria-label="နောက်သို့">←</button><div class="gt">${isV?`${o.vl} ${o.nan?'漢字':'語彙'} · ${esc(o.tn)}`:`${o.lv} · ${esc(o.g.name)}`}</div><button id="pv" aria-label="ယခင်" ${i<=0?'disabled':''}>‹</button><button id="nx" aria-label="နောက်" ${i>=seq.length-1?'disabled':''}>›</button><button data-home="1" aria-label="ပင်မစာမျက်နှာ (Home) ကို သွားမယ်">✕</button></div>`;
+  const top=`<div class="shd"><button id="bk" aria-label="နောက်သို့">←</button><div class="gt">${isV?`${o.vl} ${o.nan?'漢字':'語彙'} · ${esc(/[~～]/.test(o.tn)?o.tn:o.tn.split('・')[0])}`:`${o.lv} · ${esc(o.g.name)}`}</div><button id="pv" aria-label="ယခင်" ${i<=0?'disabled':''}>‹</button><button id="nx" aria-label="နောက်" ${i>=seq.length-1?'disabled':''}>›</button><button data-home="1" aria-label="ပင်မစာမျက်နှာ (Home) ကို သွားမယ်">✕</button></div>`;
   if(isV){
     const SM=new Set(SYN(o).map(x=>x.id));
     const gr=o.grp.filter(g=>g.gid!=='same'&&!(g.gid==='topic'&&VD[o.vl].afx.has(g.nm))).sort((a,b)=>({affix:0,topic:1}[a.gid]??2)-({affix:0,topic:1}[b.gid]??2)).map(g=>`<div class="sec${g.gid==='affix'||VD[o.vl].afx.has(g.nm)?' nofu':''}"><h3>${/^ဖတ်ရခက်/.test(g.nm)?'ဖတ်ရခက်တဲ့ တခြားစကားလုံးများ':GN[g.gid]+' · '+esc(g.nm)}</h3>${VD[o.vl].n[g.nm]?`<div class="my" style="font-size:13.5px">${esc(VD[o.vl].n[g.nm])}</div>`:''}<div class="chips">${(g.gid==='topic'?[...g.ids.filter(x=>x&&SM.has(x.id)),...g.ids.filter(x=>x&&!SM.has(x.id)&&x.pos===o.pos)]:g.ids.filter(Boolean)).map(x=>`<button class="chip${x.id===o.id?' me':''}${SM.has(x.id)&&g.gid==='topic'?' sm':''}" data-id="${x.id}">${SM.has(x.id)&&g.gid==='topic'?'≈ ':''}${esc(x.h)}${x.k&&g.ids.some(z=>z&&z!==x&&z.h===x.h)?`<small> ${esc(x.y)}</small>`:''}</button>`).join('')}</div>
@@ -864,7 +874,7 @@ const WAX=/^(?:は(?:い(?=[、。！!？?」]|$|た)|ず(?!っと|いぶん|ば
 const waOK=(t,i)=>i>0&&!/[\s。、「『（(・]/.test(t[i-1])&&!WAX.test(t.slice(i))&&!/^[をにが]はっ(?!き)/.test(t.slice(i-1))&&!/^(?:もはや|やはり|へとへと|ごはん|おはよう|はらはら|ははは)/.test(t.slice(i-1))&&!/^(?:へとへと|はらはら)/.test(t.slice(Math.max(0,i-2)));
 const waM=t=>{let o='';for(let i=0;i<t.length;i++){o+=t[i];if((t[i]==='は'||t[i]==='へ')&&waOK(t,i))o+='\u2060'}return o};
 /* group title without its furigana */
-const ghN=g=>{const b=g.querySelector('.gh b');if(!b)return'';const c=b.cloneNode(true);c.querySelectorAll('rt').forEach(x=>x.remove());return c.textContent};
+const ghN=g=>{const n=g.querySelector('.gh');if(n&&n.dataset.n)return n.dataset.n;const b=g.querySelector('.gh b');if(!b)return'';const c=b.cloneNode(true);c.querySelectorAll('rt').forEach(x=>x.remove());return c.textContent};
 const waS=t=>t.replace(/([一-龯々ァ-ヶー])(?<!今日)([はへ])\u2060/g,'$1$2').replace(/は\u2060/g,'わ').replace(/へ\u2060/g,'え').replace(/\u2060/g,'');
 /* braces only mark the taught word, so they are looked through when finding particles */
 const waB=s=>{const t=s.replace(/[{}]/g,'');let o='',j=0;for(const c of s){o+=c;if(c==='{'||c==='}')continue;if((c==='は'||c==='へ')&&waOK(t,j))o+='\u2060';j++}return o};
@@ -1660,7 +1670,7 @@ B.addEventListener('click',e=>{e.stopPropagation();set(!H.classList.contains('mi
 (function(){
 let FD=null,loading=null,on=false;
 const isK=c=>/[一-鿿々〆ヶ]/.test(c),isR=c=>/[\u4e00-\u9fff]/.test(c),isH=c=>/[ぁ-ゟ]/.test(c);
-const SKIP='script,style,textarea,input,ruby,rt,header,nav,.fhd,.gt,.shd,.rel b,.kr,.vk,.kk,.kex b,.kq,.ul,[data-opt],.opt,.fc,.chip0,[data-nf],.mock,.kbig,.kso,#fzp,.say,.nofu';
+const SKIP='script,style,textarea,input,ruby,rt,header,nav,.fhd,.gt,.shd,.rel b,.kr,.vk,.kk,.kex b,.kq,.ul,[data-opt],.opt,.fc,.chip0,[data-nf],.mock,.gh,.kbig,.kso,#fzp,.say,.nofu';
 /* readings that depend on the words before them: [text before, kanji, reading, text after] */
 const CTX=[[/(授業|会議|式|調査|試験|工事|検査)を$/,'行','おこな',/^っ/],[/^[~～〜]$/,'屋','や',/^$/],[/^[~～〜]$/,'個','こ',/^$/],[/^[~～〜]$/,'回','かい',/^$/],[/^[~～〜]$/,'度','ど',/^$/],[/^[~～〜]$/,'杯','はい',/^$/],[/^[~～〜]$/,'君','くん',/^$/],[/^[~～〜]$/,'様','さま',/^$/],[/の$/,'分','ぶん',/^[もをはがま]/],[/スープをもう少し$|^$/,'辛','から',/^く(して|$)/],[/^$/,'幹','みき',/^$/],[/ブランド$/,'品','ひん',/^/],[/ビニール$/,'袋','ぶくろ',/^/],[/パーセント$/,'引','び',/^き/],[/[0-9０-９]$/,'万','まん',/^/],[/会を$/,'開','ひら',/^[くいかきけこ]/],[/楽器が$/,'弾','ひ',/^/],[/((朝|魚|近く)の|さや、)$/,'市','いち',/^場/],[/((朝|魚|近く)の|さや、)市$/,'場','ば',/^/],[/な$/,'分','ぶん',/^(?![一-鿿かけ])/],[/判決が$/,'覆','くつがえ',/^[っらりる]/],[/^$/,'来','きた',/^る[0-9０-９]/],[/(眼鏡|めがね)の$/,'縁','ふち',/^/],[/ちょっと$/,'退','ど',/^[いく]/],[/石を$/,'退','ど',/^け/],[/木の$/,'幹','みき',/^/],[/(給料|お金|財産)を$/,'注','つ',/^ぎ込/],[/^|./,'各','かく',/^[ァ-ー]/],[/([はにで]|とても)$/,'品','ひん',/^が(ある|ない)/],[/レジ$/,'袋','ぶくろ',/^/],[/傘の$/,'柄','え',/^/],[/分$/,'位','くらい',/^/],[/川の$/,'上','かみ',/^の方/],[/川の$/,'下','しも',/^の方/],[/^$/,'下','げ',/^の巻/],[/毎晩$/,'酒','さけ',/^/],[/その$/,'他','た',/^/],[/(ビール|お酒|お茶)を$/,'注','つ',/^[いぐがぎ]/],[/仕事が$/,'鈍','のろ',/^い/],[/木に$/,'実','み',/^/],[/布団に$/,'綿','わた',/^/],[/この$/,'頃','ごろ',/^/],[/[ァ-ヺー]$/,'屋','や',/^(?![一-鿿々])/],[/やり$/,'甲','が',/^斐/],[/やり甲$/,'斐','い',/^/],[/[ァ-ー]$/,'業','ぎょう',/^(?![者界務])/],[/[ァ-ー]$/,'場','じょう',/^(?![所合面])/],[/[ァ-ー]$/,'街','がい',/^/],[/(^|[^一-鿿])$/,'話','はな',/^[さそせ]/],[/ご$/,'覧','らん',/^/],[/お$/,'腹','なか',/^/],[/お$/,'越','こ',/^/],[/お$/,'経','きょう',/^/],[/(^|[^一-鿿])$/,'朝','あさ',/^(出|起|早|行|[一二三四五六七八九十])/],[/(^|[^一-鿿])$/,'今','いま',/^(出|会議|席)/],[/([きぎしちにびみりけげせてねべめれえ]|[使言扱歌払笑習買違戦吸洗縫思]い)$/,'方','かた',/^(?!が[いよ])/],[/けが$/,'人','にん',/^/],[/[一二三四五六七八九十百千万億]$/,'人','にん',/^(?!物)/],[/い$/,'人','ひと',/^向/],[/[ァ-ー]$/,'人','じん',/^/],[/[がを]$/,'出','で',/^$/],[/^[~～〜]$/,'方','かた',/^/],[/(いただいた|申し込む)$/,'方','かた',/^/],[/^|./,'彼','かれ',/^(?![女氏方岸])/],[/[ァ-ー]$/,'教','きょう',/^(?![えわ])/],[/分$/,'水','みず',/^/],[/^|./,'上','じょう',/^・下二/],[/・$/,'下','げ',/^二/],[/(^|[^一-鿿])$/,'今','いま',/^留/],[/：$/,'日','にち',/^/],[/(^|[^一-鿿])$/,'出','で',/^(た|て|な|よう|ず|る|られ|ら|に[くに])/],[/思い$/,'出','で',/^(?![しすさせそ])/],[/^|./,'会','かい',/^(?![うわいえおっ一-鿿])/],[/(^|[^一-鿿])$/,'運','うん',/^[をもがのにはと]/],[/(^|[^一-鿿])$/,'得','とく',/^(だ|しよ|する|した|して)/],[/(^|[^一-鿿])$/,'折','おり',/^[(（にの]/],[/(た|ない|の|困った)$/,'時','とき',/^(?![一-鿿々])/],[/(^|[^一-鿿])$/,'知','ち',/^[にはがを]/],[/[(（：]$/,'土','ど',/^/],[/(^|[^一-鿿])$/,'空','あ',/^([いかけ]|き(?!家))/],[/友人の$/,'分','ぶん',/^/],[/(^|[^一-鿿])$/,'年','とし',/^を(取|と)/],[/新しい$/,'年','とし',/^(?![一-鿿])/],[/[ァ-ー]$/,'類','るい',/^/],[/(^|[^一-鿿])$/,'値','あたい',/^[しす]/],[/^|./,'着','つ',/^[いかくけこ]|^き次/],[/^|./,'関','かん',/^[しすせ]/],[/^|./,'目','め',/^下・/],[/目$/,'下','した',/^・/],[/(^|[^一-鿿])$/,'真','しん',/^に/],[/^|./,'何','なん',/^の/],[/(^|[^一-鿿])$/,'我','われ',/^思/],[/うつ$/,'伏','ぶ',/^/],[/^|./,'焦','こ',/^げ/],[/^|./,'接','せっ',/^[しす]/],[/の$/,'的','まと',/^[だに]/],[/^|./,'担','かつ',/^い[だで]/],[/(ごみ|ゴミ|ポリ)$/,'袋','ぶくろ',/^/],[/の$/,'巻','まき',/^/],[/[一二三四五上下]$/,'巻','かん',/^/],[/[一二三四五六七八九十百千万]$/,'円','えん',/^/],[/[一二四五七九]$/,'羽','わ',/^/],[/の$/,'上','うえ',/^が/],[/(^|[^一-鿿])$/,'直','じき',/^に春/],[/(^|[^一-鿿])$/,'生','なま',/^(の[魚肉]|返事)/],[/すき$/,'間','ま',/^/],[/^|./,'下','お',/^り[るたて]/],[/結局$|^$/,'身','み',/^に/],[/(^|[^一-鿿])$/,'久','ひさ',/^し/],[/久しい$/,'間','あいだ',/^/],[/この$/,'道','みち',/^三/],[/バス$/,'停','てい',/^/],[/エネルギー$/,'源','げん',/^/],[/全[0-9]$|^全$/,'回','かい',/^/],[/(^|[^一-鿿])$/,'来','こ',/^(な(?!さ)|よう|られ|させ)/],[/(^|[^一-鿿])$/,'来','らい',/^年/],[/(損害|被害|影響|迷惑)を$/,'被','こうむ',/^[っるり]/],[/(窓|ドア)が$/,'開','あ',/^い/],[/、$/,'開','あ',/^いていた/],[/あの$/,'方','かた',/^は/],[/年配の$/,'方','かた',/^/],[/カレーは$/,'辛','から',/^/],[/^|./,'辛','から',/^い物/],[/この$/,'角','かく',/^は直角/],[/^$/,'下','くだ',/^り/],[/(あっと|という)$/,'間','ま',/^/],[/(和室|束)の$/,'間','ま',/^/],[/^|./,'瞬','またた',/^く間/],[/瞬く$/,'間','ま',/^/],[/^|./,'生','なま',/^の魚/],[/紙の$/,'表','おもて',/^/],[/^$/,'金','きん',/^の/]];
 /* N5 and N4 questions have a space between phrases: the reading is looked up without it */
@@ -1867,6 +1877,29 @@ html.prem nav button[aria-pressed=true] b{background:none;box-shadow:0 2.5px 0 -
 html.prem .sheet.on>.dbody{animation:pmu .24s ease-out}html.prem :is(#exm,#mxm):not([hidden]){animation:pmf .18s ease-out}html.prem .grp.open .items{animation:pmf .2s ease-out}html.prem .fb{animation:pmu .22s ease-out}
 html.prem :is(.qbtn,.mock,.opt,.exi,.exo button,.playall,.flt button,.fset button,.reveal,.exb){transition:scale .12s ease}
 html.prem :is(.qbtn,.mock,.opt,.exi,.exo button,.playall,.flt button,.fset button,.reveal,.exb):active{scale:.985}
+
+/* the list page: controls keep to the width of the screen, also with a larger letter size */
+#main .search.tb{display:flex;gap:calc(8px / var(--fz,1));margin-bottom:calc(10px / var(--fz,1))}#main .search.tb button{min-height:calc(46px / var(--fz,1));border-radius:99px;font-size:min(14px,calc(3.6vw / var(--fz,1)));white-space:nowrap;padding:0 calc(14px / var(--fz,1));justify-content:center}
+#main .search.tb .playall{flex:1 1 auto;background:linear-gradient(120deg,var(--hd),color-mix(in srgb,var(--hd) 72%,#fff));color:#fff;border-color:transparent;box-shadow:0 6px 16px -8px var(--hd)}#main .search.tb .playall b{color:#fff;font-size:inherit}#main .search.tb #hm{flex:0 1 auto}
+#main .vms{margin-bottom:calc(10px / var(--fz,1))}#main .vms button{font-size:min(13.5px,calc(3.45vw / var(--fz,1)));white-space:nowrap;min-height:calc(40px / var(--fz,1));padding:0 calc(6px / var(--fz,1))}
+#main .flt{gap:calc(6px / var(--fz,1));overflow:visible;margin-bottom:calc(14px / var(--fz,1))}#main .flt button{flex:1 1 auto;min-width:0;min-height:calc(36px / var(--fz,1));padding:0 calc(7px / var(--fz,1));font-size:min(12.5px,calc(3.2vw / var(--fz,1)));white-space:nowrap}
+.ghw{position:relative}.gpg{position:absolute;left:0;bottom:0;height:3px;border-radius:0 3px 3px 0;background:var(--ok)}
+.gh{gap:calc(12px / var(--fz,1));padding:calc(12px / var(--fz,1)) calc(4px / var(--fz,1)) calc(12px / var(--fz,1)) calc(12px / var(--fz,1))}
+.gs{flex:none;width:calc(44px / var(--fz,1));height:calc(44px / var(--fz,1));border-radius:calc(13px / var(--fz,1));display:grid;place-items:center;font:700 calc(21px / var(--fz,1))/1 "Noto Sans JP","Noto Sans Myanmar",sans-serif;background:linear-gradient(145deg,color-mix(in srgb,var(--g) 46%,var(--card)),color-mix(in srgb,var(--g) 26%,var(--card)));color:light-dark(color-mix(in srgb,var(--g) 85%,#000),color-mix(in srgb,var(--g) 22%,#fff));border:1px solid color-mix(in srgb,var(--g) 38%,var(--card))}
+body.kan .gh{padding-right:calc(14px / var(--fz,1))}
+/* header: sections, levels, then one line with the progress and the tools */
+:root{--sat:calc(env(safe-area-inset-top) * 1.35)}
+.hbot{display:flex;align-items:center;gap:8px;margin-top:9px}.hbot .ptxt{flex:1;min-width:0;margin:0;font-size:12.5px;line-height:1.5;opacity:1;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}.hbot .ptxt>span:first-child{white-space:nowrap;color:rgba(255,255,255,.86)}.hbot .ptxt b{color:#fff;font-size:14.5px}
+.duc{white-space:nowrap;border-radius:99px;padding:1px 9px;background:var(--gold,#ffd166);color:#1c1a14;font-size:11.5px;font-weight:700}
+html .hbot :is(#thb,#hdc,#gsb,#fub,#fzb){flex:0 0 36px!important;width:36px;min-width:36px!important;height:36px;min-height:36px!important;border-radius:50%!important;background:rgba(255,255,255,.12)!important;color:#fff!important;display:grid;place-items:center;padding:0;font-size:0;box-shadow:none!important}
+.hbot #fzb{display:flex!important;align-items:baseline!important;justify-content:center;line-height:36px}.hbot #fzb span{font-size:11px}.hbot #fzb b{font-size:16px}.hbot #hdc b{font-size:12px!important}
+html .hbot :is(#fub[aria-pressed=true],#fzb[aria-expanded=true]){background:#fff!important;color:var(--hd)!important}
+html.prem .secs button{font-size:16px!important;letter-spacing:0;color:rgba(255,255,255,.66)}html.prem .secs button small{font-size:11.5px;margin-top:3px}html.prem .secs button[aria-pressed=true]::after{width:44px;height:3px}
+html.prem .lv{margin-top:8px;border-radius:16px;padding:4px}html.prem .lv button{border-radius:12px;min-height:44px;font-size:16px}html.prem .prog{height:4px;margin-top:11px}
+header.mini .ptxt{display:flex}header.mini .hbot{margin-top:4px}
+:root[data-gcol=theme] .gs{--g:var(--hd)}
+.gt2{flex:1;min-width:0}.gt2 b{display:block;font-size:min(16px,calc(4.6vw / var(--fz,1)));line-height:1.6}.gt2 small{display:block;font-size:min(12.5px,calc(3.6vw / var(--fz,1)));line-height:1.6;color:var(--mut)}
+.gh em{font-size:min(13px,calc(3.5vw / var(--fz,1)))}.gh em u{text-decoration:none;color:var(--ok);font-weight:700}
 </style>
 <div id="thp" role="dialog" aria-modal="true" aria-label="Theme"><div class="thw" id="thw"></div></div>
 <script>
