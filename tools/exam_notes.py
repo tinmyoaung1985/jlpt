@@ -12,6 +12,7 @@ import json,re,sys,os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import exam_words as W
 MAX=4
+import wakachi
 def run():
     KJ=re.compile('[一-鿿]'); KL={k[0]:W.LV.index(k[1]) for k in json.load(open(W.R+'kanji.json',encoding='utf8'))['k']}
     N=json.load(open(W.R+'tools/exam_notes.json',encoding='utf8')); d=json.load(open(W.R+'exam.json',encoding='utf8')); miss={}; n=0
@@ -42,6 +43,7 @@ def run():
             gap=lambda h: (W.LV.index(W.H[h][0]) if h in W.H else 5)-lv
             J=sorted(J,key=lambda j:(j[0]>=q0,not hard(j[2]),-gap(j[2]),j[:2]))[:MAX]
         J.sort(key=lambda j:j[:2])
+        if x['lv'] in wakachi.LVS: J=[[*j[:4],wakachi.text(j[4])] for j in J]      # a space between phrases
         x['j']=J; n+=len(J)
     open(W.R+'exam.json','w',encoding='utf8').write(json.dumps(d,ensure_ascii=False,separators=(',',':')))
     print('notes:',n)
