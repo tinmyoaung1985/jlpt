@@ -40,5 +40,19 @@ Models in this repo, written after the official sample papers of each level (com
 - Writing questions: the wrong spellings use look-alike kanji or kanji with the same reading, all of that level or easier.
 - The rules under "All question types" hold for every level.
 
+## Level check before publishing (the owner's wish of 31 December 2026: check against the real level, publish the hard ones)
+Every new question or passage goes through this check after it is written. Only what passes is published.
+1. Type: only types the real exam of that level has. Reading, with the length of the passage in characters (jlpt.jp, 大問のねらい):
+   - N1: 短文 200, 内容理解 500, 長文 1000, 統合理解 600 (A and B together), 主張理解 1000, 情報検索 700
+   - N2: 短文 200, 内容理解 500, 統合理解 600, 主張理解 900, 情報検索 700 (no 長文: 主張理解 is the long one)
+   - N3: 短文 150-200, 内容理解 350, 長文 550, 情報検索 600 (no 統合理解, no 主張理解)
+   - N4: 短文 100-200, 内容理解 450, 情報検索 400
+   - N5: 短文 80, 内容理解 250, 情報検索 250
+   `python3 tools/level_check.py ID ID ...` with the new ids must say 0 outside.
+2. Not above the level: the tested word, pattern or kanji is of that level, and everything needed to find the answer is of that level or easier.
+3. Not below the level: a learner who has only passed the level below must not be able to answer it. If the tested point is of a lower level, or the answer can be found by matching words, it is too easy: rewrite it.
+4. Beside the real thing: put the question next to the model of the same type and level (named above). It must be at least as hard in the thinking it asks for. For each wrong option name the reason a learner of that level would choose it; an option nobody would choose is replaced.
+5. A question that fails is rewritten once or twice, then dropped. Fewer good questions are better than the full number. If too few pass on a day, publish nothing that day and say so; the next run goes on with the same topic. The owner is content with every other day.
+
 ## Older questions
 When older questions are reviewed, bring those that fall short up to this standard: an option that drops out at a glance, a right answer that stands out, a clue beside the gap, a second possible answer, an unnatural sentence. Keep the tested point, the id and the place in the file; change the sentence, the options or the explanation. A question that already meets the standard stays as it is.
