@@ -1438,7 +1438,7 @@ const EX=(()=>{const X=$('exm');let D=null,L='N1',K='A',x=null,pk=[],od=[],bk=-1
   let WI=null;const find=(h,y)=>{if(!WI){WI={};VA.forEach(o=>{for(const k of [o.h+'|'+(o.y||''),o.h])(WI[k]=WI[k]||o)})}return WI[h+'|'+y]||WI[h]};
   /* one list, in the order of the passage; words the app has a page for open it (›) */
   /* reading over the kanji only: 流す -> 流(なが)す */
-  const rubyW=(w,y)=>{if(!y||y===w||!/[一-鿿々]/.test(w))return esc(w);const P=w.match(/[一-鿿々〆ヶ0-9０-９]+|[^一-鿿々〆ヶ0-9０-９]+/g),K=p=>/[一-鿿々]/.test(p),hk=s=>s.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)),q=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),rb=(a,b)=>`<ruby class="fl">${esc(a)}<rt>${esc(b)}</rt></ruby>`,m=new RegExp('^'+P.map(p=>K(p)?'(.+?)':q(hk(p))).join('')+'$').exec(hk(y));let i=1;return m?P.map(p=>K(p)?rb(p,m[i++]):esc(p)).join(''):rb(w,y)};
+  const rubyW=(w,y)=>{if(!y||y===w||!/[一-鿿々]/.test(w))return esc(w);const P=w.match(/[一-鿿々〆ヶ0-9０-９]+|[^一-鿿々〆ヶ0-9０-９]+/g),K=p=>/[一-鿿々]/.test(p),hk=s=>s.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)),q=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),rb=(a,b)=>`<ruby class="fl">${esc(a)}<rt>${esc(b)}</rt></ruby>`,m=new RegExp('^'+P.map(p=>K(p)?'(.+?)':q(hk(p.replace(/[~～〜]/g,'')))).join('')+'$').exec(hk(y.replace(/[~～〜]/g,'')));let i=1;return m?P.map(p=>K(p)?rb(p,m[i++]):esc(p)).join(''):rb(w,y)};
   const wordsOf=x=>{const li=LV.indexOf(x.lv),L=x.w.map(w=>[w,find(w[0],w[1])]).filter(([w,o])=>o?LV.indexOf(o.vl)>=li:w[2]);if(!L.length)return'';
     const row=([w,o])=>{const y=o?o.y:w[1],c=`<span class="jpf nofu"><b>${rubyW(w[0],y)}</b></span><span>${esc(w[2]||o.m)}</span>`;return o?`<button class="exl" data-ew="${o.id}">${c}<i class="exa">›</i></button>`:`<div class="exl">${c}<i class="exa"></i></div>`};
     return `<details class="exe exd"${L.length<=30?' open':''}><summary>လေ့လာရန် စကားလုံးများ <i>${L.length}</i></summary>${L.map(row).join('')}</details>`};
@@ -1878,7 +1878,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='236';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='237';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
