@@ -362,7 +362,8 @@ button.rel b{min-width:6em;max-width:55%}
 .qbar i{display:block;height:100%;background:var(--acc)}
 .inst{font-family:"Noto Sans JP",sans-serif;font-size:13.5px;line-height:1.7;color:var(--mut)}
 .inst small{display:block;font-family:"Noto Sans Myanmar",sans-serif;font-size:12.5px}
-.qs{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0 14px;font-family:"Noto Sans JP",sans-serif;font-size:19px;line-height:2.2}
+.qs{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0 14px;font-family:"Noto Sans JP",sans-serif;font-size:19px;line-height:2.2;white-space:pre-line}
+.qpic{display:block;text-align:center;font-size:30px;line-height:1.5;margin-top:10px}.qpic svg{width:150px;height:120px;color:var(--ink)}
 .qs.big{text-align:center;font-size:30px;font-weight:700;line-height:1.6}
 .qs.big small{display:block;font-size:14px;font-weight:400;color:var(--mut);font-family:"Noto Sans Myanmar",sans-serif}
 .qs.mym{font-family:"Noto Sans Myanmar",sans-serif;font-size:18px;text-align:center}
@@ -1036,6 +1037,13 @@ function pickIds(ids,n){const T=today();
   const due=shuf(ids.filter(id=>M.srs[id]&&M.srs[id].d<=T)),neu=shuf(ids.filter(id=>!M.srs[id])),rest=shuf(ids.filter(id=>M.srs[id]&&M.srs[id].d>T));
   return [...due,...neu,...rest].slice(0,n)}
 const npr=r=>r.replace(/[()（）\-]/g,''),npl=a=>[...new Set(a.map(npr))].join('・');
+/* the asked word is underlined in each sentence of a usage question, as in the real exam */
+/* picture questions of N5: emoji to count, or a small drawing */
+const IL={N3:{yomi:'＿＿のことばの読み方として最もよいものを、1・2・3・4から一つえらびなさい。',hyo:'＿＿のことばを漢字で書くとき、最もよいものを、1・2・3・4から一つえらびなさい。',bun:'（　　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。',iikae:'＿＿に意味が最も近いものを、1・2・3・4から一つえらびなさい。',yoho:'つぎのことばの使い方として最もよいものを、1・2・3・4から一つえらびなさい。'},
+  N4:{yomi:'＿＿の ことばは ひらがなで どう かきますか。%',hyo:'＿＿の ことばは どう かきますか。%',bun:'（　　）に なにを いれますか。%',iikae:'＿＿と だいたい おなじ いみの ものは どれですか。%',yoho:'つぎの ことばの つかいかたで いちばん いい ものを 1・2・3・4から ひとつ えらんで ください。',fill:'（　　）に 何を 入れますか。%',star:'★に 入る ものは どれですか。%'}};IL.N5=IL.N4;
+const inst=(t,l)=>IL[l]&&IL[l][t]?IL[l][t].replace('%','1・2・3・4から いちばん いい ものを ひとつ えらんで ください。'):I[t][0];
+const PIC={clock3:'<svg viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" role="img" aria-label="clock"><circle cx="60" cy="50" r="42"/><path d="M60 50V18M60 50H82M60 10v3M60 87v3M20 50h3M97 50h3"/></svg>',undertable:'<svg viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" role="img" aria-label="table"><path d="M12 28H108M20 28V90M100 28V90"/><text x="60" y="84" font-size="34" text-anchor="middle" stroke="none" fill="#000">🐈</text></svg>'},picOf=p=>p?`<span class="qpic" data-nl="1">${PIC[p]||esc(p)}</span>`:'';
+const ulw=(s,w)=>{for(let n=w.length;n>=Math.ceil(w.length/2);n--){const i=s.indexOf(w.slice(0,n));if(i>=0)return esc(s.slice(0,i))+'<span class="ul">'+esc(s.slice(i,i+n))+'</span>'+esc(s.slice(i+n))}return esc(s)};
 function mkq(o){o.pick=null;const ord=shuf(o.opts.map((t,i)=>i));o.opts=ord.map(i=>o.opts[i]);if(o.om)o.om=ord.map(i=>o.om[i]);o.ans=ord.indexOf(0);return o}
 const I={
   yomi:['＿＿の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。','ကန်ဂျီရဲ့ ဖတ်သံ မှန်ကို ရွေးပါ'],
@@ -1101,7 +1109,7 @@ const B={
     const ex=new Set([...na,...o.grp.filter(g=>g.gid==='same').flatMap(g=>g.ids.filter(Boolean).map(x=>x.id))]);const d=samePos(o,ex).slice(0,3);
     return mkq({t:'iikae',id,body:`<div class="qs big"><span class="ul">${esc(o.h)}</span></div>`,opts:[a.h,...d.map(x=>x.h)],om:[a.m,...d.map(x=>x.m)],note:`${esc(o.h)} = ${esc(o.m)}`})},
   bun(it){const id=V.head[it.w];const p=it.s.split('（　）');
-    return mkq({t:'bun',id,body:`<div class="qs">${esc(p[0])}<span class="blank">　</span>${esc(p[1]||'')}</div>`,opts:it.o.slice(),om:it.o.map(()=>''),my:0,tr:it.my,fill:x=>`<div class="qs">${esc(p[0])}<span class="blank f">${esc(x)}</span>${esc(p[1]||'')}</div>`,note:`${esc(it.w)} = ${esc(meanOf(it.w))}`})},
+    return mkq({t:'bun',id,body:`<div class="qs">${esc(p[0])}<span class="blank">　</span>${esc(p[1]||'')}${picOf(it.pic)}</div>`,opts:it.o.slice(),om:it.o.map(()=>''),my:0,tr:it.my,fill:x=>`<div class="qs">${esc(p[0])}<span class="blank f">${esc(x)}</span>${esc(p[1]||'')}${picOf(it.pic)}</div>`,note:`${esc(it.w)} = ${esc(meanOf(it.w))}`})},
   bunx(id){const o=BY[id],[jp,my]=o.ex,m=jp.match(/^(.*?)\{(.*?)\}(.*)$/);
     const same=new Set(o.grp.filter(g=>g.gid==='same').flatMap(g=>g.ids.filter(Boolean).map(x=>x.id)));same.add(id);
     o.grp.filter(g=>g.gid==='topic').forEach(g=>g.ids.forEach(x=>x&&same.add(x.id)));const conf=[];
@@ -1141,7 +1149,7 @@ const B={
   iix(it){const id=V.head[it.w]||null,m=it.s.match(/^(.*?)〔(.*?)〕(.*)$/);
     return mkq({t:'iikae',id,body:`<div class="qs">${esc(m[1])}<span class="ul">${esc(m[2])}</span>${esc(m[3])}</div>`,opts:it.o.slice(),tr:it.my,note:id?esc(it.w)+' = '+esc(BY[id].m):''})},
   yoho(it){const id=V.head[it.w];
-    return mkq({t:'yoho',id,body:`<div class="qs big">${esc(it.w)}</div>`,opts:it.o.slice(),note:esc(it.ex),small:1})},
+    return mkq({t:'yoho',id,body:`<div class="qs big">${esc(it.w)}</div>`,opts:it.o.slice(),uw:it.w,note:esc(it.ex),small:1})},
   fill(id){const q=shuf(Q.byF[id])[0],o=BY[id],seen=new Set([q.a,...fxNo(id)]),pl=[];
     for(const x of shuf(GA.filter(z=>z.lv===o.lv)))if(x.id!==id&&Q.byF[x.id]){const a=Q.byF[x.id][0].a;if(!seen.has(a)){seen.add(a);pl.push({a,g:x.gi})}}
     const L=q.a.length,near=pl.filter(p=>p.g!==o.gi&&Math.abs(p.a.length-L)<=2);
@@ -1210,9 +1218,9 @@ function startQuiz(code){
       const iik=n=>{const a=ap('iikae',n,B.iix);return [...a,...voc('iikae',n-a.length)]};
       const gram=(f,st)=>[...pickIds(gramIds('fill',qlv),f).map(B.fill),...pickIds(gramIds('star',qlv),st).map(B.star),...(PS.length?B.psg(shuf(PS)[0]):[])];
       if(qlv==='N1')list=[...voc('yomi',6),...bun(7),...iik(6),...ap('yoho',6,B.yoho),...gram(10,5)];
-      else if(qlv==='N2')list=[...voc('yomi',5),...ap('hyouki',5,B.hyo),...ap('gokei',3,B.gok),...bun(7),...iik(5),...ap('yoho',5,B.yoho),...gram(12,5)];
-      else if(qlv==='N3')list=[...voc('yomi',8),...ap('hyouki',6,B.hyo),...bun(11),...iik(5),...ap('yoho',5,B.yoho),...gram(13,5)];
-      else if(qlv==='N4')list=[...voc('yomi',7),...ap('hyouki',5,B.hyo),...bun(8),...iik(4),...ap('yoho',4,B.yoho),...gram(13,4)];
+      else if(qlv==='N2')list=[...ap('yomi',5,B.yomx),...ap('hyouki',5,B.hyo),...ap('gokei',3,B.gok),...bun(7),...iik(5),...ap('yoho',5,B.yoho),...gram(12,5)];
+      else if(qlv==='N3')list=[...ap('yomi',8,B.yomx),...ap('hyouki',6,B.hyo),...bun(11),...iik(5),...ap('yoho',5,B.yoho),...gram(13,5)];
+      else if(qlv==='N4')list=[...ap('yomi',7,B.yomx),...ap('hyouki',5,B.hyo),...bun(8),...iik(4),...ap('yoho',4,B.yoho),...gram(13,4)];
       else list=[...ap('yomi',7,B.yomx),...ap('hyouki',5,B.hyo),...bun(6),...iik(3),...gram(9,4)];
       V=keep;title=qlv+' 模擬テスト';break}
     case 'all-due':{const T0=today(),due=Object.keys(M.srs).filter(id=>BY[id]&&M.srs[id].d<=T0).sort((a,b)=>M.srs[a].d<M.srs[b].d?-1:1).slice(0,30);
@@ -1261,7 +1269,7 @@ function quizHome(){
     <h3 class="qh3">${TL('psg',S.lv)} — စာပိုဒ်</h3>
     <div class="psl">${VD.N1.auth.passages.map((P,i)=>P.lv!==S.lv?'':`<button data-q="p-${i}"><span class="lvtag">${P.lv}</span><b>${esc(P.title)}</b><span style="color:var(--mut);font-size:13px">ကွက်လပ် ၅</span></button>`).join('')}</div>`;
   return `<div class="qz"><div class="qstat"><div class="due"><b>${du}</b>ယနေ့ ပြန်လေ့ကျင့်ရန်</div><div><b>${nw}</b>မလေ့ကျင့်ရသေးတာ</div></div>
-    ${(()=>{const ml=isV?S.vlv:S.lv,MI={N1:['文字・語彙 ၂၅ ပုဒ် (読み6・文脈7・言い換え6・用法6)','文法 ၂၀ ပုဒ် (形式10・組み立て5・文章5)'],N2:['文字・語彙 ၃၀ ပုဒ် (読み5・表記5・語形成3・文脈7・言い換え5・用法5)','文法 ၂၂ ပုဒ် (形式12・組み立て5・文章5)'],N3:['文字・語彙 ၃၅ ပုဒ် (読み8・表記6・文脈11・言い換え5・用法5)','文法 ၂၃ ပုဒ် (形式13・組み立て5・文章5)'],N4:['文字・語彙 ၂၈ ပုဒ် (読み7・表記5・文脈8・言い換え4・用法4)','文法 ၂၁ ပုဒ် (形式13・組み立て4・文章4)'],N5:['文字・語彙 ၂၁ ပုဒ် (読み7・表記5・文脈6・言い換え3)','文法 ၁၇ ပုဒ် (形式9・組み立て4・文章4)']}[ml];
+    ${(()=>{const ml=isV?S.vlv:S.lv,MI={N1:['文字・語彙 ၂၅ ပုဒ် (読み6・文脈7・言い換え6・用法6)','文法 ၂၀ ပုဒ် (形式10・組み立て5・文章5)'],N2:['文字・語彙 ၃၀ ပုဒ် (読み5・表記5・語形成3・文脈7・言い換え5・用法5)','文法 ၂၂ ပုဒ် (形式12・組み立て5・文章5)'],N3:['文字・語彙 ၃၅ ပုဒ် (読み8・表記6・文脈11・言い換え5・用法5)','文法 ၂၃ ပုဒ် (形式13・組み立て5・文章5)'],N4:['文字・語彙 ၂၈ ပုဒ် (読み7・表記5・文脈8・言い換え4・用法4)','文法 ၂၁–၂၂ ပုဒ် (形式13・組み立て4・文章4–5)'],N5:['文字・語彙 ၂၁ ပုဒ် (読み7・表記5・文脈6・言い換え3)','文法 ၁၇ ပုဒ် (形式9・組み立て4・文章4)']}[ml];
       return `<button class="mock" data-q="mock"><b>${ml} 模擬テスト</b><span>${MI[0]}<br>${MI[1]}<br>${ml} စကားလုံး・သဒ္ဒါနဲ့ပဲ · တကယ့် ${ml} မေးခွန်းအစီအစဉ်အတိုင်း</span></button>`})()}
     ${body}
     ${wr.length?`<h3 class="qh3">မကြာခဏ မှားတာတွေ</h3><div class="grp open rl"><div class="items">${wr.map(o=>row(o,!isV,`<span class="mk n">✗${M.wrong[o.id]}</span>`)).join('')}</div></div>`:''}
@@ -1324,8 +1332,8 @@ function renderQuiz(){
   const optCls=my?'opt ymo':'opt',fv=['yomi','kword','khyo','kyomi','kimi'].includes(x.t)?'':(QZ.all&&o?o.vl||o.lv:QZ.lv)||'';
   m.innerHTML=`<div class="qz" style="--c:${c}"><div class="qtop"><span>${QZ.mock?'模擬テスト · ':''}${T[x.t]}${x.num?` · (${x.num})`:''}</span><span>${QZ.i+1} / ${L.length}</span><button class="qx" id="qhome">✕ ရပ်မယ်</button></div>
   <div class="qbar"><i style="width:${QZ.i/L.length*100}%"></i></div>
-  <div class="inst">${it[0]}<small>${it[1]}</small></div><div${done?'':' class="nofu"'}${fv?` data-fl="${fv}"${o&&o.sec==='voc'&&o.k?` data-fh="${esc(o.h)}" data-fy="${esc(o.y||'')}"`:''}`:''}>${body}</div>
-  <div class="opts"${fv&&!my&&!['hyo','doon'].includes(x.t)?` data-fl="${fv}"`:''}>${x.opts.map((a,i)=>`<button class="${optCls}${done&&i===x.ans?' ok':''}${done&&i===x.pick&&!isOk?' ng':''}" data-opt="${i}" ${done?'disabled':''} ${x.small?'style="font-size:15px"':''}><i>${i+1}</i><span>${esc(a)}${done&&x.om&&x.om[i]?`<em>${esc(x.om[i])}</em>`:''}</span></button>`).join('')}</div>
+  <div class="inst">${inst(x.t,QZ.all&&o?o.vl||o.lv:QZ.lv)}<small>${it[1]}</small></div><div${done?'':' class="nofu"'}${fv?` data-fl="${fv}"${o&&o.sec==='voc'&&o.k?` data-fh="${esc(o.h)}" data-fy="${esc(o.y||'')}"`:''}`:''}>${body}</div>
+  <div class="opts"${fv&&!my&&!['hyo','doon'].includes(x.t)?` data-fl="${fv}"`:''}>${x.opts.map((a,i)=>`<button class="${optCls}${done&&i===x.ans?' ok':''}${done&&i===x.pick&&!isOk?' ng':''}" data-opt="${i}" ${done?'disabled':''} ${x.small?'style="font-size:15px"':''}><i>${i+1}</i><span>${x.uw?ulw(a,x.uw):esc(a)}${done&&x.om&&x.om[i]?`<em>${esc(x.om[i])}</em>`:''}</span></button>`).join('')}</div>
   ${done?`<div class="fb"><div class="r ${isOk?'y':'n'}">${isOk?'✓ မှန်ပါတယ်':'✗ မှားသွားတယ် — အဖြေ: '+(x.ans+1)}</div>
    ${x.tr?`<div class="my">${esc(x.tr)}</div>`:''}${x.note?`<div class="pt">${x.note}</div>`:''}
    ${o?`<button class="more" id="qdet" data-id="${o.id}">${o.sec==='voc'?'စကားလုံး':o.sec==='kan'?'ကန်ဂျီ':'ပုံစံ'} အသေးစိတ် ကြည့်မယ်</button>`:''}</div>
@@ -1846,7 +1854,7 @@ P.addEventListener('click',e=>{if(e.target===P){P.classList.remove('on');return}
  save(t)});
 }
 </script>
-<script>const APPV='227';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+<script>const APPV='228';if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
 (function(){let busy=false;const chk=()=>{if(busy||document.hidden)return;busy=true;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==APPV){try{if(window.__appBusy&&__appBusy())return}catch(e){}location.reload()}}).catch(()=>{}).finally(()=>busy=false)};document.addEventListener('visibilitychange',chk);window.addEventListener('focus',chk);setTimeout(chk,3000)})();</script>
 </body>
 </html>
