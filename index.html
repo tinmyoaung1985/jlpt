@@ -39,7 +39,7 @@ ruby rt{font-size:.55em;font-weight:400}
 .fsa{text-align:center;font:500 15px/1.7 "Noto Sans JP","Noto Sans Myanmar",sans-serif;color:var(--ink);margin:-6px 0 10px}.fsa b{color:var(--acct);margin-inline-end:6px}.fsa em{font-style:normal;font-size:11px;font-weight:700;color:var(--mut);margin-inline-start:3px}.fsa i{font-style:normal;color:var(--mut);margin:0 4px}
 </style>
 <script>/* APPV: version. HV, HH: written by tools/build.py; the address of a data file carries its fingerprint, so it is loaded again only when it changed */
-const APPV='266',HV='266',HH={"data.json":"6c9f4f37","quiz.json":"b6825171","furi.json":"74befa56","kanji.json":"f08c46c7","mock.json":"259f5347","vocab.json":"bfb91e8d","vocab_n2.json":"a90be305","vocab_n3.json":"c2d06fee","vocab_n4.json":"c20edcf6","vocab_n5.json":"5109bf73","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"26077666"};
+const APPV='267',HV='267',HH={"data.json":"6c9f4f37","quiz.json":"b6825171","furi.json":"74befa56","kanji.json":"f08c46c7","mock.json":"259f5347","vocab.json":"bfb91e8d","vocab_n2.json":"a90be305","vocab_n3.json":"c2d06fee","vocab_n4.json":"c20edcf6","vocab_n5.json":"5109bf73","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"26077666"};
 const hu=f=>f+'?h='+(HV===APPV&&HH[f]||'v'+APPV);</script>
 <script>
 window.TPAL={
@@ -278,7 +278,7 @@ nav button[aria-pressed=true]{color:light-dark(var(--hd),color-mix(in srgb,var(-
 .shd{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:6px;padding:calc(var(--sat) + 6px) 8px 6px;background:var(--c);color:#fff}
 .shd button{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:10px;min-width:44px;min-height:44px;font-size:18px}
 .bk2{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:3;min-height:48px;padding:0 20px;border:0;border-radius:24px;background:var(--hd);color:#fff;font:inherit;font-size:15px;box-shadow:0 8px 22px rgba(0,0,0,.35);touch-action:manipulation}.sheet>.bk2{zoom:1!important}.shd button{touch-action:manipulation;position:relative}
-.shd .gt{flex:1;min-width:0;font-size:12.5px;line-height:1.65;padding:0 2px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}.shd button{flex:none}html .shd [data-fu][aria-pressed=true]{background:#fff!important;color:var(--hd)!important;font-weight:700}
+.shd .gt{flex:1;min-width:0;font-size:12.5px;line-height:1.65;padding:0 2px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}.shd button{flex:none}
 .dbody{max-width:760px;margin:0 auto;padding:16px 14px}
 .dp{font-family:"Noto Sans JP",sans-serif;font-size:26px;font-weight:700;line-height:1.9;margin:0 0 6px;border-bottom:3px solid var(--c);padding-bottom:6px}
 .dp small{font-size:13px;color:var(--mut);font-weight:400;margin-inline-end:8px;font-family:sans-serif}
@@ -311,7 +311,7 @@ button.rel b{min-width:6em;max-width:55%}
 .my{color:var(--mut);font-size:15px;transition:filter .2s}
 .hidetr .my{filter:blur(6px);cursor:pointer}
 .sheet.hidm .rel:not(.pk)>span,.sheet.hidm .kex:not(.pk)>span:not(.say),.sheet.hidm .chip small.cm,.sheet.hidm .mean:not(.pk) .v,.sheet.hidm .exm:not(.pk),.sheet.hidm:not(:has(.mean.pk)) .gm{filter:blur(7px);-webkit-user-select:none;user-select:none}
-.bk2.hm2{left:auto;right:max(14px,env(safe-area-inset-right))}.bk2.hm2[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.bk2.fu2{width:52px;min-height:52px;padding:0;border-radius:50%;font-size:20px;font-weight:700}.bk2.fu2[aria-pressed=true]{background:var(--ink);color:var(--bg)}.bk2.hm2{left:auto;right:max(14px,env(safe-area-inset-right))}.bk2.hm2[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .lab{color:light-dark(var(--c),color-mix(in srgb,var(--c) 42%,#fff));color:light-dark(var(--c),oklch(from var(--c) max(l,.82) max(c,.09) h));font-weight:700;margin-inline-end:4px}
 .hl{color:light-dark(var(--c),color-mix(in srgb,var(--c) 42%,#fff));color:light-dark(var(--c),oklch(from var(--c) max(l,.82) max(c,.09) h));font-weight:700;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--c) 55%,transparent);text-decoration-thickness:1.5px;text-underline-offset:3px}
 
@@ -784,7 +784,7 @@ const HMT=['အဓိပ္ပါယ်ဖုံး','အဓိပ္ပါယ�
 const hmB=(a='')=>`<button data-hm="1" ${a} aria-pressed="${S.hideM}">${HMT[+S.hideM]}</button>`;
 function setHide(v){S.hideM=v;document.querySelectorAll('[data-hm]').forEach(b=>{b.setAttribute('aria-pressed',v);b.textContent=HMT[+v]});const l=$('lst');if(l&&S.sec!=='gram')l.classList.toggle('hidem',v);if($('hm2'))$('sheet').classList.toggle('hidm',v);document.querySelectorAll('.pk').forEach(x=>x.classList.remove('pk'))}
 window.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest('.sheet.hidm .rel:not(.pk),.sheet.hidm .kex:not(.pk),.sheet.hidm .mean:not(.pk),.sheet.hidm .exm:not(.pk),.hidem .it:not(.pk)');if(!r||e.target.closest('[data-rx],.say'))return;e.stopPropagation();e.preventDefault();r.classList.add('pk')},true);
-function drawD(){drawD0();if(!$('bk2'))$('sheet').insertAdjacentHTML('beforeend','<button id="bk2" class="bk2" aria-label="နောက်သို့">← ပြန်သွားမယ်</button>');const hv=!!(cur&&cur.sec!=='gram');$('sheet').classList.toggle('hidm',hv&&S.hideM);if(hv&&!$('hm2'))$('sheet').insertAdjacentHTML('beforeend',`<button id="hm2" data-hm="1" class="bk2 hm2" aria-pressed="${S.hideM}">${S.hideM?HMT[1]:HMT[0]}</button>`);addSay();KSO.show(cur&&cur.sec==='kan'?cur:null);kanMark()}
+function drawD(){drawD0();if(!$('fu2'))$('sheet').insertAdjacentHTML('beforeend',`<button id="fu2" data-fu="1" class="bk2 fu2 nofu" aria-label="ふりがな ဖွင့်/ပိတ်" aria-pressed="${document.body.classList.contains('furi')}">ふ</button>`);const hv=!!(cur&&cur.sec!=='gram');$('sheet').classList.toggle('hidm',hv&&S.hideM);if(hv&&!$('hm2'))$('sheet').insertAdjacentHTML('beforeend',`<button id="hm2" data-hm="1" class="bk2 hm2" aria-pressed="${S.hideM}">${S.hideM?HMT[1]:HMT[0]}</button>`);addSay();KSO.show(cur&&cur.sec==='kan'?cur:null);kanMark()}
 /* stroke order animation (KanjiVG data, loaded per level on first use) */
 const KSO=(()=>{const D={},NS='http://www.w3.org/2000/svg';let run=0,P=[],T=[],at=0,play=false,slow=false,num=true,box=null,o=null;
   const load=l=>D[l]||(D[l]=fetch(hu('strokes_'+l.toLowerCase()+'.json')).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete D[l];throw e}));
@@ -813,7 +813,7 @@ function drawD0(){
   const o=cur,i=seq.indexOf(o.id),sh=$('sheet'),isV=o.sec==='voc';
   if(o.sec==='kan'){sh.style.setProperty('--c','var(--kan)');const secK=(cls,t,v)=>v?`<div class="sec ${cls}"><h3>${t}</h3><div class="v">${v}</div></div>`:'';
     const acts=`<div class="acts"><button id="lb" class="${M.learned[o.id]?'on':''}">${M.learned[o.id]?'✓ မှတ်မိပြီ':'မှတ်မယ်'}</button><button id="sb" class="${M.star[o.id]?'son':''}">${M.star[o.id]?'★ သိမ်းထားပြီ':'☆ သိမ်းမယ်'}</button></div><div class="fcount">${i+1} / ${seq.length}</div>`;
-    const top=`<div class="shd"><button id="bk" aria-label="နောက်သို့">←</button><div class="gt">${o.kl} 漢字 · <span class="gm">${esc(o.m)}</span></div><button data-fu="1" aria-label="ふりがな ဖွင့်/ပိတ်" aria-pressed="${document.body.classList.contains('furi')}">ふ</button><button id="pv" aria-label="ယခင်" ${i<=0?'disabled':''}>‹</button><button id="nx" aria-label="နောက်" ${i>=seq.length-1?'disabled':''}>›</button><button data-home="1" aria-label="ပင်မစာမျက်နှာ (Home) ကို သွားမယ်">✕</button></div>`;
+    const top=`<div class="shd"><button id="bk" aria-label="နောက်သို့">←</button><div class="gt">${o.kl} 漢字 · <span class="gm">${esc(o.m)}</span></div><button id="pv" aria-label="ယခင်" ${i<=0?'disabled':''}>‹</button><button id="nx" aria-label="နောက်" ${i>=seq.length-1?'disabled':''}>›</button><button data-home="1" aria-label="ပင်မစာမျက်နှာ (Home) ကို သွားမယ်">✕</button></div>`;
     const same=[...new Set(o.on)].flatMap(r=>KD[o.kl].filter(x=>x!==o&&x.on.includes(r))).filter((x,j,a)=>a.indexOf(x)===j).slice(0,16);
     sh.innerHTML=top+`<div class="dbody"><div class="vk"><div class="kso" id="kso"><button class="kbig ksgo" data-ks="open" aria-label="${esc(o.k)} ရေးပုံအစဉ် ကြည့်မယ်">${esc(o.k)}<small>✎ နှိပ်ရင် ရေးပြမယ်</small></button></div><div class="kmeta">${o.st} ချက် · ${o.kl}${o.bl==='name'?' · 人名用 (နာမည်သုံး)':''}</div></div>
     ${secK('mean','အဓိပ္ပါယ်',esc(o.m))}
@@ -824,7 +824,7 @@ function drawD0(){
   sh.style.setProperty('--c',isV?'var(--red)':GC(o.g.color));
   const sec=(cls,t,v)=>v?`<div class="sec ${cls}"><h3>${t}</h3><div class="v">${v}</div></div>`:'';
   const acts=`<div class="acts"><button id="lb" class="${M.learned[o.id]?'on':''}">${M.learned[o.id]?'✓ မှတ်မိပြီ':'မှတ်မယ်'}</button><button id="sb" class="${M.star[o.id]?'son':''}">${M.star[o.id]?'★ သိမ်းထားပြီ':'☆ သိမ်းမယ်'}</button></div><div class="fcount">${i+1} / ${seq.length}</div>`;
-  const top=`<div class="shd"><button id="bk" aria-label="နောက်သို့">←</button><div class="gt">${isV?`${o.vl} ${o.nan?'漢字':'語彙'} · ${esc(/[~～]/.test(o.tn)?o.tn:o.tn.split('・')[0])}`:`${o.lv} · ${esc(o.g.name)}`}</div><button data-fu="1" aria-label="ふりがな ဖွင့်/ပိတ်" aria-pressed="${document.body.classList.contains('furi')}">ふ</button><button id="pv" aria-label="ယခင်" ${i<=0?'disabled':''}>‹</button><button id="nx" aria-label="နောက်" ${i>=seq.length-1?'disabled':''}>›</button><button data-home="1" aria-label="ပင်မစာမျက်နှာ (Home) ကို သွားမယ်">✕</button></div>`;
+  const top=`<div class="shd"><button id="bk" aria-label="နောက်သို့">←</button><div class="gt">${isV?`${o.vl} ${o.nan?'漢字':'語彙'} · ${esc(/[~～]/.test(o.tn)?o.tn:o.tn.split('・')[0])}`:`${o.lv} · ${esc(o.g.name)}`}</div><button id="pv" aria-label="ယခင်" ${i<=0?'disabled':''}>‹</button><button id="nx" aria-label="နောက်" ${i>=seq.length-1?'disabled':''}>›</button><button data-home="1" aria-label="ပင်မစာမျက်နှာ (Home) ကို သွားမယ်">✕</button></div>`;
   if(isV){
     const SM=new Set(SYN(o).map(x=>x.id));
     const gr=o.grp.filter(g=>g.gid!=='same'&&!(g.gid==='topic'&&VD[o.vl].afx.has(g.nm))).sort((a,b)=>({affix:0,topic:1}[a.gid]??2)-({affix:0,topic:1}[b.gid]??2)).map(g=>`<div class="sec${g.gid==='affix'||VD[o.vl].afx.has(g.nm)?' nofu':''}"><h3>${/^ဖတ်ရခက်/.test(g.nm)?'ဖတ်ရခက်တဲ့ တခြားစကားလုံးများ':GN[g.gid]+' · '+esc(g.nm)}</h3>${VD[o.vl].n[g.nm]?`<div class="my" style="font-size:13.5px">${esc(VD[o.vl].n[g.nm])}</div>`:''}<div class="chips">${(g.gid==='topic'?[...g.ids.filter(x=>x&&SM.has(x.id)),...g.ids.filter(x=>x&&!SM.has(x.id)&&x.pos===o.pos)]:g.ids.filter(Boolean)).map(x=>`<button class="chip${x.id===o.id?' me':''}${SM.has(x.id)&&g.gid==='topic'?' sm':''}" data-id="${x.id}">${SM.has(x.id)&&g.gid==='topic'?'≈ ':''}${esc(x.h)}${x.k&&g.ids.some(z=>z&&z!==x&&z.h===x.h)?`<small> ${esc(x.y)}</small>`:''}</button>`).join('')}</div>
@@ -964,7 +964,10 @@ const P={q:[],i:0,on:false,run:0,name:'',wl:null,full:true,
   stop(){this.pause();LP.at();this.bar(false);LP.pill()},
   async lock(v){try{if(v&&'wakeLock' in navigator&&!this.wl)this.wl=await navigator.wakeLock.request('screen');if(!v&&this.wl){this.wl.release();this.wl=null}}catch(e){}},
   bar(v){if(!v){document.body.style.overflow='';const b0=$('pbr');if(b0){b0.classList.remove('full');b0.innerHTML=''}}let b=$('pbr');if(!b){b=document.createElement('div');b.id='pbr';document.body.appendChild(b)}b.hidden=!v;document.body.classList.toggle('plon',v);if(!v)$('pst')&&$('pst').remove()},
-  show(t,l){const e=$('pcur');if(e){e.textContent=t.replace(/\u2060/g,'');e.className='pcur '+(l==='my'?'m':'j')}document.querySelectorAll('#pbr .fseg').forEach(x=>x.classList.toggle('now',x.dataset.t===t));const n=document.querySelector('#pbr .fseg.now');if(n)try{n.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}},
+  show(t,l){const e=$('pcur');if(e){e.textContent=t.replace(/\u2060/g,'');e.className='pcur '+(l==='my'?'m':'j')}document.querySelectorAll('#pbr .fseg').forEach(x=>x.classList.toggle('now',x.dataset.t===t));const n=document.querySelector('#pbr .fseg.now');if(n)try{this.see(n)}catch(e){}},
+  /* the sentence being read and its Burmese translation under it are both brought into view; if there is no room for both, the sentence stands at the top */
+  see(n){let m=n.nextElementSibling;if(!m||!m.classList.contains('m'))m=n;let c=n.closest('.fx');if(!c||c.scrollHeight<=c.clientHeight+1||getComputedStyle(c).overflowY==='visible')c=n.closest('.fbody');
+    const b=c.getBoundingClientRect(),t=n.getBoundingClientRect().top-b.top-10,e=m.getBoundingClientRect().bottom-b.bottom+14,y=t<0?t:e>0?Math.min(e,t):0;if(Math.abs(y)>1)c.scrollBy({top:y,behavior:'smooth'})},
   draw(){const b=$('pbr');if(!b||b.hidden)return;if(this._touch){this._pend=true;return}const o=BY[this.q[this.i]];gpSet(this.q[this.i],(this.gn&&this.gn[this.q[this.i]])||'');const hd=o?(o.sec==='gram'?clean(o.p):o.h):'';
     b.classList.toggle('full',!!this.full);document.body.style.overflow=this.full?'hidden':'';
     if(this.full&&o){const gn=(this.gn&&this.gn[this.q[this.i]])||this.name;
@@ -1425,7 +1428,7 @@ document.addEventListener('click',e=>{
   if(t.classList.contains('xr')){if($('sheet').classList.contains('on')&&BY[d.id]){XB.push([cur.id,seq,$('sheet').scrollTop]);cur=BY[d.id];seq=poolOf(cur).map(x=>x.id);if(!seq.includes(d.id))seq=[d.id];drawD();jumpTop();try{history.pushState({d:1,x:1},'')}catch(e){}}else openD(d.id);return}
   if(t.classList.contains('my')){if(S.hideTr)t.style.filter='none';return}
   switch(t.id){
-    case 'bk':case 'bk2':goBack();break;
+    case 'bk':goBack();break;
     case 'pv':step(-1);break;case 'nx':step(1);break;
     case 'lb':M.learned[cur.id]?delete M.learned[cur.id]:M.learned[cur.id]=1;save();drawD();header();break;
     case 'sb':M.star[cur.id]?delete M.star[cur.id]:M.star[cur.id]=1;save();drawD();break;
@@ -1723,11 +1726,11 @@ const roots=()=>[document.querySelector('main'),document.querySelector('.sheet')
 let pend=false;const mo=new MutationObserver(()=>{if(!on||!FD||pend)return;pend=true;requestAnimationFrame(()=>{pend=false;mo.disconnect();roots().forEach(walk);obs()})});
 function obs(){roots().forEach(r=>mo.observe(r,{childList:true,subtree:true,characterData:true}))}
 async function load(){if(FD)return;if(!loading)loading=fetch(hu('furi.json')).then(r=>r.json()).then(d=>{FD=d});await loading}
-async function set(v){on=v;const b=document.getElementById('fub');b.setAttribute('aria-pressed',v);document.querySelectorAll('.shd [data-fu]').forEach(x=>x.setAttribute('aria-pressed',v));document.body.classList.toggle('furi',v);try{localStorage.setItem('jlptg-furi',v?'1':'0')}catch(e){}
+async function set(v){on=v;const b=document.getElementById('fub');b.setAttribute('aria-pressed',v);document.querySelectorAll('.sheet [data-fu]').forEach(x=>x.setAttribute('aria-pressed',v));document.body.classList.toggle('furi',v);try{localStorage.setItem('jlptg-furi',v?'1':'0')}catch(e){}
  if(v){b.style.opacity=.6;try{await load()}catch(e){}b.style.opacity='';mo.disconnect();roots().forEach(walk);obs();window.__furiP()}}
 document.getElementById('fub').addEventListener('click',e=>{e.stopPropagation();set(!on)});
-/* the same switch in the header of a word, pattern or kanji page */
-document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.shd [data-fu]')){e.stopPropagation();set(!on)}},true);
+/* the same switch at the bottom left of a word, pattern or kanji page */
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.sheet [data-fu]')){e.stopPropagation();set(!on)}},true);
 let v0=false;try{v0=localStorage.getItem('jlptg-furi')==='1'}catch(e){}if(v0)set(true);
 })();
 </script>
