@@ -39,7 +39,7 @@ ruby rt{font-size:.55em;font-weight:400}
 .fsa{text-align:center;font:500 15px/1.7 "Noto Sans JP","Noto Sans Myanmar",sans-serif;color:var(--ink);margin:-6px 0 10px}.fsa b{color:var(--acct);margin-inline-end:6px}.fsa em{font-style:normal;font-size:11px;font-weight:700;color:var(--mut);margin-inline-start:3px}.fsa i{font-style:normal;color:var(--mut);margin:0 4px}
 </style>
 <script>/* APPV: version. HV, HH: written by tools/build.py; the address of a data file carries its fingerprint, so it is loaded again only when it changed */
-const APPV='260',HV='260',HH={"data.json":"6c9f4f37","quiz.json":"b6825171","furi.json":"74befa56","kanji.json":"f08c46c7","mock.json":"259f5347","vocab.json":"d6848688","vocab_n2.json":"a90be305","vocab_n3.json":"c2d06fee","vocab_n4.json":"c20edcf6","vocab_n5.json":"5109bf73","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"f6c98fa7"};
+const APPV='261',HV='261',HH={"data.json":"6c9f4f37","quiz.json":"b6825171","furi.json":"74befa56","kanji.json":"f08c46c7","mock.json":"259f5347","vocab.json":"d6848688","vocab_n2.json":"a90be305","vocab_n3.json":"c2d06fee","vocab_n4.json":"c20edcf6","vocab_n5.json":"5109bf73","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"f6c98fa7"};
 const hu=f=>f+'?h='+(HV===APPV&&HH[f]||'v'+APPV);</script>
 <script>
 window.TPAL={
@@ -1271,7 +1271,7 @@ function startQuiz(code){
 /* how many questions there are and how many one round asks; a type with none at this level has no button */
 const mmD=n=>String(n).replace(/\d/g,d=>'၀၁၂၃၄၅၆၇၈၉'[d]),ofN=(t,n)=>t<=n?mmD(t)+' ပုဒ်':mmD(t)+' ပုဒ်ထဲက '+mmD(n);
 function kanHome(p,du,nw,wr,btn){const n=t=>kids(t).length,qN=(c,n)=>{const u=qLeft(c);return u[1]?ofN(u[0],n):mmD(u[0])+' ပုဒ် ✓ ပြီးပါပြီ'};
-  return `<div class="qz"><div class="qstat"><div class="due"><b>${du}</b>ယနေ့ ပြန်လေ့ကျင့်ရန်</div><div><b>${nw}</b>မလေ့ကျင့်ရသေးတာ</div></div>
+  return `<div class="qz">
   <button class="mock" data-q="k-mock" style="background:linear-gradient(120deg,var(--kan),var(--ind))"><b>${S.klv} 漢字テスト</b><span>熟語の読み 8 · 漢字表記 6 · 読み方 3 · 意味 3 = ၂၀ ပုဒ်<br>${S.klv} ကန်ဂျီ ${KD[S.klv].length} လုံးထဲက · A/B/C အဆင့်နဲ့ ရလဒ်ပြ</span></button>
   <div class="qgrid">
     ${n('kword')?btn('k-kword','問題1 熟語の読み','ကန်ဂျီစကားလုံး ဖတ်သံ · '+qN('k-kword',10)):''}
@@ -1308,7 +1308,7 @@ function quizHome(){
     ${btn('g-due','ပြန်လေ့ကျင့်ရန်',du?`ယနေ့ ${Math.min(du,20)} ပုဒ်`:'ယနေ့ မရှိသေး','alt wide',!du)}</div>
     <h3 class="qh3">${TL('psg',S.lv)} — စာပိုဒ်</h3>
     <div class="psl">${VD.N1.auth.passages.map((P,i)=>P.lv!==S.lv?'':`<button data-q="p-${i}"><span class="lvtag">${P.lv}</span><b>${esc(P.title)}</b><span style="color:var(--mut);font-size:13px">ကွက်လပ် ၅</span></button>`).join('')}</div>`;
-  return `<div class="qz"><div class="qstat"><div class="due"><b>${du}</b>ယနေ့ ပြန်လေ့ကျင့်ရန်</div><div><b>${nw}</b>မလေ့ကျင့်ရသေးတာ</div></div>
+  return `<div class="qz">
     ${(()=>{const ml=isV?S.vlv:S.lv,MI={N1:['文字・語彙 ၂၅ ပုဒ် (読み6・文脈7・言い換え6・用法6)','文法 ၂၀ ပုဒ် (形式10・組み立て5・文章5)'],N2:['文字・語彙 ၃၀ ပုဒ် (読み5・表記5・語形成3・文脈7・言い換え5・用法5)','文法 ၂၂ ပုဒ် (形式12・組み立て5・文章5)'],N3:['文字・語彙 ၃၅ ပုဒ် (読み8・表記6・文脈11・言い換え5・用法5)','文法 ၂၃ ပုဒ် (形式13・組み立て5・文章5)'],N4:['文字・語彙 ၂၈ ပုဒ် (読み7・表記5・文脈8・言い換え4・用法4)','文法 ၂၁–၂၂ ပုဒ် (形式13・組み立て4・文章4–5)'],N5:['文字・語彙 ၂၁ ပုဒ် (読み7・表記5・文脈6・言い換え3)','文法 ၁၇ ပုဒ် (形式9・組み立て4・文章4)']}[ml];
       return `<button class="mock" data-q="mock"><b>${ml} 模擬テスト</b><span>${MI[0]}<br>${MI[1]}<br>${ml} စကားလုံး・သဒ္ဒါနဲ့ပဲ · တကယ့် ${ml} မေးခွန်းအစီအစဉ်အတိုင်း</span></button>`})()}
     ${body}
