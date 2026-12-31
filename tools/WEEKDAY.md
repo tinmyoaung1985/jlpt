@@ -24,13 +24,13 @@ If there is not room for all of it, do the passages completely and less of this,
 
 How to judge:
 - Change only what is really wrong, misleading, unnatural or impossible to tell from a similar word. What is fine stays exactly as it is: the owner was unhappy when many meanings were changed at once and some got worse. Few or no changes is a good result.
-- Never touch a meaning the owner chose: the words in "keep" of the progress file (at least 浸る, 心強い, 好意的), and words that a commit message names as the owner's correction.
+- Never touch a meaning the owner chose: the words in "keep" of the progress file (at least 浸る, 心強い, 好意的, 充実), and words that a commit message names as the owner's correction.
 - Write new meanings yourself from the Japanese, not from a book, dictionary, website or older version. Short: verbs end in ～သည်, adjectives in ～သော; two senses separated by ၊.
 - Same meaning (synp, synp2) only if one word can stand for the other; when unsure move the pair to relp.
 - Never remove or reorder entries of "w" or "k", and never change ids, links or index numbers.
 
 ### 3. Progress: tools/meaning_review.json, shared with the Sunday check
-Go on where the last run stopped, whichever job it was, and write down the new place. If it does not exist, create it: {"commit": last commit of this run, "part": current part of the vocabulary and kanji, "next": index to start from, "done": [finished parts], "pairs": next synonym pair, "rel": next related pair, "gram": next grammar pattern, "quiz": next older question, "affix": date of the last full check, "read": [ids of reading items judged for difficulty], "kan": next kanji, "log": [{"date", what was read, what was changed}], "keep": ["浸る","心強い","好意的"]}. Add "read" and "kan" if they are missing. Order of parts: N1 words, N2 kanji, N2 words, N3 words, N1 kanji, N3 kanji, N4 words, N5 words, N4 and N5 kanji. "kan" is a separate place for the 40 kanji of day B, beginning with N2.
+Go on where the last run stopped, whichever job it was, and write down the new place. If it does not exist, create it: {"commit": last commit of this run, "part": current part of the vocabulary and kanji, "next": index to start from, "done": [finished parts], "pairs": next synonym pair, "rel": next related pair, "gram": next grammar pattern, "quiz": next older question, "affix": date of the last full check, "read": [ids of reading items judged for difficulty], "kan": next kanji, "log": [{"date", what was read, what was changed}], "keep": ["浸る","心強い","好意的","充実"]}. Add "read" and "kan" if they are missing. Order of parts: N1 words, N2 kanji, N2 words, N3 words, N1 kanji, N3 kanji, N4 words, N5 words, N4 and N5 kanji. "kan" is a separate place for the 40 kanji of day B, beginning with N2.
 
 ## Day A: new questions, 108 in all
 
