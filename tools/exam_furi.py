@@ -6,6 +6,9 @@ f = [[text number, start, kanji, reading], ...]; texts are numbered title, passa
 (table cells one by one), then each question followed by its options.
 Beyond the level = listed at a higher level, not in the N5-N1 lists (has a gloss), or
 written with a kanji of a higher level. Readings come from the app's own furigana code.
+Only where it is needed (the owner's wish of 31 December 2026: a reading can give the answer away):
+- the word has a kanji beyond the level; a hard word in kanji the learner knows gets none;
+- once per item, at the first place in the passage; in a question or option only if the passage has not shown it.
 Run by exam_words.py; run again after any change to a passage. Needs node.
 """
 import json,re,subprocess,sys,os
@@ -18,6 +21,12 @@ def easy(k,r,n):
     "a kanji the learner knows, with its ordinary reading, inside a harder word or phrase (手 in 手を抜く)"
     return len(k)==1 and KL.get(k,9)<max(n,1) and any(y==r or y.startswith(r) for y in KUN.get(k,()))
 K=re.compile('[一-鿿々]')
+def need(f,n,seen):
+    "f = [text number, start, kanji, reading]"
+    if not any(KL.get(c,9)>n for c in f[2] if K.match(c) and c!='々'): return False
+    if f[0]==0: return True          # the title does not count as the first place
+    if (f[2],f[3]) in seen: return False
+    seen.add((f[2],f[3])); return True
 def texts(x):
     yield x['n']; yield from W.texts(x)
 def readings(T):
@@ -48,6 +57,8 @@ def run(show=False):
         for b,e,w in S:
             for j in range(b,e):
                 if K.match(t[j]) and j not in got: print('no reading for',t[j],'in',t[max(0,b-5):e+5])
+    for x in R:
+        n=W.LV.index(x['lv']); seen=set(); x['f']=[f for f in x['f'] if need(f,n,seen)]
     open(W.R+'exam.json','w',encoding='utf8').write(json.dumps(d,ensure_ascii=False,separators=(',',':')))
     print('furigana beyond level:',{l:sum(len(x['f']) for x in R if x['lv']==l) for l in reversed(W.LV)})
 if __name__=='__main__': run('--show' in sys.argv)
