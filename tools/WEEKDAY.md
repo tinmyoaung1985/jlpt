@@ -22,6 +22,13 @@ After the passages, read a portion of each yourself and correct what is wrong:
 - Run `python3 tools/words_check.py` and `python3 tools/quiz_check.py`: both must report 0 problems.
 If there is not room for all of it, do the passages completely and less of this, and say so.
 
+### 2b. The readings that are heard (the owner's wish of 31 December 2026), in the same run
+安い上に was heard as "yasuyuu eni" instead of やすいうえに. Look for such mistakes:
+- `python3 tools/say_check.py` compares what goes to the voice with the reading shown. It must end with "to look at: 0". Judge each line: a wrong reading for the voice is corrected in TTSFIX in index.html (what is shown stays as it is); a wrong furigana in furi.json; if only the dictionary is wrong, add the id's line to tools/say_ok.txt (id, tab, the text as shown).
+- The script cannot hear. So also read about 100 example sentences as they go to the voice (`python3 tools/say_check.py ID ID ...` shows them) and ask where a phone voice could go wrong: kanji with two readings (上, 方, 間, 辛い, 開く, 一日, 人気, 今日中), and two words that run together in kana (い+う is heard as ゆう; see iuFix). Kana put in place of a kanji can itself join the word before it (母は年の as 母はとしの is heard as はと): when unsure keep the kanji. Go on where the last run stopped: "say" in the progress file.
+- After a new rule in TTSFIX, compare the spoken text of all items with the version before: only the intended ones may change.
+On day A run the script too when words, patterns or examples were added.
+
 How to judge:
 - Change only what is really wrong, misleading, unnatural or impossible to tell from a similar word. What is fine stays exactly as it is: the owner was unhappy when many meanings were changed at once and some got worse. Few or no changes is a good result.
 - Never touch a meaning the owner chose: the words in "keep" of the progress file (at least 浸る, 心強い, 好意的, 充実), and words that a commit message names as the owner's correction.
@@ -30,7 +37,7 @@ How to judge:
 - Never remove or reorder entries of "w" or "k", and never change ids, links or index numbers.
 
 ### 3. Progress: tools/meaning_review.json, shared with the Sunday check
-Go on where the last run stopped, whichever job it was, and write down the new place. If it does not exist, create it: {"commit": last commit of this run, "part": current part of the vocabulary and kanji, "next": index to start from, "done": [finished parts], "pairs": next synonym pair, "rel": next related pair, "gram": next grammar pattern, "quiz": next older question, "affix": date of the last full check, "read": [ids of reading items judged for difficulty], "kan": next kanji, "log": [{"date", what was read, what was changed}], "keep": ["浸る","心強い","好意的","充実"]}. Add "read" and "kan" if they are missing. Order of parts: N1 words, N2 kanji, N2 words, N3 words, N1 kanji, N3 kanji, N4 words, N5 words, N4 and N5 kanji. "kan" is a separate place for the 40 kanji of day B, beginning with N2.
+Go on where the last run stopped, whichever job it was, and write down the new place. If it does not exist, create it: {"commit": last commit of this run, "part": current part of the vocabulary and kanji, "next": index to start from, "done": [finished parts], "pairs": next synonym pair, "rel": next related pair, "gram": next grammar pattern, "quiz": next older question, "affix": date of the last full check, "read": [ids of reading items judged for difficulty], "kan": next kanji, "say": next example sentence checked for its sound, "log": [{"date", what was read, what was changed}], "keep": ["浸る","心強い","好意的","充実"]}. Add "read", "kan" and "say" if they are missing. Order of parts: N1 words, N2 kanji, N2 words, N3 words, N1 kanji, N3 kanji, N4 words, N5 words, N4 and N5 kanji. "kan" is a separate place for the 40 kanji of day B, beginning with N2.
 
 ## Day A: new questions, 108 in all
 
