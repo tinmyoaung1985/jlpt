@@ -39,7 +39,7 @@ ruby rt{font-size:.55em;font-weight:400}
 .fsa{text-align:center;font:500 15px/1.7 "Noto Sans JP","Noto Sans Myanmar",sans-serif;color:var(--ink);margin:-6px 0 10px}.fsa b{color:var(--acct);margin-inline-end:6px}.fsa em{font-style:normal;font-size:11px;font-weight:700;color:var(--mut);margin-inline-start:3px}.fsa i{font-style:normal;color:var(--mut);margin:0 4px}
 </style>
 <script>/* APPV: version. HV, HH: written by tools/build.py; the address of a data file carries its fingerprint, so it is loaded again only when it changed */
-const APPV='264',HV='264',HH={"data.json":"6c9f4f37","quiz.json":"b6825171","furi.json":"74befa56","kanji.json":"f08c46c7","mock.json":"259f5347","vocab.json":"bfb91e8d","vocab_n2.json":"a90be305","vocab_n3.json":"c2d06fee","vocab_n4.json":"c20edcf6","vocab_n5.json":"5109bf73","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"26077666"};
+const APPV='265',HV='265',HH={"data.json":"6c9f4f37","quiz.json":"b6825171","furi.json":"74befa56","kanji.json":"f08c46c7","mock.json":"259f5347","vocab.json":"bfb91e8d","vocab_n2.json":"a90be305","vocab_n3.json":"c2d06fee","vocab_n4.json":"c20edcf6","vocab_n5.json":"5109bf73","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"26077666"};
 const hu=f=>f+'?h='+(HV===APPV&&HH[f]||'v'+APPV);</script>
 <script>
 window.TPAL={
@@ -687,7 +687,7 @@ function row(o,tag,extra='',n){
   if(o.sec==='kan')return `<button class="it" data-id="${o.id}"><span class="kk">${esc(o.k)}</span><span class="tx"><span class="mm" style="-webkit-line-clamp:1">${extra}${tag?`<span class="lvtag">${o.kl}</span>`:''}${esc(o.m)}</span><span class="kr">${esc(o.on.join('・'))}${o.on.length&&o.kun.length?' ／ ':''}${esc(o.kun.join('・'))}</span></span>${stat(o)}</button>`;
   if(o.sec==='voc')return `<button class="it" data-id="${o.id}"><span class="no">${n??''}</span><span class="tx"><span class="pp" data-nf>${extra}${esc(o.h)}${o.k?`<small>${esc(o.y)}</small>`:''}</span><span class="mm">${esc(o.m)}</span></span>${stat(o)}</button>`;
   return `<button class="it" data-id="${o.id}"><span class="no">${o.no}</span><span class="tx"><span class="pp">${extra}${tag?`<span class="lvtag">${o.lv}</span>`:''}${o.p}</span><span class="mm">${esc(o.ms)}</span></span>${stat(o)}</button>`}
-const pass=o=>S.f==='all'||(S.f==='todo'&&!M.learned[o.id])||(S.f==='done'&&M.learned[o.id])||(S.f==='star'&&M.star[o.id])||(S.f==='due'&&isDue(o.id));
+const pass=o=>S.f==='all'||(S.f==='todo'&&!M.learned[o.id])||(S.f==='done'&&M.learned[o.id])||(S.f==='star'&&M.star[o.id]);
 
 function render(){
   if(!G)return;header();document.body.classList.toggle('kan',S.sec==='kan');
@@ -700,7 +700,7 @@ function render(){
     const st=pool(S.sec).filter(o=>M.star[o.id]);
     m.innerHTML=st.length?`${S.sec!=='gram'?`<div class="search tb">${hmB('id="hm"')}</div>`:''}<div id="lst" class="${S.sec!=='gram'&&S.hideM?'hidem':''}"><div class="grp open rl"><div class="items">${st.map(o=>row(o,1)).join('')}</div></div></div>`:'<div class="empty">★ နှိပ်ပြီး သိမ်းထားတာ မရှိသေးပါ။<br>တစ်ခုကို ဖွင့်ပြီး "☆ သိမ်းမယ်" ကို နှိပ်ပါ။</div>';return}
   const isV=S.sec==='voc'||S.sec==='kan';
-  S.q[S.sec]='';m.innerHTML=`<div class="search tb"><button class="playall" data-play="all">▶ <b>ဆက်တိုက် အစအဆုံး</b></button>${isV?hmB('id="hm"'):''}</div>${S.sec==='kan'?'<div id="kgo"></div>':''}${S.sec==='voc'?`<div class="vms"><button data-vm="topic" aria-pressed="${S.vmode!=='affix'}">အကြောင်းအရာအလိုက်</button><button data-vm="affix" aria-pressed="${S.vmode==='affix'}">ရှေ့ဆက်・နောက်ဆက်</button></div>`:''}<div class="flt">${[['all','အားလုံး'],['todo','မမှတ်မိသေး'],['due','ယနေ့'],['done','မှတ်မိပြီ'],['star','★']].map(([k,t])=>`<button data-f="${k}" aria-pressed="${S.f===k}">${t}</button>`).join('')}</div><div id="lst" class="${isV&&S.hideM?'hidem':''}"></div>`;
+  S.q[S.sec]='';m.innerHTML=`<div class="search tb"><button class="playall" data-play="all">▶ <b>ဆက်တိုက် အစအဆုံး</b></button>${isV?hmB('id="hm"'):''}</div>${S.sec==='kan'?'<div id="kgo"></div>':''}${S.sec==='voc'?`<div class="vms"><button data-vm="topic" aria-pressed="${S.vmode!=='affix'}">အကြောင်းအရာအလိုက်</button><button data-vm="affix" aria-pressed="${S.vmode==='affix'}">ရှေ့ဆက်・နောက်ဆက်</button></div>`:''}<div class="flt">${[['all','အားလုံး'],['todo','မမှတ်မိသေး'],['done','မှတ်မိပြီ'],['star','★']].map(([k,t])=>`<button data-f="${k}" aria-pressed="${S.f===k}">${t}</button>`).join('')}</div><div id="lst" class="${isV&&S.hideM?'hidem':''}"></div>`;
   list();
 }
 /* the heading of a group: one kanji as a sign, a short title, and the rest of the name in a smaller line */
@@ -720,9 +720,6 @@ function grpHTML(key,name,color,items,total,note){
   return `<div class="grp${op?' open':''}${af?' nofu':''}" data-k="${key}"><div class="ghw"><button class="gh" data-n="${esc(name)}" style="--g:${color}">${(([s,t,u])=>`<span class="gs" aria-hidden="true">${esc(s)}</span><span class="gt2"><b>${esc(t)}</b>${u?`<small>${esc(u)}</small>`:''}</span>`)(ghead(name))}<em>${dn?`<u>${dn}</u>/`:''}${total.length}</em><span class="ar">›</span></button><button class="gp" data-play="grp" aria-label="ဒီအုပ်စု နားထောင်မယ်">▶</button><i class="gpg" style="width:${dn/total.length*100}%"></i></div><div class="gnav"><button data-gn="up"><i class="gu"></i>ချုံ့မယ်</button>${S.sec!=='gram'?hmB('class="ghm"'):''}<button data-gn="nx" aria-label="နောက်ခေါင်းစဉ်ကို ကျော်မယ်">နောက်တစ်ခု<i class="gd"></i></button></div><div class="items">${note?`<div class="gnote">${esc(note)}</div>`:''}${items.map(o=>row(o,0,'',total.indexOf(o)+1)).join('')}</div></div>`}
 function list(){
   const q=S.q[S.sec].trim().toLowerCase(),l=$('lst');
-  /* what is to be repeated today: one plain list, with the practice on top */
-  if(S.f==='due'&&!q){const A=pool(S.sec).filter(o=>isDue(o.id)),c={voc:'v',gram:'g',kan:'k'}[S.sec]+'-due';
-    l.innerHTML=A.length?`<div class="dub"><b>ယနေ့ ပြန်လေ့ကျင့်ရန် ${mmD(A.length)} ခု</b><small>အရင် ဖြေခဲ့ဖူးပြီး မမေ့အောင် ဒီနေ့ ပြန်ကြည့်သင့်တာတွေပါ။</small><button data-dq="${c}">လေ့ကျင့်မယ် ›</button></div><div class="grp open rl"><div class="items">${A.map((o,i)=>row(o,S.sec==='gram'?1:0,'',i+1)).join('')}</div></div>`:'<div class="empty">✓ ဒီနေ့ ပြန်လေ့ကျင့်စရာ မရှိပါ</div>';return}
   if(S.sec==='kan'){const A=KD[S.klv];
     if(q){const r=Object.values(KC).filter(o=>o.s.includes(q)&&pass(o)).sort((a,b)=>(a.kl===S.klv?0:1)-(b.kl===S.klv?0:1));l.innerHTML=r.length?`<div class="grp open"><div class="items">${r.slice(0,200).map(o=>row(o,o.kl!==S.klv)).join('')}</div></div>`:'<div class="empty">ရှာမတွေ့ပါ</div>';return}
     let h='';{const X=VD[S.klv];X.g[0][2].forEach(([nm,ids],gi)=>{if(!/^ဖတ်ရခက်/.test(nm))return;const all=ids.map(i=>X.all[i]);h+=grpHTML(S.klv+'nan'+gi,nm,'var(--kan)',all.filter(pass),all,X.n[nm])})}
@@ -1271,17 +1268,18 @@ function startQuiz(code){
 /* how many questions there are and how many one round asks; a type with none at this level has no button */
 const mmD=n=>String(n).replace(/\d/g,d=>'၀၁၂၃၄၅၆၇၈၉'[d]),ofN=(t,n)=>t<=n?mmD(t)+' ပုဒ်':mmD(t)+' ပုဒ်ထဲက '+mmD(n);
 function kanHome(p,du,nw,wr,btn){const n=t=>kids(t).length,qN=(c,n)=>{const u=qLeft(c);return u[1]?ofN(u[0],n):mmD(u[0])+' ပုဒ် ✓ ပြီးပါပြီ'};
-  return `<div class="qz">
+  return `<div class="qz">${dueCard('k-due',du)}
   <button class="mock" data-q="k-mock" style="background:linear-gradient(120deg,var(--kan),var(--ind))"><b>${S.klv} 漢字テスト</b><span>熟語の読み 8 · 漢字表記 6 · 読み方 3 · 意味 3 = ၂၀ ပုဒ်<br>${S.klv} ကန်ဂျီ ${KD[S.klv].length} လုံးထဲက · A/B/C အဆင့်နဲ့ ရလဒ်ပြ</span></button>
   <div class="qgrid">
     ${n('kword')?btn('k-kword','問題1 熟語の読み','ကန်ဂျီစကားလုံး ဖတ်သံ · '+qN('k-kword',10)):''}
     ${n('khyo')?btn('k-khyo','問題2 漢字表記','□ ထဲ ကန်ဂျီ ရွေး · '+qN('k-khyo',10)):''}
     ${btn('k-kyomi','問題3 漢字の読み方','音・訓 ဖတ်သံ · '+qN('k-kyomi',10))}
     ${btn('k-kimi','問題4 漢字の意味','မြန်မာ အဓိပ္ပါယ် · '+qN('k-kimi',10),'alt')}
-    ${(c=>c<4?'':btn('k-nan','難しい読み方','ဖတ်ရခက်တဲ့ စကားလုံး ဖတ်သံ · '+qN('k-nan',10),'wide'))(VD[S.klv].nan.filter(okY).length)}
-    ${btn('k-due','ပြန်လေ့ကျင့်ရန်',du?`ယနေ့ ${Math.min(du,20)} ပုဒ်`:'ယနေ့ မရှိသေး','alt wide',!du)}</div>
+    ${(c=>c<4?'':btn('k-nan','難しい読み方','ဖတ်ရခက်တဲ့ စကားလုံး ဖတ်သံ · '+qN('k-nan',10),'wide'))(VD[S.klv].nan.filter(okY).length)}</div>
   ${wr.length?`<h3 class="qh3">မကြာခဏ မှားတာတွေ</h3><div class="grp open rl"><div class="items">${wr.map(o=>row(o,0,`<span class="mk n">✗${M.wrong[o.id]}</span>`)).join('')}</div></div>`:''}
   <p class="note">漢字表記 — ဖတ်သံတူ ကန်ဂျီ (ဥပမာ 確認・確任) တွေကို မှားအဖြေအဖြစ် ထည့်ထားလို့ တကယ့် JLPT ပုံစံနဲ့ တူပါတယ်။ ကန်ဂျီတစ်လုံးကို ဖွင့်ရင် ဖတ်သံတူ ကန်ဂျီတွေကိုပါ တွဲပြပါတယ်။</p></div>`}
+/* what is to be repeated today stands on top of the quiz side, and only there */
+const dueCard=(c,n)=>n?`<div class="dub"><b>ယနေ့ ပြန်လေ့ကျင့်ရန် ${mmD(n)} ခု</b><small>အရင် ဖြေခဲ့ဖူးပြီး မမေ့အောင် ဒီနေ့ ပြန်ကြည့်သင့်တာတွေပါ။${n>20?' (တစ်ခါ ၂၀)':''}</small><button data-dq="${c}">လေ့ကျင့်မယ် ›</button></div>`:'';
 function quizHome(){
   const isV=S.sec==='voc',p=pool(S.sec),du=p.filter(o=>isDue(o.id)).length,nw=p.filter(o=>!M.srs[o.id]).length;
   const wr=p.filter(o=>M.wrong[o.id]).sort((a,b)=>M.wrong[b.id]-M.wrong[a.id]).slice(0,10);
@@ -1300,15 +1298,13 @@ function quizHome(){
     ['v-kon','混同語','မှားတတ်တဲ့ အုပ်စု ခွဲခြား',c('kon'),10,'alt'],
     ['v-doon','同音異義語','ဖတ်သံတူ ကန်ဂျီ ခွဲ',c('doon'),10,'alt'],
     ['v-imi','意味','မြန်မာ အဓိပ္ပါယ် ရွေး',c('imi'),10,'alt']].filter(x=>x[3]);
-    body=`<div class="qgrid">${W.map(x=>btn(x[0],x[1],x[2]+' · '+qN(x[0],x[4]||10),x[5])).join('')}
-    ${btn('v-due','ပြန်လေ့ကျင့်ရန်',du?`ယနေ့ ${Math.min(du,20)} ပုဒ်`:'ယနေ့ မရှိသေး','alt'+(W.length%2?'':' wide'),!du)}</div>`}
+    body=`<div class="qgrid">${W.map((x,i)=>btn(x[0],x[1],x[2]+' · '+qN(x[0],x[4]||10),(x[5]||'')+(W.length%2&&i===W.length-1?' wide':''))).join('')}</div>`}
   else body=`<div class="qgrid">
     ${btn('g-fill',TL('fill',S.lv),S.lv+' · ကွက်လပ်ဖြည့် · '+qN('g-fill',10))}
-    ${btn('g-star',TL('star',S.lv)+' ★',S.lv+' · စာကြောင်းစီ · '+qN('g-star',5))}
-    ${btn('g-due','ပြန်လေ့ကျင့်ရန်',du?`ယနေ့ ${Math.min(du,20)} ပုဒ်`:'ယနေ့ မရှိသေး','alt wide',!du)}</div>
+    ${btn('g-star',TL('star',S.lv)+' ★',S.lv+' · စာကြောင်းစီ · '+qN('g-star',5))}</div>
     <h3 class="qh3">${TL('psg',S.lv)} — စာပိုဒ်</h3>
     <div class="psl">${VD.N1.auth.passages.map((P,i)=>P.lv!==S.lv?'':`<button data-q="p-${i}"><span class="lvtag">${P.lv}</span><b>${esc(P.title)}</b><span style="color:var(--mut);font-size:13px">ကွက်လပ် ၅</span></button>`).join('')}</div>`;
-  return `<div class="qz">
+  return `<div class="qz">${dueCard(isV?'v-due':'g-due',du)}
     ${(()=>{const ml=isV?S.vlv:S.lv,MI={N1:['文字・語彙 ၂၅ ပုဒ် (読み6・文脈7・言い換え6・用法6)','文法 ၂၀ ပုဒ် (形式10・組み立て5・文章5)'],N2:['文字・語彙 ၃၀ ပုဒ် (読み5・表記5・語形成3・文脈7・言い換え5・用法5)','文法 ၂၂ ပုဒ် (形式12・組み立て5・文章5)'],N3:['文字・語彙 ၃၅ ပုဒ် (読み8・表記6・文脈11・言い換え5・用法5)','文法 ၂၃ ပုဒ် (形式13・組み立て5・文章5)'],N4:['文字・語彙 ၂၈ ပုဒ် (読み7・表記5・文脈8・言い換え4・用法4)','文法 ၂၁–၂၂ ပုဒ် (形式13・組み立て4・文章4–5)'],N5:['文字・語彙 ၂၁ ပုဒ် (読み7・表記5・文脈6・言い換え3)','文法 ၁၇ ပုဒ် (形式9・組み立て4・文章4)']}[ml];
       return `<button class="mock" data-q="mock"><b>${ml} 模擬テスト</b><span>${MI[0]}<br>${MI[1]}<br>${ml} စကားလုံး・သဒ္ဒါနဲ့ပဲ · တကယ့် ${ml} မေးခွန်းအစီအစဉ်အတိုင်း</span></button>`})()}
     ${body}
@@ -1408,7 +1404,7 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('button,.xr,.my');if(!t)return;
   const d=t.dataset;
   if(d.sec){if(S.sec!==d.sec){S.sec=d.sec;S.f='all';save();if($('sheet').classList.contains('on'))closeD();render();scrollTo(0,0)}return}
-  if(d.duc){QZ=null;S.view[S.sec]='list';S.f='due';if($('sheet').classList.contains('on'))closeD();render();scrollTo(0,0);return}
+  if(d.duc){QZ=null;S.view[S.sec]='quiz';if($('sheet').classList.contains('on'))closeD();render();scrollTo(0,0);return}
   if(d.dq){S.view[S.sec]='quiz';startQuiz(d.dq);if(QZ){QZ.sec=S.sec;render()}return}
   if(d.q){startQuiz(d.q);if(QZ)QZ.sec=S.sec;return}
   if(d.opt!==undefined&&QZ){const x=QZ.list[QZ.i];if(x.pick===null){x.pick=+d.opt;seenAdd(x);grade(x.id,x.pick===x.ans);header();renderQuiz()}return}
@@ -1604,7 +1600,7 @@ function savePos(){if(!G||!PX)return;try{const sh=$('sheet'),det=sh.classList.co
   if(pb&&!pb.hidden&&P.q.length)LP.at();PX.pl=(pb&&!pb.hidden&&P.q.length)?{id:P.q[P.i],full:!!P.full}:null;
   localStorage.setItem(POSK,JSON.stringify({open:S.open,f:S.f,view:S.view,scroll:PX.scroll,det:PX.det,dseq:PX.dseq,dsc:PX.dsc,pl:PX.pl}))}catch(e){}}
 function posPre(){try{PX=JSON.parse(localStorage.getItem(POSK)||'null')}catch(e){}PX=PX||{};PX.scroll=PX.scroll||{};
-  if(PX.open)S.open=PX.open;if(PX.f)S.f=PX.f;if(PX.view)for(const k in PX.view)if(S.view[k]!==undefined)S.view[k]=PX.view[k]}
+  if(PX.open)S.open=PX.open;if(PX.f)S.f=PX.f==='due'?'all':PX.f;if(PX.view)for(const k in PX.view)if(S.view[k]!==undefined)S.view[k]=PX.view[k]}
 function playIds(){const gn={},ids=[];document.querySelectorAll('#lst .grp').forEach(g=>{const n=ghN(g);g.querySelectorAll('.it').forEach(b=>{if(!(b.dataset.id in gn)){gn[b.dataset.id]=n;ids.push(b.dataset.id)}})});
   if(!ids.length)document.querySelectorAll('#lst .it').forEach(b=>{if(!(b.dataset.id in gn)){gn[b.dataset.id]='';ids.push(b.dataset.id)}});return [ids,gn]}
 function posPost(){const y=PX.scroll[posKey()]||0;const go=()=>scrollTo(0,y);requestAnimationFrame(go);setTimeout(go,150);
