@@ -39,7 +39,7 @@ ruby rt{font-size:.55em;font-weight:400}
 .fsa{text-align:center;font:500 15px/1.7 "Noto Sans JP","Noto Sans Myanmar",sans-serif;color:var(--ink);margin:-6px 0 10px}.fsa b{color:var(--acct);margin-inline-end:6px}.fsa em{font-style:normal;font-size:11px;font-weight:700;color:var(--mut);margin-inline-start:3px}.fsa i{font-style:normal;color:var(--mut);margin:0 4px}
 </style>
 <script>/* APPV: version. HV, HH: written by tools/build.py; the address of a data file carries its fingerprint, so it is loaded again only when it changed */
-const APPV='261',HV='261',HH={"data.json":"6c9f4f37","quiz.json":"b6825171","furi.json":"74befa56","kanji.json":"f08c46c7","mock.json":"259f5347","vocab.json":"d6848688","vocab_n2.json":"a90be305","vocab_n3.json":"c2d06fee","vocab_n4.json":"c20edcf6","vocab_n5.json":"5109bf73","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"f6c98fa7"};
+const APPV='262',HV='262',HH={"data.json":"6c9f4f37","quiz.json":"b6825171","furi.json":"74befa56","kanji.json":"f08c46c7","mock.json":"259f5347","vocab.json":"d6848688","vocab_n2.json":"a90be305","vocab_n3.json":"c2d06fee","vocab_n4.json":"c20edcf6","vocab_n5.json":"5109bf73","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"f6c98fa7"};
 const hu=f=>f+'?h='+(HV===APPV&&HH[f]||'v'+APPV);</script>
 <script>
 window.TPAL={
@@ -1260,7 +1260,7 @@ function startQuiz(code){
       else list=[...ap('yomi',7,B.yomx),...ap('hyouki',5,B.hyo),...bun(6),...iik(3),...gram(9,4)];
       V=keep;title=qlv+' 模擬テスト';break}
     case 'all-due':{const T0=today(),due=Object.keys(M.srs).filter(id=>BY[id]&&M.srs[id].d<=T0).sort((a,b)=>M.srs[a].d<M.srs[b].d?-1:1).slice(0,30);
-      list=shuf(due).map(id=>{const o=BY[id];try{if(o.sec==='gram')return Q.byF[id]?B.fill(id):null;if(o.sec==='kan')return KCAND.kword(o)&&Math.random()<.5?B.kword(id):B.kimi(id);return okY(o)&&Math.random()<.5?B.yomi(id):imiQ(id)}catch(e){return null}}).filter(Boolean);title='ယနေ့ 復習 (အားလုံး)';break}
+      list=shuf(due).map(id=>{const o=BY[id];try{if(o.sec==='gram')return Q.byF[id]?B.fill(id):null;if(o.sec==='kan')return KCAND.kword(o)&&Math.random()<.5?B.kword(id):B.kimi(id);return okY(o)&&Math.random()<.5?B.yomi(id):imiQ(id)}catch(e){return null}}).filter(Boolean);title='ဖြေပြီးသား ပြန်လေ့လာရန်';break}
     case 'all-wrong':{const ws=Object.keys(M.wrong).filter(id=>BY[id]).sort((a,b)=>M.wrong[b]-M.wrong[a]).slice(0,20);
       list=shuf(ws).map(id=>{const o=BY[id];try{if(o.sec==='gram')return Q.byF[id]?B.fill(id):null;if(o.sec==='kan')return B.kimi(id);return imiQ(id)}catch(e){return null}}).filter(Boolean);title='မှားဖူးတာ ပြန်လေ့ကျင့်';break}
     default:if(code.startsWith('p-')){const P=VD.N1.auth.passages[+code.slice(2)];list=B.psg(P);title=P.title}
@@ -1331,7 +1331,7 @@ function renderRec(){
   m.innerHTML=`<div class="qz rec">
   <div class="rtop"><div><b>${st}</b>ရက် ဆက်တိုက်${st>=3?' 🔥':''}</div><div><b>${td[0]}</b>ယနေ့ ဖြေပြီး${td[0]?` · မှန် ${Math.round(td[1]/td[0]*100)}%`:''}</div></div>
   <div class="goal"><div class="gl"><span>ယနေ့ ပန်းတိုင် ${Math.min(td[0],M.goal)} / ${M.goal}</span><button id="gm">ပန်းတိုင် ပြောင်း</button></div><span class="rbar g"><i style="width:${Math.min(100,td[0]/M.goal*100)}%"></i></span>${td[0]>=M.goal?'<div class="gok">ယနေ့ ပန်းတိုင် ပြည့်ပြီ 🎉</div>':''}</div>
-  <button class="mock" data-q="all-due" ${dueAll?'':'disabled'} style="background:linear-gradient(120deg,var(--ok),var(--ind))"><b>ယနေ့ 復習 · ${dueAll} ခု</b><span>${dueAll?'文法・語彙・漢字 N1–N5 အားလုံးထဲက ယနေ့ ပြန်ရမယ့်ဟာတွေ ရောပြီး တစ်ခါတည်း (အများဆုံး ၃၀)':'ယနေ့ ပြန်ရမယ့်ဟာ မရှိသေးပါ — Quiz / Flashcard လုပ်ပြီးရင် ဒီမှာ ပေါ်လာပါမယ်'}</span></button>
+  <button class="mock" data-q="all-due" ${dueAll?'':'disabled'} style="background:linear-gradient(120deg,var(--ok),var(--ind))"><b>ဖြေပြီးသား ပြန်လေ့လာရန် · ${dueAll} ခု</b><span>${dueAll?'ဒီနေ့ ပြန်ရမယ့် 文法・語彙・漢字 (တစ်ခါ အများဆုံး ၃၀)':'ယနေ့ ပြန်ရမယ့်ဟာ မရှိသေးပါ — Quiz / Flashcard လုပ်ပြီးရင် ဒီမှာ ပေါ်လာပါမယ်'}</span></button>
   ${wrN?`<button class="qbtn alt wide" data-q="all-wrong" style="margin-top:8px;width:100%"><b>မှားဖူးတာတွေ ပြန်လေ့ကျင့်</b><span>${wrN} ခုထဲက အမှားများဆုံး ၂၀</span></button>`:''}
   <h3 class="qh3">နောက်ဆုံး ၁၄ ရက်</h3>
   <div class="chart">${days.map(([d,n,c])=>`<div class="cb${d===T0?' t':''}"><span class="cv">${n||''}</span><span class="cc"><i style="height:${n/mx*100}%"></i><u style="height:${c/mx*100}%"></u></span><span class="cd">${+d.slice(8)}</span></div>`).join('')}<div class="cg" style="bottom:calc(22px + ${M.goal/mx*100}% * .78)"></div></div>
