@@ -39,7 +39,7 @@ ruby rt{font-size:.55em;font-weight:400}
 .fsa{text-align:center;font:500 15px/1.7 "Noto Sans JP","Noto Sans Myanmar",sans-serif;color:var(--ink);margin:-6px 0 10px}.fsa b{color:var(--acct);margin-inline-end:6px}.fsa em{font-style:normal;font-size:11px;font-weight:700;color:var(--mut);margin-inline-start:3px}.fsa i{font-style:normal;color:var(--mut);margin:0 4px}
 </style>
 <script>/* APPV: version. HV, HH: written by tools/build.py; the address of a data file carries its fingerprint, so it is loaded again only when it changed */
-const APPV='267',HV='267',HH={"data.json":"6c9f4f37","quiz.json":"b6825171","furi.json":"74befa56","kanji.json":"f08c46c7","mock.json":"259f5347","vocab.json":"bfb91e8d","vocab_n2.json":"a90be305","vocab_n3.json":"c2d06fee","vocab_n4.json":"c20edcf6","vocab_n5.json":"5109bf73","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"26077666"};
+const APPV='268',HV='268',HH={"data.json":"6c9f4f37","quiz.json":"b6825171","furi.json":"74befa56","kanji.json":"f08c46c7","mock.json":"259f5347","vocab.json":"bfb91e8d","vocab_n2.json":"a90be305","vocab_n3.json":"c2d06fee","vocab_n4.json":"c20edcf6","vocab_n5.json":"5109bf73","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"26077666"};
 const hu=f=>f+'?h='+(HV===APPV&&HH[f]||'v'+APPV);</script>
 <script>
 window.TPAL={
@@ -967,7 +967,10 @@ const P={q:[],i:0,on:false,run:0,name:'',wl:null,full:true,
   show(t,l){const e=$('pcur');if(e){e.textContent=t.replace(/\u2060/g,'');e.className='pcur '+(l==='my'?'m':'j')}document.querySelectorAll('#pbr .fseg').forEach(x=>x.classList.toggle('now',x.dataset.t===t));const n=document.querySelector('#pbr .fseg.now');if(n)try{this.see(n)}catch(e){}},
   /* the sentence being read and its Burmese translation under it are both brought into view; if there is no room for both, the sentence stands at the top */
   see(n){let m=n.nextElementSibling;if(!m||!m.classList.contains('m'))m=n;let c=n.closest('.fx');if(!c||c.scrollHeight<=c.clientHeight+1||getComputedStyle(c).overflowY==='visible')c=n.closest('.fbody');
-    const b=c.getBoundingClientRect(),t=n.getBoundingClientRect().top-b.top-10,e=m.getBoundingClientRect().bottom-b.bottom+14,y=t<0?t:e>0?Math.min(e,t):0;if(Math.abs(y)>1)c.scrollBy({top:y,behavior:'smooth'})},
+    /* larger letters are made with zoom: older Safari gives the places inside it without the zoom, so they are brought to the same measure first */
+    if(this._zl==null){const d=document.createElement('div');d.style.cssText='position:absolute;visibility:hidden;width:10px;height:10px;zoom:2';document.body.appendChild(d);this._zl=d.getBoundingClientRect().width<15;d.remove()}
+    const z=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fz'))||1,inz=c.classList.contains('fx'),k=!inz&&this._zl?z:1,u=inz&&!this._zl?z:1;
+    const b=c.getBoundingClientRect(),t=n.getBoundingClientRect().top*k-b.top-10,e=m.getBoundingClientRect().bottom*k-b.bottom+14,y=(t<0?t:e>0?Math.min(e,t):0)/u;if(Math.abs(y)>1)c.scrollBy({top:y,behavior:'smooth'})},
   draw(){const b=$('pbr');if(!b||b.hidden)return;if(this._touch){this._pend=true;return}const o=BY[this.q[this.i]];gpSet(this.q[this.i],(this.gn&&this.gn[this.q[this.i]])||'');const hd=o?(o.sec==='gram'?clean(o.p):o.h):'';
     b.classList.toggle('full',!!this.full);document.body.style.overflow=this.full?'hidden':'';
     if(this.full&&o){const gn=(this.gn&&this.gn[this.q[this.i]])||this.name;
