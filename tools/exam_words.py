@@ -74,7 +74,7 @@ def texts(x):
     for q in x['q']: yield q['q']; yield from q['o']
 # words the tokenizer finds by mistake: everywhere, or only in kana-heavy N5 / N4 text
 NOT=set('死体 はっと いやに (お)しまい ことに もつ 来 思い 様 割と よって まめ いくらか 何分 金 数 こたえる そのうち 買い手 澄んだ かっと 絶つ 目にする 目にあう いかに'.split())
-NOTL={'N5':set('なさる おる 行き 勝手 却って 以内 振る ところで 一時 扱う 厚い 切る 済む 変える さらに 得る 髪 取れる 仕舞う'.split()),'N4':set('はう 仕舞う 済む 何で 起こる 取れる 一時 より さらに 得る'.split()),'N3':set(['より'])}
+NOTL={'N5':set('なさる おる 行き 勝手 却って 以内 振る ところで 一時 扱う 厚い 切る 済む 変える さらに 得る 髪 取れる 仕舞う'.split()),'N4':set('はう 仕舞う 済む 何で 起こる 取れる 一時 より さらに 得る'.split()),'N3':set(['より','どうか','仕舞う'])}
 def bad(h,lv): return h in NOT or h in NOTL.get(lv,()) or h[0] in '～~' or h[-1] in '～~'
 def fill(d):
     miss=collections.OrderedDict()
@@ -82,7 +82,7 @@ def fill(d):
         if x.get('s')!='R': continue
         lv=LV.index(x['lv']); seen=set(); out=[]
         for s in texts(x):
-            for k,w,l,h,y,*_ in words(s):
+            for k,w,l,h,y,*_ in words(s.replace('なぜか。','なぜ。')):   # the question word, not なぜか = somehow
                 if h in seen: continue
                 seen.add(h)
                 if k=='app':

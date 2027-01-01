@@ -45,6 +45,12 @@ Models in this repo, written after the official sample papers of each level (com
 - Writing questions: the wrong spellings use look-alike kanji or kanji with the same reading, all of that level or easier.
 - The rules under "All question types" hold for every level.
 
+## Underlined phrases in reading passages (the owner's wish of 2 January 2027), N1 to N4, N5 where it fits
+- A question about a sentence or phrase of the passage underlines it there, as the real exam does: the same {braces} in the passage and in the question, without 「」 around it: `{①意外な答え}` and `{①意外な答え}とありますが、…`. Numbers ①②③ in the order of the passage, only when there are two or more. A phrase that stands in 「」 in the passage keeps them inside the braces. Not for a word that occurs several times, and not for tables.
+- 内容理解 has at least one such question, 長文 and 主張理解 at least two.
+- The right option never repeats the words of the underlined phrase or of the sentence that gives the answer: it says the same in other words. The wrong options borrow words of the passage and change the cause, subject or degree.
+- Older items get this when their turn comes in the review of older items.
+
 ## Level check before publishing (the owner's wish of 31 December 2026: check against the real level, publish the hard ones)
 Every new question or passage goes through this check after it is written. Only what passes is published.
 1. Type: only types the real exam of that level has. Reading, with the length of the passage in characters (jlpt.jp, 大問のねらい):
