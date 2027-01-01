@@ -6,6 +6,10 @@ After any change to a .json file, and after raising the version in its three pla
 
 Show a reading only where it is really needed, because one reading can make a question easy. tools/exam_furi.py does this by itself: only words with a kanji beyond the level, once per item. Never add readings by hand, in brackets either, and never for a word that a question asks about.
 
+# Notes under a passage (the owner's wish of 2 January 2027)
+
+A word far above the level of its passage gets a note: a short explanation in easy Japanese in tools/exam_notes.json, which exam_words.py puts under the passage. This belongs to every job that adds or changes passages, the weekly reading job too, also where the job says to change only certain files. "Far above" = not understandable from its kanji or the sentence, or not in the N1 list and needed to follow the text. Words only slightly above the level, or clear from their kanji, get null. Explain every word the script names as "needs a note" or set it to null, so that none is left open. At most four notes per passage.
+
 # Question standard
 
 The model for every question in the app: new ones, and older ones when they are reviewed.
