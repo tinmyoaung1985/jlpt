@@ -48,7 +48,8 @@ def words(text):
                 if G.get(a) and n<=4: hit=(n,a,None); break
                 if a in H and (n==1 or isk(a) or len(a)>3) and not(n==1 and len(a)==1 and not isk(a)): hit=(n,a,H[a]); break
             if not hit and not isk(pre+base):          # written in kana: accept only the word the dictionary means
-                y=Y.get(hira(pre+base),[]); lem=re.sub('-.*','',la.feature.lemma or '') if n==1 else ''
+                y=[v for v in Y.get(hira(pre+base),[]) if v[1]!='市内'];  # しない in kana is する + ない
+                lem=re.sub('-.*','',la.feature.lemma or '') if n==1 else ''
                 m=[x for x in y if norm(x[1]) in(lem,lem+'な')] or ([y[0]] if len(y)==1 and len(pre+base)>=3 and (n>1 or not isk(lem)) else [])
                 if m: hit=(n,pre+base,m[0])
             if hit: break
