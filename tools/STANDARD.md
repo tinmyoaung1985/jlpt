@@ -8,7 +8,7 @@ Show a reading only where it is really needed, because one reading can make a qu
 
 # Notes under a passage (the owner's wish of 2 January 2027)
 
-A word far above the level of its passage gets a note: a short explanation in easy Japanese in tools/exam_notes.json, which exam_words.py puts under the passage. This belongs to every job that adds or changes passages, the weekly reading job too, also where the job says to change only certain files. "Far above" = not understandable from its kanji or the sentence, or not in the N1 list and needed to follow the text. Words only slightly above the level, or clear from their kanji, get null. Explain every word the script names as "needs a note" or set it to null, so that none is left open. At most four notes per passage.
+A word far above the level of its passage gets a note: a short explanation in easy Japanese in tools/exam_notes.json, which exam_words.py puts under the passage. This belongs to every job that adds or changes passages, the weekly reading job too, also where the job says to change only certain files. "Far above" = not understandable from its kanji or the sentence, or not in the N1 list and needed to follow the text. Words only slightly above the level get null. So do words whose meaning can be guessed from their kanji or the sentence (当社, 国際交流): the owner leaves these without a note on purpose, because guessing is part of the exercise. Explain every word the script names as "needs a note" or set it to null, so that none is left open. At most four notes per passage.
 
 # Question standard
 
