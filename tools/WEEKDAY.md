@@ -39,9 +39,9 @@ How to judge:
 ### 3. Progress: tools/meaning_review.json, shared with the Sunday check
 Go on where the last run stopped, whichever job it was, and write down the new place. If it does not exist, create it: {"commit": last commit of this run, "part": current part of the vocabulary and kanji, "next": index to start from, "done": [finished parts], "pairs": next synonym pair, "rel": next related pair, "gram": next grammar pattern, "quiz": next older question, "affix": date of the last full check, "read": [ids of reading items judged for difficulty], "kan": next kanji, "say": next example sentence checked for its sound, "log": [{"date", what was read, what was changed}], "keep": ["浸る","心強い","好意的","充実"]}. Add "read", "kan" and "say" if they are missing. Order of parts: N1 words, N2 kanji, N2 words, N3 words, N1 kanji, N3 kanji, N4 words, N5 words, N4 and N5 kanji. "kan" is a separate place for the 40 kanji of day B, beginning with N2.
 
-## Day A: new questions, 54 in all
+## Day A: new questions, 54 at most
 
-The owner halved the number on 1 January 2027 (it was 108) so that the quality holds in the long run. Use the room this gives for the second check below, not for more questions.
+The owner halved the number on 1 January 2027 (it was 108) so that the quality holds in the long run. Use the room this gives for the second check below, not for more questions. The owner wants good questions rather than many: 54 and the numbers below are upper limits, not targets. Never fill up with a weak question; 30 good ones are a good day. Report the real number.
 
 - 語彙 18 and 漢字 18: each N1 7, N2 5, N3 4, N4 1, N5 1, all in daily items.
 - 文法 18: daily items N1 3, N2 2, N3 2, N4 1, N5 1; quiz.json "fill" N1 2, N2 1, N3 1; quiz.json "star" N1 2, N2 2, N3 1.
