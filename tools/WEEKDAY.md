@@ -39,10 +39,13 @@ How to judge:
 ### 3. Progress: tools/meaning_review.json, shared with the Sunday check
 Go on where the last run stopped, whichever job it was, and write down the new place. If it does not exist, create it: {"commit": last commit of this run, "part": current part of the vocabulary and kanji, "next": index to start from, "done": [finished parts], "pairs": next synonym pair, "rel": next related pair, "gram": next grammar pattern, "quiz": next older question, "affix": date of the last full check, "read": [ids of reading items judged for difficulty], "kan": next kanji, "say": next example sentence checked for its sound, "log": [{"date", what was read, what was changed}], "keep": ["浸る","心強い","好意的","充実"]}. Add "read", "kan" and "say" if they are missing. Order of parts: N1 words, N2 kanji, N2 words, N3 words, N1 kanji, N3 kanji, N4 words, N5 words, N4 and N5 kanji. "kan" is a separate place for the 40 kanji of day B, beginning with N2.
 
-## Day A: new questions, 108 in all
+## Day A: new questions, 54 in all
 
-- 語彙 36 and 漢字 36: each N1 14, N2 10, N3 8, N4 2, N5 2, all in daily items.
-- 文法 36: daily items N1 6, N2 4, N3 4, N4 2, N5 2; quiz.json "fill" N1 4, N2 3, N3 2; quiz.json "star" N1 4, N2 3, N3 2.
+The owner halved the number on 1 January 2027 (it was 108) so that the quality holds in the long run. Use the room this gives for the second check below, not for more questions.
+
+- 語彙 18 and 漢字 18: each N1 7, N2 5, N3 4, N4 1, N5 1, all in daily items.
+- 文法 18: daily items N1 3, N2 2, N3 2, N4 1, N5 1; quiz.json "fill" N1 2, N2 1, N3 1; quiz.json "star" N1 2, N2 2, N3 1.
+- Second check: when all are written, go through every question once more from the start: solve it without the key, say for each wrong option why it cannot be right, and read the Burmese against the Japanese. Rewrite or drop whatever is not clearly sound.
 
 Daily items (exam.json, compact separators, ensure_ascii=False, grouped by level N1 to N5): three per level in the order 文法, 語彙, 漢字. If items for today exist, publish nothing and say so.
 - Fields: lv; s "D"; t exactly 文法, 語彙 or 漢字; d "YYYY-MM-DD"; n "M月D日"; p []; q array of {q, o, e}; m ""; id = level + "D" + YYYYMMDD, with "-2" for 語彙 and "-3" for 漢字.
@@ -52,7 +55,7 @@ Daily items (exam.json, compact separators, ensure_ascii=False, grouped by level
 - 漢字: every kanji of the tested word stands in kanji.json at that level or an easier one (鍵 and 封筒 are N5 words, but not N5 kanji).
 - N5 and N4 text has spaces between phrases.
 
-Grammar quiz (quiz.json), for the patterns with the fewest: `python3 tools/quiz_check.py --few N1 4`, and `--few --star N1 4`.
+Grammar quiz (quiz.json), for the patterns with the fewest: `python3 tools/quiz_check.py --few N1 2`, and `--few --star N1 2`.
 - fill: {"id":"N1-24","s":[["text",0],["answer",1],["text",0]],"a":"answer","my":"Burmese translation"}; two gaps: a joins them with "…".
 - star: {"pre":"text before","ch":["piece1","piece2","piece3","piece4"],"post":"text after","id":"N1-24","my":"Burmese translation"}; pieces in the right order, all different, no other natural order (test every swap; adverbs and time words can move).
 - Different sentences for fill, star and daily items; entries stay grouped by pattern. `python3 tools/quiz_check.py` must report 0 problems.
