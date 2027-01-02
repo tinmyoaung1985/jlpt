@@ -41,7 +41,7 @@ ruby rt{font-size:.55em;font-weight:500;font-family:var(--rtf)}
 .fsa{text-align:center;font:500 15px/1.7 "Noto Sans JP","Noto Sans Myanmar",sans-serif;color:var(--ink);margin:-6px 0 10px}.fsa b{color:var(--acct);margin-inline-end:6px}.fsa em{font-style:normal;font-size:11px;font-weight:700;color:var(--mut);margin-inline-start:3px}.fsa i{font-style:normal;color:var(--mut);margin:0 4px}
 </style>
 <script>/* APPV: version. HV, HH: written by tools/build.py; the address of a data file carries its fingerprint, so it is loaded again only when it changed */
-const APPV='340',HV='340',HH={"data.json":"dff46843","quiz.json":"5f283a28","furi.json":"a7e9f67d","kanji.json":"1018fda3","mock.json":"23c8790e","vocab.json":"cd97970c","vocab_n2.json":"3a48a1a5","vocab_n3.json":"782739ce","vocab_n4.json":"a443e0b8","vocab_n5.json":"732626f5","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"981a5490"};
+const APPV='341',HV='341',HH={"data.json":"dff46843","quiz.json":"5f283a28","furi.json":"a7e9f67d","kanji.json":"1018fda3","mock.json":"23c8790e","vocab.json":"cd97970c","vocab_n2.json":"3a48a1a5","vocab_n3.json":"782739ce","vocab_n4.json":"a443e0b8","vocab_n5.json":"732626f5","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"981a5490"};
 const hu=f=>f+'?h='+(HV===APPV&&HH[f]||'v'+APPV);</script>
 <script>
 window.TPAL={
@@ -1236,7 +1236,7 @@ const B={
 const vids=f=>VL().filter(o=>!o.low).filter(f).map(o=>o.id);
 const rdH=(o,a)=>a.map(r=>o.vr.length&&!o.vr.includes(r)?`<i style="font-style:normal;opacity:.45;font-weight:400">${esc(r)}</i>`:esc(r)).join('・');
 /* a kanji question may only use kanji of its own level or below, also when the word itself stands in the vocabulary of that level (鍵, 封筒 in N5) */
-const okW=(w,l)=>[...String(w||'')].every(c=>!/[一-鿿]/.test(c)||(KC[c]?KC[c].kl[1]>=l[1]:l==='N1')),okY=o=>o.rd.length>=3&&okW(o.k,o.vl);
+const okW=(w,l)=>[...String(w||'')].every(c=>!/[一-鿿]/.test(c)||(KC[c]?KC[c].kl[1]>=l[1]:l==='N1')),okY=o=>/[一-鿿]/.test(o.k||'')&&o.rd.length>=3&&okW(o.k,o.vl);/* the reading is asked only of a word written with kanji: もてる has none and gave an empty question */
 function kanaMut(r){const out=new Set(),D='かがきぎくぐけげこごさざしじすずせぜそぞただちぢつづてでとどはばひびふぶへべほぼ',P='はぱひぴふぷへぺほぽ';
   for(let i=0;i<r.length;i++){const c=r[i],j=D.indexOf(c);if(j>=0)out.add(r.slice(0,i)+D[j%2?j-1:j+1]+r.slice(i+1));const p=P.indexOf(c);if(p>=0)out.add(r.slice(0,i)+P[p%2?p-1:p+1]+r.slice(i+1))}
   out.add(r.replace(/([おこそとのほもよろごぞどぼぽょ])う/,'$1'));out.add(r.replace(/([おこそとのほもよろごぞどぼぽょ])(?!う)/,'$1う'));
