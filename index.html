@@ -39,7 +39,7 @@ ruby rt{font-size:.55em;font-weight:400}
 .fsa{text-align:center;font:500 15px/1.7 "Noto Sans JP","Noto Sans Myanmar",sans-serif;color:var(--ink);margin:-6px 0 10px}.fsa b{color:var(--acct);margin-inline-end:6px}.fsa em{font-style:normal;font-size:11px;font-weight:700;color:var(--mut);margin-inline-start:3px}.fsa i{font-style:normal;color:var(--mut);margin:0 4px}
 </style>
 <script>/* APPV: version. HV, HH: written by tools/build.py; the address of a data file carries its fingerprint, so it is loaded again only when it changed */
-const APPV='287',HV='287',HH={"data.json":"5b0ee122","quiz.json":"af0abb4a","furi.json":"fdb147fd","kanji.json":"f08c46c7","mock.json":"259f5347","vocab.json":"a0ab81e4","vocab_n2.json":"a90be305","vocab_n3.json":"c2d06fee","vocab_n4.json":"c20edcf6","vocab_n5.json":"5109bf73","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"6d176340"};
+const APPV='288',HV='288',HH={"data.json":"5b0ee122","quiz.json":"af0abb4a","furi.json":"fdb147fd","kanji.json":"f08c46c7","mock.json":"259f5347","vocab.json":"a0ab81e4","vocab_n2.json":"a90be305","vocab_n3.json":"c2d06fee","vocab_n4.json":"c20edcf6","vocab_n5.json":"5109bf73","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"6d176340"};
 const hu=f=>f+'?h='+(HV===APPV&&HH[f]||'v'+APPV);</script>
 <script>
 window.TPAL={
@@ -1894,7 +1894,8 @@ html.prem nav button[aria-pressed=true],html.prem .gp{color:var(--hdt)}
 html.prem nav{background:color-mix(in srgb,var(--card) 90%,transparent)}
 html.prem nav button b{padding:3px 14px;font-weight:600}
 html.prem nav button[aria-pressed=true]{color:light-dark(var(--hd),var(--gold));font-weight:800}
-html.prem nav button[aria-pressed=true] b{background:light-dark(var(--hd),var(--gold));color:light-dark(#fff,#14161d);border-radius:99px;padding:4px 20px;font-weight:800}
+html.prem nav button[aria-pressed=true] b{background:none;font-weight:800}
+html.prem nav button{position:relative}html.prem nav button[aria-pressed=true]::before{content:'';position:absolute;top:0;left:10%;right:10%;height:5px;border-radius:0 0 5px 5px;background:light-dark(var(--hd),var(--gold))}
 /* movement: short and small */
 @keyframes pmu{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}@keyframes pmf{from{opacity:0}to{opacity:1}}
 html.prem .sheet.on>.dbody{animation:pmu .24s ease-out}html.prem :is(#exm,#mxm):not([hidden]){animation:pmf .18s ease-out}html.prem .grp.open .items{animation:pmf .2s ease-out}html.prem .fb{animation:pmu .22s ease-out}
