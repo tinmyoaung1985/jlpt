@@ -106,6 +106,21 @@ def spaced(t,fill=None):
 def text(t,fill=None):
     "a text made of pieces: columns with wide spaces, the note about the underlined word"
     return ''.join(spaced(p,fill) for p in re.split('((?<!（)　+(?!）)|（下線.*$)',t))
+def html(h):
+    "a sentence with tags: a space never stands inside the marked part at its edge"
+    P=re.split(r'(<span class="lab">.*?</span>|<rt>.*?</rt>|<[^>]+>)',h); s=''.join(P[::2])
+    if re.search('[ぁ-んァ-ヶ一-鿿。、）] ',s): return h
+    C=cuts(s); b=0; J=[]
+    for k in range(0,len(P),2):
+        t=P[k]; o=''
+        for j,c in enumerate(t):
+            if b+j in C and b+j:
+                if j==0 and k>1 and P[k-1].startswith('<b'): J.append(k-1)
+                else: o+=' '
+            o+=c
+        b+=len(t); P[k]=o
+    for k in J: P[k]=' '+P[k]
+    return ''.join(P)
 def parts(L):
     "cut the sentence made of the parts L: the same parts with spaces inside, and the joints where a phrase begins"
     s=''.join(L); C=cuts(s) if not re.search('[ぁ-んァ-ヶ一-鿿。、）] ',s) else None
@@ -140,16 +155,20 @@ def run():
         if x['lv'] not in LVS: continue
         x['p']=[[[text(c) for c in r] for r in p] if isinstance(p,list) else text(p) for p in x['p']]
         for y in x['q']:
-            y['q']=' '.join(spaced(p) for p in y['q'].split(' ')) if '＿' in y['q'] else text(y['q'],y['o'][0]); y['o']=[text(o) for o in y['o']]
+            y['q']=' '.join(spaced(p) for p in y['q'].split(' ')) if '＿' in y['q'] else text(y['q'],y['o'][0]); y['o']=[o if len(o)<8 else text(o) for o in y['o']]   # short options can be wrong spellings on purpose (よおい): left as they are
     wr('exam.json',d)
-    # example sentences used as gap questions: the spaced form is kept beside the plain one, third place
+    # example sentences of the words: the spaced form is kept beside the plain one (which the voice reads), third place
     for l in LVS:
         f='vocab_'+l.lower()+'.json'; v=rd(f)
         for w in v['w']:
-            if len(w)>6 and w[6]:
-                m=re.search('{(.*?)}',w[6][0])
-                if m and m[1]==(w[0] or w[1]): w[6]=[*w[6][:2],spaced(w[6][0])]
+            if len(w)>6 and w[6]: w[6]=[*w[6][:2],spaced(w[6][0])]
         wr(f,v)
+    # example sentences of the grammar
+    g=rd('data.json')
+    for l in LVS:
+        for G in g[l]:
+            for x in G['items']: x['e']=re.sub(r'(<div class="jp">)(.*?)(</div>)',lambda m:m[1]+html(m[2])+m[3],x['e'],flags=re.S)
+    wr('data.json',g)
 if __name__=='__main__':
     if len(sys.argv)>1:
         for x in sys.argv[1:]: print(spaced(x))
