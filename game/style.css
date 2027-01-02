@@ -86,7 +86,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 /* readings over kanji beyond the level */
 ruby{ruby-position:over;ruby-align:center}rt{font-size:.48em;font-weight:500;line-height:1.2;color:#0b6a6f;user-select:none}#o rt{color:#5a3415}#w .qs:has(ruby){line-height:2}#w .qs.big:has(ruby){line-height:1.55}
 /* long answers: one under another, from the left; lines never end inside a word (auto-phrase where the browser knows it) */
-#w,#o.r button{word-break:auto-phrase;overflow-wrap:anywhere}#w.sp,#o.r .sp{word-break:keep-all}#w .qs{text-wrap:balance}#o.nw button{white-space:nowrap;text-align:left;padding-inline:20px 0}
+#w,#o.r button{word-break:auto-phrase;overflow-wrap:anywhere}#w.wb,#o.r .wb{word-break:keep-all}#w .qs{text-wrap:balance}#o.ms button{white-space:nowrap;text-align:left;padding-inline:20px 0}
 #o.l{grid-template-columns:minmax(0,1fr);gap:8px}#o.l button{text-align:left;padding-inline:16px;min-height:50px}#o button::before{text-align:center}
-@media (hover:hover) and (pointer:fine){#o.l button{padding-inline:46px 14px}#o.nw button{padding-inline:76px 0}}
+@media (hover:hover) and (pointer:fine){#o.l button{padding-inline:46px 14px}#o.ms button{padding-inline:76px 0}}
 @media (min-aspect-ratio:11/10) and (max-height:480px){#o.l{gap:6px}#o.l button{min-height:40px;padding-block:4px}}
