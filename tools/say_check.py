@@ -12,13 +12,13 @@ R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')+'/'
 JS=r'''
 const fs=require('fs'),R=process.argv[1],h=fs.readFileSync(R+'index.html','utf8'),J=f=>JSON.parse(fs.readFileSync(R+f));
 const cut=(a,b)=>{const i=h.indexOf(a),j=h.indexOf(b,i);if(i<0||j<0)throw a;return h.slice(i,j)};
-const F=new Function(cut('const clean=t=>','const IOS=/iP(hone')+cut('const noSp=','async function jaSpeak')+';return {clean,gsay,waM,exSay,jread,spk}')();
+const F=new Function(cut('const clean=t=>','const IOS=/iP(hone')+cut('const noSp=','async function jaSpeak')+';return {clean,gsay,waM,exSay,jread,wsay,spk}')();
 const segs=new Function('FD',cut('const isK=c=>','/* a word can be split over several text nodes')+';return segs')(J('furi.json'));
 const kana=t=>{let o='',p=0;for(const [a,l,r] of segs(t)){if(a<p)continue;o+=t.slice(p,a)+r;p=a+l}return o+t.slice(p)};
 const out=[],G=J('data.json'),strip=t=>t.replace(/<span class="lab[^>]*>[\s\S]*?<\/span>/g,''),rub=t=>F.clean(t.replace(/<ruby[^>]*>[\s\S]*?<rt[^>]*>([\s\S]*?)<\/rt>[\s\S]*?<\/ruby>/gi,'$1'));
 for(const lv of ['N1','N2','N3','N4','N5'])for(const g of G[lv])for(const x of g.items){const id=lv+'-'+x.no;out.push([id,'pattern',F.clean(x.p),kana(rub(x.p)),F.spk(F.gsay(x.p))]);
  for(const m of (x.e||'').matchAll(/<div class="jp">([\s\S]*?)<\/div>/g)){const t=F.clean(strip(m[1]));out.push([id,'example',t,kana(t),F.spk(F.waM(t))])}}
-for(const [f,p] of [['vocab.json','V-'],['vocab_n2.json','V2-'],['vocab_n3.json','V3-'],['vocab_n4.json','V4-'],['vocab_n5.json','V5-']]){const D=J(f),HD=new Set(D.hide||[]);D.w.forEach((w,i)=>{if(HD.has(i))return;const o={h:w[0]||w[1],k:w[0],y:w[1],ex:w[6]};out.push([p+i,'word',o.h,F.jread(o),F.spk(F.jread(o))]);if(w[6]){const t=F.clean(w[6][0]);out.push([p+i,'example',t,kana(t),F.spk(F.exSay(o))])}})}
+for(const [f,p] of [['vocab.json','V-'],['vocab_n2.json','V2-'],['vocab_n3.json','V3-'],['vocab_n4.json','V4-'],['vocab_n5.json','V5-']]){const D=J(f),HD=new Set(D.hide||[]);D.w.forEach((w,i)=>{if(HD.has(i))return;const o={h:w[0]||w[1],k:w[0],y:w[1],ex:w[6]};out.push([p+i,'word',o.h,F.jread(o),F.spk(F.wsay(o))]);if(w[6]){const t=F.clean(w[6][0]);out.push([p+i,'example',t,kana(t),F.spk(F.exSay(o))])}})}
 console.log(JSON.stringify(out));
 '''
 import fugashi

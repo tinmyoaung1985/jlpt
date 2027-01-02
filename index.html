@@ -41,7 +41,7 @@ ruby rt{font-size:.55em;font-weight:500;font-family:var(--rtf)}
 .fsa{text-align:center;font:500 15px/1.7 "Noto Sans JP","Noto Sans Myanmar",sans-serif;color:var(--ink);margin:-6px 0 10px}.fsa b{color:var(--acct);margin-inline-end:6px}.fsa em{font-style:normal;font-size:11px;font-weight:700;color:var(--mut);margin-inline-start:3px}.fsa i{font-style:normal;color:var(--mut);margin:0 4px}
 </style>
 <script>/* APPV: version. HV, HH: written by tools/build.py; the address of a data file carries its fingerprint, so it is loaded again only when it changed */
-const APPV='304',HV='304',HH={"data.json":"5b0ee122","quiz.json":"af0abb4a","furi.json":"fdb147fd","kanji.json":"38d479a6","mock.json":"259f5347","vocab.json":"48fca0fb","vocab_n2.json":"65ae9a3c","vocab_n3.json":"eb61cfe3","vocab_n4.json":"c20edcf6","vocab_n5.json":"5109bf73","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"6d176340"};
+const APPV='305',HV='305',HH={"data.json":"5b0ee122","quiz.json":"af0abb4a","furi.json":"fdb147fd","kanji.json":"38d479a6","mock.json":"259f5347","vocab.json":"48fca0fb","vocab_n2.json":"65ae9a3c","vocab_n3.json":"eb61cfe3","vocab_n4.json":"c20edcf6","vocab_n5.json":"5109bf73","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"6d176340"};
 const hu=f=>f+'?h='+(HV===APPV&&HH[f]||'v'+APPV);</script>
 <script>
 window.TPAL={
@@ -843,7 +843,7 @@ function drawD0(){
     const SM=new Set(SYN(o).map(x=>x.id));
     const gr=o.grp.filter(g=>g.gid!=='same'&&!(g.gid==='topic'&&VD[o.vl].afx.has(g.nm))).sort((a,b)=>({affix:0,topic:1}[a.gid]??2)-({affix:0,topic:1}[b.gid]??2)).map(g=>`<div class="sec${g.gid==='affix'||VD[o.vl].afx.has(g.nm)?' nofu':''}"><h3>${/^ဖတ်ရခက်/.test(g.nm)?'ဖတ်ရခက်တဲ့ တခြားစကားလုံးများ':GN[g.gid]+' · '+esc(g.nm)}</h3>${VD[o.vl].n[g.nm]?`<div class="my" style="font-size:13.5px">${esc(VD[o.vl].n[g.nm])}</div>`:''}<div class="chips">${(g.gid==='topic'?[...g.ids.filter(x=>x&&SM.has(x.id)),...g.ids.filter(x=>x&&!SM.has(x.id)&&x.pos===o.pos)]:g.ids.filter(Boolean)).map(x=>`<button class="chip${x.id===o.id?' me':''}${SM.has(x.id)&&g.gid==='topic'?' sm':''}" data-id="${x.id}">${SM.has(x.id)&&g.gid==='topic'?'≈ ':''}${esc(x.h)}${x.k&&g.ids.some(z=>z&&z!==x&&z.h===x.h)?`<small> ${esc(x.y)}</small>`:''}</button>`).join('')}</div>
       <div style="margin-top:6px">${g.ids.filter(x=>x&&x.id!==o.id).map(x=>`<button class="rel chip0" data-id="${x.id}"><b>${esc(x.h)}${x.k?`<small>${esc(x.y)}</small>`:''}</b><span>${esc(x.m)}</span></button>`).join('')}</div></div>`).join('');
-    sh.innerHTML=top+`<div class="dbody"><div class="vk">${o.k?`<div class="y">${esc(o.y)}</div>`:''}<div class="k" style="--n:${o.h.length}">${esc(o.h)}</div><small class="vno">${vno(o)}</small><span class="pos">${POS[o.pos]||''}</span> <button class="say" data-say="${esc(o.y||o.h)}" aria-label="အသံဖွင့်">🔊</button></div>
+    sh.innerHTML=top+`<div class="dbody"><div class="vk">${o.k?`<div class="y">${esc(o.y)}</div>`:''}<div class="k" style="--n:${o.h.length}">${esc(o.h)}</div><small class="vno">${vno(o)}</small><span class="pos">${POS[o.pos]||''}</span> <button class="say" data-say="${esc(wsay(o))}" aria-label="အသံဖွင့်">🔊</button></div>
     ${sec('mean'+(/[～〜]/.test(o.h)?' nofu':''),'အဓိပ္ပါယ်',esc(o.m))}
     ${relSec('အဓိပ္ပါယ်တူ (≈)',SYN(o))}${relSec('ဆန့်ကျင်ဘက် (↔)',ANT(o))}${relSec('ဆက်စပ် (≒)',REL(o))}
     ${o.ex?`<div class="sec"><h3>ဥပမာ <span class="say sm" data-say="${esc(exSay(o))}" role="button" aria-label="အသံဖွင့်">🔊</span></h3><div class="jp">${exHL(o.ex[0])}</div><div class="my exm">${esc(o.ex[1])}</div></div>`:''}
@@ -899,6 +899,10 @@ const KANAW=new Set('基準値 平均値 早急 十中八九 共働き 双方向
 const sayK=(k,s)=>/^[一-龯々]$/.test(k)?/^[^}]*\}[一-龯々]/.test(s.split('{')[1]||''):/^[一-龯々ぁ-ん]+$/.test(k)&&!KANAW.has(k);
 const exSay=o=>{let s=waB(String((o&&o.ex&&o.ex[0])||''));const k=(o.k||'').replace(/[～〜]/g,''),y=(o.y||'').replace(/[～〜（(].*$/,'').replace(/[～〜]/g,'');if(k&&y&&/[\u4e00-\u9fff々]/.test(k)&&!sayK(k,s)&&!(/[～〜]/.test(o.k||'')&&/[一-龯々]\{|\}[一-龯々]/.test(s))){const m=k.match(/[ぁ-ん]+$/),r=m?m[0]:'';let ks=k,ys=y;if(r&&y.endsWith(r)){ks=k.slice(0,-r.length);ys=y.slice(0,-r.length)}if(ks&&ys&&/^[\u4e00-\u9fff々ぁ-ん]+$/.test(ks))s=s.replace(/\{([^}]*)\}/g,(a,b)=>'{'+b.split(ks).join(ys)+'}')}return ttsFix(clean(s))};
 const jread=o=>clean(o.y||o.h).replace(/（.*?）|\(.*?\)/g,'');
+/* a word said alone goes to the voice in kanji, as in its example sentence: the pitch is then the same and おう is one long sound, not お-う.
+   From kana only: single kanji, the words of KANAW, and those below (two readings, or read otherwise by a dictionary) */
+const WKANA=new Set('アメリカ人 ミャンマー人 レジ袋 一か月 一定 一日 一週間 上品 上手 上着 下りる 下品 下手 下着 世論 丸い 交わす 交わる 人事 人手 人気 人質 今年 今朝 代替 例えば 依存 傷む 免れる 入る 入会 共存 冷める 冷やす 凝る 出る 前方 割る 半ば 半日 博士 占う 和らぐ 四角い 図る 固執 国境 埋まる 声色 大事 大人 大分 大家 夫婦 嫌い 寂しい 寒気 就く 川沿い 工夫 工面 市場 平等 度に 強いる 弾く 後ろ 得る 御中 心地よい 快い 怖い 情緒 憤る 懐が深い 戦時下 手が込む 抱える 担う 担ぐ 捲る 放す 放る 故郷 施行 日和 早急 昨年 昨日 最中 月日 末期 来る 染まる 染みる 染める 栄える 梅雨 止まる 止む 正義 歪む 汚い 注ぐ 滑る 潤う 潤む 焦げる 焦る 牧場 生える 生む 生地 疾病 発足 盛る 盛ん 省みる 眼鏡 私生活 競売 紅葉 経緯 緩む 翌日 背負う 脅かす 腹を割る 臭い 行方 被害 覚める 解く 触る 触れる 貼付 足跡 辛い 込む 逃げる 逃れる 通る 過ぎる 過ち 遺言 避ける 重複 鈍い 開ける 陥る 音色'.split(' '));
+const wsay=o=>{const k=o.k||'';return k.length>1&&/^[一-龯々ぁ-んァ-ヶー]+$/.test(k)&&/[一-龯]/.test(k)&&!KANAW.has(k)&&!WKANA.has(k)?k:jread(o)};
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const MOB=IOS||/Android/i.test(navigator.userAgent);
 window._uq=[];
@@ -947,7 +951,7 @@ function addSay(){const sh=$('sheet');
     });
   const h=sh.querySelector('.dp');if(h&&!h.querySelector('.say')&&cur&&cur.sec==='gram')h.insertAdjacentHTML('beforeend',` <span class="say sm" data-say="${esc(gsay(cur.p))}" role="button" aria-label="အသံဖွင့်">🔊</span>`)}
 function segs(o){const O=P.o,L=[];
-  if(o.sec==='voc'){if(O.jw)for(let r=0;r<O.rep;r++)L.push([jread(o),'ja',O.wr]);if(O.mw)L.push([clean(o.m),'my']);
+  if(o.sec==='voc'){if(O.jw)for(let r=0;r<O.rep;r++)L.push([wsay(o),'ja',O.wr]);if(O.mw)L.push([clean(o.m),'my']);
     if(o.ex){if(O.je)L.push([exSay(o),'ja']);if(O.me)L.push([clean(o.ex[1]),'my'])}}
   else if(o.sec==='kan'){if(O.jw)L.push([o.k+'。'+[...o.on,...o.kun].map(r=>r.replace(/[.\-()（）]/g,'')).join('、'),'ja']);if(O.mw)L.push([clean(o.m),'my']);
     if(O.je)o.ex.slice(0,3).forEach(e=>{L.push([e[1],'ja']);if(O.me)L.push([clean(e[2]),'my'])})}
@@ -1062,7 +1066,7 @@ function renderFlash(){
   const o=BY[fq[fi]],isV=o.sec==='voc',isK=o.sec==='kan',c=isK?'var(--kan)':isV?'var(--red)':GC(o.g.color);
   let front,back,sp;const sb=t=>`<button class="say" data-say="${esc(t)}" aria-label="အသံဖွင့်">🔊</button>`;
   if(isK){sp=[...o.on,...o.kun].map(npr).join('、');front=`<span style="font-size:1.6em">${esc(o.k)}</span>`;back=`<div class="fk">${esc(o.k)} ${sb(sp)}</div><div class="krd" style="justify-content:center">${o.on.length?`<b>${esc(o.on.join('・'))}</b><span>音</span>`:''}${o.kun.length?`<b>${esc(o.kun.join('・'))}</b><span>訓</span>`:''}</div><div class="mean">${esc(o.m)}</div>${o.ex.slice(0,3).map(e=>`<div class="rel"><b>${esc(e[0])}<small style="display:block;font-weight:400;font-size:.72em;color:var(--mut)">${esc(e[1])}</small></b><span>${esc(e[2])}</span></div>`).join('')}`}
-  else if(isV){sp=o.y||o.h;front=esc(o.h);back=`${o.k?`<div class="fk">${esc(o.k)}</div>`:''}<div class="fy">${esc(o.y||o.h)} ${sb(sp)}</div><div class="mean">${esc(o.m)}</div>${o.ex?`<div class="fex"><div class="jp">${exHL(o.ex[0])} <button class="say sm" data-say="${esc(exSay(o))}" aria-label="အသံဖွင့်">🔊</button></div><div class="my">${esc(o.ex[1])}</div></div>`:''}`}
+  else if(isV){sp=wsay(o);front=esc(o.h);back=`${o.k?`<div class="fk">${esc(o.k)}</div>`:''}<div class="fy">${esc(o.y||o.h)} ${sb(sp)}</div><div class="mean">${esc(o.m)}</div>${o.ex?`<div class="fex"><div class="jp">${exHL(o.ex[0])} <button class="say sm" data-say="${esc(exSay(o))}" aria-label="အသံဖွင့်">🔊</button></div><div class="my">${esc(o.ex[1])}</div></div>`:''}`}
   else{sp=gsay(o.p);const d=document.createElement('div');d.innerHTML=o.e;const e=d.querySelector('.ex');front=o.p;back=`<div class="fk fkg">${o.p} ${sb(sp)}</div><div class="mean">${o.m}</div><div class="fex" style="--c:${c}">${e?e.outerHTML:''}</div>`}
   const meta=`<div class="meta">${isK?`${o.kl} 漢字 · ${o.st} ချက်`:isV?`${o.vl} ${o.nan?'漢字':'語彙'} · ${esc(o.tn)} · ${POS[o.pos]||''}`:`${o.lv} #${o.no} · ${esc(o.g.name)}`}</div>`;
   m.innerHTML=`<div class="fc"><div class="fset">${sets}</div>
