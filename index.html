@@ -22,7 +22,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+Myanmar:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500&family=Noto+Sans+Myanmar:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--acct:light-dark(color-mix(in srgb,var(--acc) 55%,#000),var(--acc));--bg:light-dark(#f4f1ea,#12141c);--card:light-dark(#fff,#1c1f2b);--ink:light-dark(#0d1020,#f5f5fa);--mut:light-dark(#3c4054,#ccd0de);--line:light-dark(#d9d3c6,#363b52);--ind:#22306b;--red:#6b4f8a;--acc:#d2664f;--ok:#1f8a5b;--hd:var(--ind)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -32,14 +32,16 @@ body.voc{--hd:var(--red)}
 body.kan{--hd:var(--kan,#17695a)}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-ruby rt{font-size:.55em;font-weight:400}
+/* furigana: a round typeface and a soft blue, so that it does not run together with the kanji */
+:root{--rtf:"Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic","Noto Sans JP",sans-serif;--rtc:light-dark(#0a6a8c,#8fd6ee)}
+ruby rt{font-size:.55em;font-weight:500;font-family:var(--rtf)}
 .jpf{font-family:"Noto Sans JP",sans-serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .syn.xr{color:inherit;font-weight:inherit;text-decoration:none;display:flex;width:100%;text-align:left}.vno{font-style:normal;font-weight:700;font-size:12px;color:var(--acct);margin-inline-end:4px}
 .fsa{text-align:center;font:500 15px/1.7 "Noto Sans JP","Noto Sans Myanmar",sans-serif;color:var(--ink);margin:-6px 0 10px}.fsa b{color:var(--acct);margin-inline-end:6px}.fsa em{font-style:normal;font-size:11px;font-weight:700;color:var(--mut);margin-inline-start:3px}.fsa i{font-style:normal;color:var(--mut);margin:0 4px}
 </style>
 <script>/* APPV: version. HV, HH: written by tools/build.py; the address of a data file carries its fingerprint, so it is loaded again only when it changed */
-const APPV='289',HV='289',HH={"data.json":"5b0ee122","quiz.json":"af0abb4a","furi.json":"fdb147fd","kanji.json":"f08c46c7","mock.json":"259f5347","vocab.json":"a0ab81e4","vocab_n2.json":"a90be305","vocab_n3.json":"c2d06fee","vocab_n4.json":"c20edcf6","vocab_n5.json":"5109bf73","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"6d176340"};
+const APPV='290',HV='290',HH={"data.json":"5b0ee122","quiz.json":"af0abb4a","furi.json":"fdb147fd","kanji.json":"f08c46c7","mock.json":"259f5347","vocab.json":"a0ab81e4","vocab_n2.json":"a90be305","vocab_n3.json":"c2d06fee","vocab_n4.json":"c20edcf6","vocab_n5.json":"5109bf73","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"6d176340"};
 const hu=f=>f+'?h='+(HV===APPV&&HH[f]||'v'+APPV);</script>
 <script>
 window.TPAL={
@@ -96,7 +98,7 @@ header{position:sticky;top:0;z-index:5;background:var(--hd);color:#fff;padding:c
 .fzx{margin-top:10px;padding:8px 10px;border-radius:10px;background:var(--bg);font-size:calc(15px * var(--fz,1))}
 main,.sheet>*:not(.shd){zoom:var(--fz,1)}
 #fub{border:0;background:rgba(0,0,0,.22);color:#fff;padding:0}#fub b{font-size:13px}#fub[aria-pressed=true]{background:#fff;color:var(--hd)}
-ruby.fu{ruby-position:over;ruby-align:center}ruby.fu rt{font-size:.6em;font-weight:500;color:var(--mut);letter-spacing:0;user-select:none}ruby.fu.g rt{opacity:.75}body:not(.furi) ruby.fu rt{display:none}body.furi .qs,body.furi .jp,body.furi .v{line-height:2.3}
+ruby.fu{ruby-position:over;ruby-align:center}ruby.fu rt{font-size:.6em;font-weight:500;color:var(--rtc);letter-spacing:0;user-select:none}ruby.fu.g rt{opacity:.75}body:not(.furi) ruby.fu rt{display:none}body.furi .qs,body.furi .jp,body.furi .v{line-height:2.3}
 .say{border:0;background:color-mix(in srgb,var(--hd) 12%,var(--card));color:var(--ink);border-radius:50%;width:42px;height:42px;font-size:18px;line-height:42px;padding:0;flex:none;cursor:pointer;display:inline-block;text-align:center}.say.sm{width:34px;height:34px;line-height:34px;font-size:15px}.nosay .say{display:none!important}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-kerning:normal;font-synthesis:none}
@@ -239,7 +241,7 @@ nav button{flex:1;border:0;background:none;min-height:60px;font-size:12.5px;colo
 .exw{max-width:720px;margin:0 auto;padding:4px 14px calc(env(safe-area-inset-bottom) + 40px);zoom:var(--fz,1)}.exk{display:flex;gap:8px;margin-bottom:14px}.exk button{flex:1;min-width:0;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:8px;font:700 18px "Noto Sans JP",sans-serif}.exg p{display:flex;gap:12px;justify-content:space-between;border-top:1px solid var(--line);padding:6px 0;margin:0}.exg p>span{flex:1;min-width:0}.exg p>span:first-child{font-weight:700}.hma small{font:500 14px 'Noto Sans Myanmar',sans-serif}body.furi .exg small{display:none!important}.exg small{display:block;font-weight:400;color:var(--mut)}.exj{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom) + 16px);min-height:48px;padding:0 18px;border:0;border-radius:24px;background:var(--hd);color:#fff!important;font-size:15px;font-weight:700;box-shadow:0 3px 12px rgba(0,0,0,.3)}.exk small{display:block;font:500 13px "Noto Sans Myanmar",sans-serif}.exk button[aria-pressed=true]{background:var(--hd);border-color:var(--hd);color:#fff}
 .exi{display:flex;align-items:center;gap:12px;width:100%;text-align:start;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 14px;margin-bottom:8px;min-height:60px}.exi i{font-style:normal;color:var(--mut);min-width:20px}.exi span{flex:1;min-width:0}.exi b{display:block;font-size:16px;line-height:1.5}.exi small{color:var(--mut);font-size:12.5px}.exi em{font-style:normal;font-weight:700;font-size:14px;color:var(--acct)}.exi em.ok{color:light-dark(#16704a,#5fd39b)}
 .exn{font-size:13px;color:var(--mut);text-align:center;margin:18px 0}.ext{margin:14px 0 10px}.ext b{font-size:15px}.ext small{display:block;font-size:13px;color:var(--mut)}
-.exp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:16.5px;line-height:2}.exp h2{font-size:17px;margin:0 0 6px;line-height:1.6}.exp p{margin:0 0 .7em}body.furi .exw:not(.nofu) .exp{line-height:2.3}ruby.fl{ruby-position:over;ruby-align:center}ruby.fl rt{font-size:.6em;font-weight:500;color:var(--mut);letter-spacing:0;user-select:none}.exo ruby.fl,.exq h3 ruby.fl,.etb ruby.fl{line-height:1.9}
+.exp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:16.5px;line-height:2}.exp h2{font-size:17px;margin:0 0 6px;line-height:1.6}.exp p{margin:0 0 .7em}body.furi .exw:not(.nofu) .exp{line-height:2.3}ruby.fl{ruby-position:over;ruby-align:center}ruby.fl rt{font-size:.6em;font-weight:500;color:var(--rtc);letter-spacing:0;user-select:none}.exo ruby.fl,.exq h3 ruby.fl,.etb ruby.fl{line-height:1.9}
 :is(#exm,#mxm) .exb{border:0;background:var(--hd);color:#fff;border-radius:14px;min-height:54px;font-size:17px;font-weight:700}
 .exq{margin-top:20px}.exq h3{font-size:16.5px;line-height:1.7;margin:0 0 10px}.exo{display:grid;gap:8px}.exo.hz{grid-auto-flow:column}.exo button{display:flex;align-items:center;gap:10px;text-align:start;border:1.5px solid var(--line);background:var(--card);border-radius:14px;min-height:54px;padding:8px 12px;font-size:16px;line-height:1.6}.exo.hz button{justify-content:center;font-size:20px}.exo i{font-style:normal;font-weight:700;flex:none;min-width:18px;text-align:center}.exo span{flex:1;min-width:0}.exo em{font-style:normal;font-weight:700}.exo .ok{border-color:#1f8a5b;background:color-mix(in srgb,#1f8a5b 20%,var(--card))}.exo .no{border-color:#c0392b;background:color-mix(in srgb,#c0392b 18%,var(--card))}
 .exe,.exs{margin-top:10px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px 14px;font-size:14.5px;line-height:1.85}.exe p{margin:4px 0 0}.exe.ok{border-inline-start:4px solid #1f8a5b}.exe.no{border-inline-start:4px solid #c0392b}.exs h3{margin:0 0 6px;font-size:14px;color:var(--mut)}.exs p{display:flex;gap:10px;margin:0 0 8px;font:16px/1.9 "Noto Sans JP",sans-serif}.exs p b{flex:none;color:var(--acct)}.exs .nr{color:var(--mut);font-size:14.5px}
