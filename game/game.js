@@ -46,6 +46,8 @@ $('snd').onclick=()=>{const h=!$('vp').hidden;$('vp').hidden=h;$('snd').setAttri
 $('vm').oninput=()=>{vol.m=+$('vm').value;store.set('vm',vol.m);setVol();sl()};$('vv').oninput=()=>{vol.v=+$('vv').value;store.set('vv',vol.v);setVol();sl()};$('vv').onchange=()=>voice('d_yosh');
 $('tt2').onclick=()=>{$('ts').textContent='...';if(vol.v<30){vol.v=85;store.set('vv',85)}if(vol.m<15){vol.m=45;store.set('vm',45)}setVol();sl();setTimeout(()=>{const ok=ac&&ac.state==='running',n=VO.filter(k=>buf[k]).length;[523,659,784].forEach((f,i)=>snd(f,i*.15,.5,'sine',1,.3));voice('o_go',.6);$('ts').textContent=ok?'အသံ ဖွင့်ထားပြီ ('+n+'/15)။ မကြားရင် ဖုန်းဘေးက အသံခလုတ်ကို တင်ပါ':'အသံ မပွင့်သေးဘူး ('+(ac?ac.state:'none')+')။ နောက်တစ်ခါ နှိပ်ပါ'},700)};
 drawTown();
+/* keyboard: 1 to 4 answer, Enter goes on */
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/^(SELECT|INPUT)$/.test(e.target.tagName)||!$('al').hidden)return;if(/^[1-4]$/.test(e.key)&&!$('p').hidden){const b=$('o').children[e.key-1];if(b)b.click()}else if(e.key==='Enter'&&!$('e').hidden){const g=$('e').querySelector('.go');if(g&&document.activeElement!==g){e.preventDefault();g.click()}}});
 $('cl').onclick=()=>{keep();APP.close()};
 const sf=APP?APP.safe():[0,0];document.documentElement.style.setProperty('--st',sf[0]+'px');document.documentElement.style.setProperty('--sb',sf[1]+'px');
 if(APP){const k=store.get('run',null);if(k&&k.lv===lv()&&k.s<10)start(k);else start()}
