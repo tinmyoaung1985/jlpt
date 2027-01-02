@@ -41,7 +41,7 @@ ruby rt{font-size:.55em;font-weight:500;font-family:var(--rtf)}
 .fsa{text-align:center;font:500 15px/1.7 "Noto Sans JP","Noto Sans Myanmar",sans-serif;color:var(--ink);margin:-6px 0 10px}.fsa b{color:var(--acct);margin-inline-end:6px}.fsa em{font-style:normal;font-size:11px;font-weight:700;color:var(--mut);margin-inline-start:3px}.fsa i{font-style:normal;color:var(--mut);margin:0 4px}
 </style>
 <script>/* APPV: version. HV, HH: written by tools/build.py; the address of a data file carries its fingerprint, so it is loaded again only when it changed */
-const APPV='332',HV='332',HH={"data.json":"5b0ee122","quiz.json":"5f283a28","furi.json":"a7e9f67d","kanji.json":"1082e39d","mock.json":"23c8790e","vocab.json":"926ff259","vocab_n2.json":"e4ed4600","vocab_n3.json":"782739ce","vocab_n4.json":"c20edcf6","vocab_n5.json":"5109bf73","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"981a5490"};
+const APPV='333',HV='333',HH={"data.json":"5b0ee122","quiz.json":"5f283a28","furi.json":"a7e9f67d","kanji.json":"1082e39d","mock.json":"23c8790e","vocab.json":"926ff259","vocab_n2.json":"e4ed4600","vocab_n3.json":"782739ce","vocab_n4.json":"c20edcf6","vocab_n5.json":"5109bf73","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"981a5490"};
 const hu=f=>f+'?h='+(HV===APPV&&HH[f]||'v'+APPV);</script>
 <script>
 window.TPAL={
@@ -1596,6 +1596,9 @@ window.GAME={
         info:!o?[a,'',strip(x.tr||x.note||'')]:o.sec==='voc'?[o.h,o.k?o.y:'',o.m]:o.sec==='kan'?[o.k,[npl(o.on),npl(o.kun)].filter(Boolean).join(' ／ '),o.m]:[strip(o.p),'',o.ms]}}
       return GAME.next(l,['v-imi'])}finally{[S.vlv,S.klv,S.lv,V]=k}},
   /* kanji beyond the level carry their reading, as everywhere in the app (data-fl). L: [html, is it the asked word?] -> html with ruby; words and kanji whose reading is the question stay as they are */
+  /* the ふ switch, the same one as in the app; read(): html with the reading over every kanji (the game asks for it only after an answer) */
+  fuOn:()=>document.body.classList.contains('furi'),fuSet(){$('fub').click();return this.fuOn()},
+  async read(q,L){if(!window.__furiH)return L;return __furiH(L,!['yomi','kword','hyo','khyo'].includes(q.kind))},
   async dress(l,q,L){if(['yomi','kword','khyo','kyomi','kimi'].includes(q.kind)||!window.__lift)return L.map(x=>x[0]);const o=q.id&&BY[q.id],b=document.createElement('div');b.hidden=true;
     for(const [h,w] of L){const d=document.createElement('div');d.dataset.fl=l;if(w&&o&&o.sec==='voc'&&o.k){d.dataset.fh=o.h;d.dataset.fy=o.y||''}d.innerHTML=h;b.append(d)}
     document.body.append(b);try{await __lift()}catch(e){}const r=[...b.children].map(d=>d.innerHTML);b.remove();return r},
@@ -1771,6 +1774,8 @@ async function lift(){const whole=(h,y,kp)=>{const m=(h.match(/[ぁ-ん]+$/)||['
   while(tw.nextNode()){const n=tw.currentNode,k=n.parentElement.closest(BLK);if(!g||k!==bk){g=[];G.push(g);bk=k}g.push(n)}
   for(const q of G){if(!q.some(n=>[...n.nodeValue].some(kp)))continue;const w=l>3&&q.length===1&&root.dataset.fh===q[0].nodeValue&&root.dataset.fy?whole(root.dataset.fh,root.dataset.fy,kp):'',H=w?[w]:rend(q.map(n=>n.nodeValue),kp,l);q.forEach((n,i)=>{if(H[i]){const sp=document.createElement('span');sp.innerHTML=H[i];n.replaceWith(sp)}})}}}
 window.__lift=lift;lift();
+window.__furiH=async(L,ul)=>{const b=document.createElement('div');b.hidden=true;for(const h of L){const d=document.createElement('div');if(ul)d.dataset.rd=1;d.innerHTML=h;b.append(d)}
+ try{await load()}catch(e){return L}document.body.append(b);walk(b);const r=[...b.children].map(d=>d.innerHTML);b.remove();return r};
 window.__furiP=()=>{if(on&&FD)document.querySelectorAll('#pbr.full .fseg.j,#pbr.full .fsa .pj').forEach(walk)};
 const roots=()=>[document.querySelector('main'),document.querySelector('.sheet'),document.getElementById('exm'),document.getElementById('mxm')].filter(Boolean);
 let pend=false;const mo=new MutationObserver(()=>{if(!on||!FD||pend)return;pend=true;requestAnimationFrame(()=>{pend=false;mo.disconnect();roots().forEach(walk);obs()})});
