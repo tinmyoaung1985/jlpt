@@ -41,7 +41,7 @@ ruby rt{font-size:.55em;font-weight:500;font-family:var(--rtf)}
 .fsa{text-align:center;font:500 15px/1.7 "Noto Sans JP","Noto Sans Myanmar",sans-serif;color:var(--ink);margin:-6px 0 10px}.fsa b{color:var(--acct);margin-inline-end:6px}.fsa em{font-style:normal;font-size:11px;font-weight:700;color:var(--mut);margin-inline-start:3px}.fsa i{font-style:normal;color:var(--mut);margin:0 4px}
 </style>
 <script>/* APPV: version. HV, HH: written by tools/build.py; the address of a data file carries its fingerprint, so it is loaded again only when it changed */
-const APPV='319',HV='319',HH={"data.json":"5b0ee122","quiz.json":"af0abb4a","furi.json":"a7e9f67d","kanji.json":"38d479a6","mock.json":"23c8790e","vocab.json":"926ff259","vocab_n2.json":"e4ed4600","vocab_n3.json":"eb61cfe3","vocab_n4.json":"c20edcf6","vocab_n5.json":"5109bf73","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"160d8ea2"};
+const APPV='320',HV='320',HH={"data.json":"5b0ee122","quiz.json":"af0abb4a","furi.json":"a7e9f67d","kanji.json":"38d479a6","mock.json":"23c8790e","vocab.json":"926ff259","vocab_n2.json":"e4ed4600","vocab_n3.json":"eb61cfe3","vocab_n4.json":"c20edcf6","vocab_n5.json":"5109bf73","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"981a5490"};
 const hu=f=>f+'?h='+(HV===APPV&&HH[f]||'v'+APPV);</script>
 <script>
 window.TPAL={
@@ -367,8 +367,8 @@ button.rel b{min-width:6em;max-width:55%}
 .qtop{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mut);margin-bottom:8px}
 .qbar{height:5px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}
 .qbar i{display:block;height:100%;background:var(--acc)}
-.inst{font-family:"Noto Sans JP",sans-serif;font-size:13.5px;line-height:1.7;color:var(--mut)}
-.inst small{display:block;font-family:"Noto Sans Myanmar",sans-serif;font-size:12.5px}
+.inst{font:700 15px/1.7 "Noto Sans JP",sans-serif;color:var(--ink);background:var(--card);border-inline-start:5px solid var(--acc);border-radius:6px 14px 14px 6px;box-shadow:var(--soft);padding:9px 14px;margin-bottom:14px}
+.inst small{display:block;font-weight:400;color:var(--mut);font-family:"Noto Sans Myanmar",sans-serif;font-size:12.5px}
 .qs{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0 14px;font-family:"Noto Sans JP",sans-serif;font-size:19px;line-height:2.2;white-space:pre-line}
 .qpic{display:block;text-align:center;font-size:30px;line-height:1.5;margin-top:10px}.qpic svg{width:150px;height:120px;color:var(--ink)}
 .qs.big{text-align:center;font-size:30px;font-weight:700;line-height:1.6}
@@ -379,7 +379,7 @@ button.rel b{min-width:6em;max-width:55%}
 .qs .ttl{display:block;font-weight:700;text-align:center;margin-bottom:6px}
 .ul{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;font-weight:700}
 .blank{display:inline-block;min-width:4.5em;text-align:center;border-bottom:2px solid var(--ink);margin:0 2px;line-height:1.5}
-.blank.f{border-color:var(--ok);color:var(--ok);font-weight:700}
+.qs .blank:not(.f){border:0;min-width:0;margin:0}.qs .blank:not(.f)::before{content:'（　'}.qs .blank:not(.f)::after{content:'）'}.blank.f{border-color:var(--ok);color:var(--ok);font-weight:700}
 .pb{display:inline-block;min-width:2.6em;text-align:center;border:1.5px solid var(--mut);border-radius:6px;margin:0 2px;padding:0 6px;line-height:1.6;font-size:.9em}
 .pb.cur{border:2px solid var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card));font-weight:700}
 .pb.done{border-color:var(--ok);color:var(--ok)}
@@ -1094,7 +1094,7 @@ function pickIds(ids,n){const T=today();
 const npr=r=>r.replace(/[()（）\-]/g,''),npl=a=>[...new Set(a.map(npr))].join('・');
 /* the asked word is underlined in each sentence of a usage question, as in the real exam */
 /* picture questions of N5: emoji to count, or a small drawing */
-const IL={N3:{yomi:'＿＿のことばの読み方として最もよいものを、1・2・3・4から一つえらびなさい。',hyo:'＿＿のことばを漢字で書くとき、最もよいものを、1・2・3・4から一つえらびなさい。',bun:'（　　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。',iikae:'＿＿に意味が最も近いものを、1・2・3・4から一つえらびなさい。',yoho:'つぎのことばの使い方として最もよいものを、1・2・3・4から一つえらびなさい。'},
+const IL={N3:{yomi:'＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。',hyo:'＿＿のことばを漢字で書くとき、最もよいものを、1・2・3・4から一つ選びなさい。',bun:'（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。',iikae:'＿＿に意味が最も近いものを、1・2・3・4から一つ選びなさい。',yoho:'つぎのことばの使い方として最もよいものを、1・2・3・4から一つ選びなさい。'},
   N4:{yomi:'＿＿の ことばは ひらがなで どう かきますか。%',hyo:'＿＿の ことばは どう かきますか。%',bun:'（　　）に なにを いれますか。%',iikae:'＿＿と だいたい おなじ いみの ものは どれですか。%',yoho:'つぎの ことばの つかいかたで いちばん いい ものを 1・2・3・4から ひとつ えらんで ください。',fill:'（　　）に 何を 入れますか。%',star:'★に 入る ものは どれですか。%'}};IL.N5=IL.N4;
 const inst=(t,l)=>IL[l]&&IL[l][t]?IL[l][t].replace('%','1・2・3・4から いちばん いい ものを ひとつ えらんで ください。'):I[t][0];
 const PIC={clock3:'<svg viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" role="img" aria-label="clock"><circle cx="60" cy="50" r="42"/><path d="M60 50V18M60 50H82M60 10v3M60 87v3M20 50h3M97 50h3"/></svg>',undertable:'<svg viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" role="img" aria-label="table"><path d="M12 28H108M20 28V90M100 28V90"/><text x="60" y="84" font-size="34" text-anchor="middle" stroke="none" fill="#000">🐈</text></svg>'},picOf=p=>p?`<span class="qpic" data-nl="1">${PIC[p]||esc(p)}</span>`:'';
@@ -1113,7 +1113,7 @@ const I={
   gok:['（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。','ရှေ့ဆက်/နောက်ဆက် (派生語・複合語) မှန်ကို ရွေးပါ'],
   imi:['この言葉の意味として最もよいものを選びなさい。','မြန်မာ အဓိပ္ပါယ် မှန်ကို ရွေးပါ'],
   kon:['この意味に合う言葉を選びなさい。','ဒီအဓိပ္ပါယ်နဲ့ ကိုက်တဲ့ စကားလုံးကို ရွေးပါ (မှားတတ်တဲ့ အုပ်စုထဲက)'],
-  doon:['読み方が同じ言葉です。意味に合う漢字を選びなさい。','ဖတ်သံတူ စကားလုံးတွေထဲက အဓိပ္ပါယ်နဲ့ ကိုက်တဲ့ ကန်ဂျီကို ရွေးပါ'],
+  doon:['この意味に合う言葉を、1・2・3・4から一つ選びなさい。','အဓိပ္ပါယ်နဲ့ ကိုက်တဲ့ စကားလုံးကို ရွေးပါ (ဖတ်သံတူတဲ့ စကားလုံး ပါတတ်လို့ သတိထားပါ)'],
   fill:['次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。','ကွက်လပ်ထဲ ထည့်ဖို့ အသင့်တော်ဆုံး grammar ကို ရွေးပါ'],
   star:['次の文の ★ に入る最もよいものを、1・2・3・4から一つ選びなさい。','အပိုင်း ၄ ခုကို မှန်ကန်တဲ့ အစီအစဉ်နဲ့ စီရင် ★ နေရာမှာ ဝင်မယ့်ဟာကို ရွေးပါ'],
   psg:['次の文章を読んで、文章全体の趣旨を踏まえて、□に入る最もよいものを、1・2・3・4から一つ選びなさい。','စာပိုဒ်တစ်ခုလုံးရဲ့ အဓိပ္ပါယ်ကို ကြည့်ပြီး ကွက်လပ်ထဲ အသင့်တော်ဆုံးကို ရွေးပါ']};
