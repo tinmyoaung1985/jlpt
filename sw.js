@@ -1,4 +1,4 @@
-const C='jlpt-v328',DC='jlpt-data-1';
+const C='jlpt-v329',DC='jlpt-data-1';
 const FILES=['./','index.html'],KEEP=['silence.mp3','manifest.json','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(async c=>{await c.addAll(FILES);for(const f of KEEP){const m=await caches.match(f);if(m)await c.put(f,m);else await c.add(f)}}).catch(()=>{}))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!==DC).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

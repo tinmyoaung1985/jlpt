@@ -90,3 +90,7 @@ ruby{ruby-position:over;ruby-align:center}rt{font-size:.48em;font-weight:500;lin
 #o.l{grid-template-columns:minmax(0,1fr);gap:8px}#o.l button{text-align:left;padding-inline:16px;min-height:50px}#o button::before{text-align:center}
 @media (hover:hover) and (pointer:fine){#o.l button{padding-inline:46px 14px}#o.ms button{padding-inline:76px 0}}
 @media (min-aspect-ratio:11/10) and (max-height:480px){#o.l{gap:6px}#o.l button{min-height:40px;padding-block:4px}}
+/* share of the screen: the picture is the smaller part, the questions the larger one (change 62fr / 100fr here) */
+@media (max-aspect-ratio:10999/10000){#g{grid-template-rows:minmax(0,62fr) minmax(auto,100fr)}#b{display:flex;flex-direction:column}#b>div{width:100%}#bar{flex:none;margin-bottom:10px!important}#p:not([hidden]){flex:1;display:flex;flex-direction:column}#q{flex:1 1 auto;max-height:260px}#e{margin-block:auto!important}#p{justify-content:center}
+#o button{min-height:clamp(54px,8.6vh,80px);font-size:clamp(16px,2.1vh,20px)}#o.r button{font-size:clamp(19px,2.6vh,25px)}#o.l button{min-height:clamp(46px,7vh,66px)}#o.l.r button{font-size:clamp(17px,2.3vh,22px)}#w .qs{font-size:clamp(19px,2.7vh,26px)}#m{font-size:clamp(15px,1.9vh,18px)}}
+@media (min-aspect-ratio:11/10){#g{grid-template-columns:minmax(0,1fr) minmax(290px,1.1fr)}#b>div{max-width:660px}#bar{margin-inline:auto!important}#o.l button{min-height:clamp(40px,8.6vh,72px)}#o.l.r button{font-size:clamp(17px,2.9vh,24px)}}
