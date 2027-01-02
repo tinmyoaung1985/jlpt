@@ -12,8 +12,9 @@ function paint(){P.forEach((p,i)=>p.classList.toggle('on',i<st.s));B.forEach((b,
 /* the run is kept after every answer, so that closing the game loses nothing */
 const keep=()=>store.set('run',st&&st.s<10?{lv:lv(),s:st.s,n:Math.max(1,st.n),k:st.k,miss:st.miss,bad:st.bad}:null);
 /* q: html (the question), full (with the answer filled in), opts, ans, my (Burmese options), kind, info [word, reading, meaning], tr (sentence in Burmese) */
-function show(q,note,cb){$('e').hidden=true;$('p').hidden=false;$('w').innerHTML=q.html;$('m').textContent=note;$('m').className='';$('o').className=q.my?'':'r';$('o').textContent='';let used=0;const right=q.opts[q.ans];
- for(const t of mix(q.opts)){const b=document.createElement('button');b.textContent=t;if(!q.my)b.lang='ja';b.onclick=()=>{if(used)return;used=1;const ok=t===right;b.className=ok?'y':'n';if(!ok)[...$('o').children].find(x=>x.textContent===right).className='y';if(q.full)$('w').innerHTML=q.full;$('m').textContent=q.tr||q.info.filter((x,i)=>x&&(i||q.kind!='imi')).join(' = ');cb(ok)};$('o').append(b)}}
+function show(q,note,cb){$('e').hidden=true;$('p').hidden=false;$('w').innerHTML=q.html;$('m').textContent=note;$('m').className='';$('o').className=q.my?'':'r';$('o').textContent='';let used=0;const right=q.opts[q.ans],ot=!q.my&&!['hyo','doon'].includes(q.kind),esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])),K=$('w');let full=q.full;
+ for(const t of mix(q.opts)){const b=document.createElement('button');b.textContent=b.v=t;if(!q.my)b.lang='ja';b.onclick=()=>{if(used)return;used=1;const ok=t===right;b.className=ok?'y':'n';if(!ok)[...$('o').children].find(x=>x.v===right).className='y';if(full)K.innerHTML=full;$('m').textContent=q.tr||q.info.filter((x,i)=>x&&(i||q.kind!='imi')).join(' = ');cb(ok)};$('o').append(b)}
+ const B=[...$('o').children];APP.dress(lv(),q,[[q.html,1],[q.full||'',1],...(ot?B.map(b=>[esc(b.v)]):[])]).then(r=>{if(B[0]&&!B[0].isConnected)return;if(!used)K.innerHTML=r[0];if(q.full){full=r[1];if(used)K.innerHTML=full}if(ot)B.forEach((b,i)=>b.innerHTML=r[i+2])})}
 const slow=q=>q.tr?1100:0;
 function ask(){const j=st.back.findIndex(b=>b.at<=st.k);const q=j>=0?st.back.splice(j,1)[0]:newQ(st.s);
  show(q,q.again?'ပြန်မေးတယ်။ မှန်ရင် သံချောင်း ပြန်ရမယ်':ASKS[q.kind]||'',ok=>{st.k++;APP.answer(q,ok);

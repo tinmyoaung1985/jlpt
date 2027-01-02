@@ -61,7 +61,6 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 #b>div{max-width:600px;margin:auto}
 #bar{display:flex;gap:4px;margin-bottom:10px!important}#bar i{flex:1;height:7px;border-radius:4px;background:#442116}#bar i.on{background:#f5b94e}
 #q{background:var(--paper);color:var(--ink);border-radius:8px;text-align:center;padding:8px 12px 10px;position:relative;min-height:112px;display:grid;align-content:center}
-#q::before,#q::after{content:"";position:absolute;top:10px;width:9px;height:9px;border-radius:50%;background:#8d6f4c}#q::before{left:10px}#q::after{right:10px}
 #w{font-weight:800;font-size:clamp(34px,10vw,46px);line-height:1.2}#m{font-size:15px;color:#6d4a35;min-height:25px}
 #o{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px!important}
 #o button,.go{min-height:58px;padding:7px 10px;border-radius:5px;color:var(--ink);font-weight:600;font-size:16px;line-height:1.5;background:repeating-linear-gradient(177deg,transparent 0 9px,#c98a4a55 9px 10.500px,transparent 10.500px 17px),var(--plank);box-shadow:0 4px 0 #a8683a;transition:transform .1s}
@@ -84,3 +83,5 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 @media (min-aspect-ratio:11/10) and (max-height:480px){#bar{margin-bottom:6px!important}#q{min-height:74px;padding-block:4px}#o{grid-template-columns:repeat(2,minmax(0,1fr))}#e h1{font-size:25px}#cd b{font-size:32px}}
 /* with a keyboard: the number of each answer */
 @media (hover:hover) and (pointer:fine){#o{counter-reset:a}#o button{counter-increment:a;position:relative;padding-inline:38px}#o button::before{content:counter(a);position:absolute;left:10px;top:50%;translate:0 -50%;width:24px;height:24px;line-height:24px;border-radius:50%;background:#2c150c22;font:700 14px/24px "Noto Sans JP",sans-serif}}
+/* readings over kanji beyond the level */
+ruby{ruby-position:over;ruby-align:center}rt{font-size:.48em;font-weight:500;line-height:1.2;color:#0b6a6f;user-select:none}#o rt{color:#5a3415}#w .qs:has(ruby){line-height:2}#w .qs.big:has(ruby){line-height:1.55}

@@ -41,7 +41,7 @@ ruby rt{font-size:.55em;font-weight:500;font-family:var(--rtf)}
 .fsa{text-align:center;font:500 15px/1.7 "Noto Sans JP","Noto Sans Myanmar",sans-serif;color:var(--ink);margin:-6px 0 10px}.fsa b{color:var(--acct);margin-inline-end:6px}.fsa em{font-style:normal;font-size:11px;font-weight:700;color:var(--mut);margin-inline-start:3px}.fsa i{font-style:normal;color:var(--mut);margin:0 4px}
 </style>
 <script>/* APPV: version. HV, HH: written by tools/build.py; the address of a data file carries its fingerprint, so it is loaded again only when it changed */
-const APPV='324',HV='324',HH={"data.json":"5b0ee122","quiz.json":"af0abb4a","furi.json":"a7e9f67d","kanji.json":"1082e39d","mock.json":"23c8790e","vocab.json":"926ff259","vocab_n2.json":"e4ed4600","vocab_n3.json":"782739ce","vocab_n4.json":"c20edcf6","vocab_n5.json":"5109bf73","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"981a5490"};
+const APPV='325',HV='325',HH={"data.json":"5b0ee122","quiz.json":"af0abb4a","furi.json":"a7e9f67d","kanji.json":"1082e39d","mock.json":"23c8790e","vocab.json":"926ff259","vocab_n2.json":"e4ed4600","vocab_n3.json":"782739ce","vocab_n4.json":"c20edcf6","vocab_n5.json":"5109bf73","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"981a5490"};
 const hu=f=>f+'?h='+(HV===APPV&&HH[f]||'v'+APPV);</script>
 <script>
 window.TPAL={
@@ -1595,6 +1595,10 @@ window.GAME={
       return {kind:x.t,id:x.id||null,key:[sk,y[0]],html:x.body,full:x.fillB||(x.fill?x.fill(a):''),opts:x.opts.slice(),ans:x.ans,my:x.my?1:0,tr:x.tr?strip(x.tr):'',
         info:!o?[a,'',strip(x.tr||x.note||'')]:o.sec==='voc'?[o.h,o.k?o.y:'',o.m]:o.sec==='kan'?[o.k,[npl(o.on),npl(o.kun)].filter(Boolean).join(' ／ '),o.m]:[strip(o.p),'',o.ms]}}
       return GAME.next(l,['v-imi'])}finally{[S.vlv,S.klv,S.lv,V]=k}},
+  /* kanji beyond the level carry their reading, as everywhere in the app (data-fl). L: [html, is it the asked word?] -> html with ruby; words and kanji whose reading is the question stay as they are */
+  async dress(l,q,L){if(['yomi','kword','khyo','kyomi','kimi'].includes(q.kind)||!window.__lift)return L.map(x=>x[0]);const o=q.id&&BY[q.id],b=document.createElement('div');b.hidden=true;
+    for(const [h,w] of L){const d=document.createElement('div');d.dataset.fl=l;if(w&&o&&o.sec==='voc'&&o.k){d.dataset.fh=o.h;d.dataset.fy=o.y||''}d.innerHTML=h;b.append(d)}
+    document.body.append(b);try{await __lift()}catch(e){}const r=[...b.children].map(d=>d.innerHTML);b.remove();return r},
   answer(q,ok){seenAdd({sk:q.key});grade(q.id,ok)},
   open(){if(!G||$('gmx'))return;try{if(P.on)P.pause();speechSynthesis.cancel()}catch(e){}const f=document.createElement('iframe');f.id='gmx';f.title='ゲーム 棟上げ';f.allow='autoplay';f.src='game/index.html';document.body.append(f);document.body.style.overflow='hidden';try{history.pushState({g:1},'')}catch(e){}f.onload=()=>{try{f.contentWindow.focus()}catch(e){}}},
   shut(){const f=$('gmx');if(!f)return false;f.remove();document.body.style.overflow='';if(!QZ)render();else header();return true},
