@@ -41,7 +41,7 @@ ruby rt{font-size:.55em;font-weight:500;font-family:var(--rtf)}
 .fsa{text-align:center;font:500 15px/1.7 "Noto Sans JP","Noto Sans Myanmar",sans-serif;color:var(--ink);margin:-6px 0 10px}.fsa b{color:var(--acct);margin-inline-end:6px}.fsa em{font-style:normal;font-size:11px;font-weight:700;color:var(--mut);margin-inline-start:3px}.fsa i{font-style:normal;color:var(--mut);margin:0 4px}
 </style>
 <script>/* APPV: version. HV, HH: written by tools/build.py; the address of a data file carries its fingerprint, so it is loaded again only when it changed */
-const APPV='308',HV='308',HH={"data.json":"5b0ee122","quiz.json":"af0abb4a","furi.json":"38f8920b","kanji.json":"38d479a6","mock.json":"259f5347","vocab.json":"4f3cb630","vocab_n2.json":"e4ed4600","vocab_n3.json":"eb61cfe3","vocab_n4.json":"c20edcf6","vocab_n5.json":"5109bf73","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"6d176340"};
+const APPV='309',HV='309',HH={"data.json":"5b0ee122","quiz.json":"af0abb4a","furi.json":"38f8920b","kanji.json":"38d479a6","mock.json":"259f5347","vocab.json":"4f3cb630","vocab_n2.json":"e4ed4600","vocab_n3.json":"eb61cfe3","vocab_n4.json":"c20edcf6","vocab_n5.json":"5109bf73","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"6d176340"};
 const hu=f=>f+'?h='+(HV===APPV&&HH[f]||'v'+APPV);</script>
 <script>
 window.TPAL={
@@ -971,12 +971,14 @@ const P={q:[],i:0,on:false,run:0,name:'',wl:null,full:true,
   start(ids,name,gn,at){if(!ids.length)return;this.q=ids;this.i=at||0;this.name=name;this.gn=gn||{};this.full=true;LP.put();this.bar(true);this.play()},
   async play(){const me=++this.run;this.on=true;this.lock(true);this.keep(true);this.draw();
     sayGen++;cutSay();
-    await new Promise(r=>setTimeout(r,150));if(!this.on||me!==this.run)return;
-    while(this.on&&me===this.run&&this.i<this.q.length){const o=BY[this.q[this.i]];this.draw();this.meta(o);
+    await new Promise(r=>setTimeout(r,150));if(!this.on||me!==this.run)return;let drawn=true;/* just drawn above: not built a second time within a moment */
+    while(this.on&&me===this.run&&this.i<this.q.length){const o=BY[this.q[this.i]];if(!drawn)this.draw();drawn=false;this.meta(o);
       if(o){const qz=this.o.quiz&&o.sec!=='kan';this.hid=qz;this.qh();let k=0;for(const [t,l,rr] of segs(o)){if(!this.on||me!==this.run)return;await speak(t,l,rr||this.o.rate);if(!this.on||me!==this.run)return;await new Promise(r=>setTimeout(r,(qz&&k===0)?3500:2000));if(qz&&k===0){this.hid=false;this.qh()}k++}this.hid=false;this.qh()}
       if(!this.on||me!==this.run)return;await new Promise(r=>setTimeout(r,this.o.gap*700));if(!this.on||me!==this.run)return;
       this.i++;if(this.i>=this.q.length)this.i=0}
     if(me===this.run&&this.i>=this.q.length){this.on=false;this.i=this.q.length-1;this.lock(false);this.keep(false);this.draw();this.show('ပြီးပါပြီ 🎉','my')}},
+  /* iPhone: a scrolling area that was just put in can stay empty on the screen until it is touched, so it is made to paint again */
+  repaint(){for(const ms of [80,450])setTimeout(()=>{const f=document.querySelector('#pbr.full .fbody');if(!f)return;f.style.transform='translateZ(0)';void f.offsetHeight;requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.transform=''}))},ms)},
   qh(){const f=document.querySelector('#pbr .fbody');if(f)f.classList.toggle('qh',!!this.hid)},
   mark(k){const id=this.q[this.i];if(!id)return;if(k==='star'){if(M.star[id])delete M.star[id];else M.star[id]=1;save()}else if(k==='no'){grade(id,false);M.star[id]=1;save()}else{grade(id,true);M.learned[id]=1;save()}
     try{header()}catch(e){}if(k!=='star'){this.toast(k==='no'?'✗ မသိသေး — ★ မှတ်ပြီး ယနေ့ ပြန်ပြပါမယ်':'✓ သိပြီ — နောက်ရက်မှ ပြန်ပြပါမယ်');this.hid=false;if(this.on)this.go(1);else{this.go(1)}}else this.draw()},
@@ -1005,7 +1007,7 @@ const P={q:[],i:0,on:false,run:0,name:'',wl:null,full:true,
       ${isG?(()=>{const d=document.createElement('div');d.innerHTML=o.e||'';return [...d.querySelectorAll('.ex .my')].length?`<div class="fx">${[...d.querySelectorAll('.ex')].map(ex=>{const jp=ex.querySelector('.jp'),my=ex.querySelector('.my');if(jp)jp.querySelectorAll('.lab').forEach(x=>x.remove());return `<div class="fseg j" data-t="${esc(jp?waM(clean(jp.innerHTML)):'')}">${jp?jp.innerHTML:''}</div>${my?`<div class="fseg m">${my.innerHTML}</div>`:''}`}).join('')}</div>`:''})():''}
       </div><div id="pcur" class="pcur"></div>
       <div class="pbtn"><button data-pc="set" aria-label="ဆက်တင်">⚙</button><button data-pc="prev" aria-label="ယခင်">⏮</button><button data-pc="pp" class="big" aria-label="${this.on?'ခဏရပ်':'ဖွင့်'}">${this.on?'⏸':'▶'}</button><button data-pc="next" aria-label="နောက်">⏭</button><button data-pc="x" aria-label="ပိတ်">✕</button></div></div>
-      <div class="pbar"><i style="width:${(this.i+1)/this.q.length*100}%"></i></div>`;try{window.__furiP&&__furiP()}catch(e){}return}
+      <div class="pbar"><i style="width:${(this.i+1)/this.q.length*100}%"></i></div>`;try{window.__furiP&&__furiP()}catch(e){}this.repaint();return}
     b.innerHTML=`<div class="pin"><div class="ptop"><span>🎧 ${esc(gnLv(o,(this.gn&&this.gn[this.q[this.i]])||this.name))}</span><span>${this.i+1} / ${this.q.length} <button data-pc="max" class="pback">🎧 ပြန်သွား</button></span></div>
     <div class="pw" data-pc="max"><b class="${o&&o.sec!=='gram'?'jpf':''}">${esc(hd)}</b><small>${esc(o?clean(o.m).slice(0,60):'')}</small></div><div id="pcur" class="pcur" data-pc="max"></div>
     <div class="pbtn"><button data-pc="set" aria-label="ဆက်တင်">⚙</button><button data-pc="prev" aria-label="ယခင်">⏮</button><button data-pc="pp" class="big" aria-label="${this.on?'ခဏရပ်':'ဖွင့်'}">${this.on?'⏸':'▶'}</button><button data-pc="next" aria-label="နောက်">⏭</button><button data-pc="x" aria-label="ပိတ်">✕</button></div></div>
