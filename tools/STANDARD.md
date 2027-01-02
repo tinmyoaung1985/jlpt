@@ -38,6 +38,8 @@ Take over the format, length, difficulty and way of thinking. Never copy or ligh
 - 問題12 argument, about 900-1000 characters, 4 questions; the last asks for the main claim.
 - 問題13 table or notice with about 8 lines and notes under it, 2 questions: a named person with a situation; one asks to count or combine, one to calculate or compare. The line that looks best at a glance fails on a condition in the notes.
 
+Wording of reading questions at N3, N2 and N1: plain style, as in the official N3 sample (2018): 「…とあるが、なぜか／何か／どういうことか」「…はどれか」, never 「…とありますが、…ですか」, also when the passage itself is in です・ます.
+
 Reading texts at N1: a concrete scene or common view first, then a turn, then the writer's view, often implied. Questions point at an underlined phrase: ①「…」とあるが、なぜか / どのようなことか / 何を指しているか. In the data, wrap the phrase in {braces} with its number, `{①考えが変わった}`; the app underlines it. The right option says it in other words. Notes under a text: as many as the passage needs (no fixed limit), only words above the level that stand in kanji.
 
 ## N2, N3, N4, N5
