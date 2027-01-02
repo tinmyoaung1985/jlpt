@@ -11,7 +11,7 @@ Run by exam_words.py. Prints words that still need a note, and notes that use a 
 import json,re,sys,os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import exam_words as W
-MAX=4
+MAX=6
 import wakachi
 def run():
     KJ=re.compile('[一-鿿]'); KL={k[0]:W.LV.index(k[1]) for k in json.load(open(W.R+'kanji.json',encoding='utf8'))['k']}
@@ -35,7 +35,7 @@ def run():
                 a=t.find(s)
                 if a>=0 and not(len(s)==1 and KJ.search(t[max(0,a-1):a]+t[a+1:a+2])):
                     seen.add(h); J.append([i,a+len(s),h,rd.get(h,'') or (W.G.get(h) or [''])[0],e]); break
-        # about four notes at most, as in the real exam (owner's rule, 30 Dec 2026): the passage itself before the
+        # six notes at most (owner's rule, 2 Jan 2027; before: four): the passage itself before the
         # questions, then words with a kanji beyond the level, then the words furthest above the level
         if len(J)>MAX:
             q0=1+sum(sum(map(len,p)) if isinstance(p,list) else 1 for p in x['p'])

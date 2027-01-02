@@ -8,7 +8,7 @@ Show a reading only where it is really needed, because one reading can make a qu
 
 # Notes under a passage (the owner's wish of 2 January 2027)
 
-A word far above the level of its passage gets a note: a short explanation in easy Japanese in tools/exam_notes.json, which exam_words.py puts under the passage. This belongs to every job that adds or changes passages, the weekly reading job too, also where the job says to change only certain files. "Far above" = not understandable from its kanji or the sentence, or not in the N1 list and needed to follow the text. Words only slightly above the level get null. So do words whose meaning can be guessed from their kanji or the sentence (当社, 国際交流): the owner leaves these without a note on purpose, because guessing is part of the exercise. Explain every word the script names as "needs a note" or set it to null, so that none is left open. At most four notes per passage.
+A word far above the level of its passage gets a note: a short explanation in easy Japanese in tools/exam_notes.json, which exam_words.py puts under the passage. This belongs to every job that adds or changes passages, the weekly reading job too, also where the job says to change only certain files. "Far above" = not understandable from its kanji or the sentence, or not in the N1 list and needed to follow the text. Words only slightly above the level get null. So do words whose meaning can be guessed from their kanji or the sentence (当社, 国際交流): the owner leaves these without a note on purpose, because guessing is part of the exercise. Explain every word the script names as "needs a note" or set it to null, so that none is left open. Up to five or six notes per passage, never more than six (MAX in tools/exam_notes.py); fewer when fewer words need one.
 
 # Question standard
 
@@ -38,7 +38,7 @@ Take over the format, length, difficulty and way of thinking. Never copy or ligh
 - 問題12 argument, about 900-1000 characters, 4 questions; the last asks for the main claim.
 - 問題13 table or notice with about 8 lines and notes under it, 2 questions: a named person with a situation; one asks to count or combine, one to calculate or compare. The line that looks best at a glance fails on a condition in the notes.
 
-Reading texts at N1: a concrete scene or common view first, then a turn, then the writer's view, often implied. Questions point at an underlined phrase: ①「…」とあるが、なぜか / どのようなことか / 何を指しているか. In the data, wrap the phrase in {braces} with its number, `{①考えが変わった}`; the app underlines it. The right option says it in other words. Notes under a text: usually none to two, never more than four, only words above the level that stand in kanji.
+Reading texts at N1: a concrete scene or common view first, then a turn, then the writer's view, often implied. Questions point at an underlined phrase: ①「…」とあるが、なぜか / どのようなことか / 何を指しているか. In the data, wrap the phrase in {braces} with its number, `{①考えが変わった}`; the app underlines it. The right option says it in other words. Notes under a text: as many as needed, never more than six, only words above the level that stand in kanji.
 
 ## N2, N3, N4, N5
 Full model sets of every level are in `mock.json` (N2M1, N3M1, N4M1, N5M1, written 31 December 2026): number and order of the 問題 as in the real paper. `k` 1 = reading, 2 = writing (no furigana on the options).
