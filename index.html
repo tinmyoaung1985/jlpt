@@ -41,7 +41,7 @@ ruby rt{font-size:.55em;font-weight:500;font-family:var(--rtf)}
 .fsa{text-align:center;font:500 15px/1.7 "Noto Sans JP","Noto Sans Myanmar",sans-serif;color:var(--ink);margin:-6px 0 10px}.fsa b{color:var(--acct);margin-inline-end:6px}.fsa em{font-style:normal;font-size:11px;font-weight:700;color:var(--mut);margin-inline-start:3px}.fsa i{font-style:normal;color:var(--mut);margin:0 4px}
 </style>
 <script>/* APPV: version. HV, HH: written by tools/build.py; the address of a data file carries its fingerprint, so it is loaded again only when it changed */
-const APPV='336',HV='336',HH={"data.json":"dff46843","quiz.json":"5f283a28","furi.json":"a7e9f67d","kanji.json":"1082e39d","mock.json":"23c8790e","vocab.json":"80b833a6","vocab_n2.json":"e4ed4600","vocab_n3.json":"782739ce","vocab_n4.json":"a443e0b8","vocab_n5.json":"732626f5","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"981a5490"};
+const APPV='337',HV='337',HH={"data.json":"dff46843","quiz.json":"5f283a28","furi.json":"a7e9f67d","kanji.json":"1082e39d","mock.json":"23c8790e","vocab.json":"80b833a6","vocab_n2.json":"e4ed4600","vocab_n3.json":"782739ce","vocab_n4.json":"a443e0b8","vocab_n5.json":"732626f5","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"981a5490"};
 const hu=f=>f+'?h='+(HV===APPV&&HH[f]||'v'+APPV);</script>
 <script>
 window.TPAL={
@@ -1313,7 +1313,7 @@ function kanHome(p,du,nw,wr,btn){const n=t=>kids(t).length,qN=(c,n)=>{const u=qL
     ${n('khyo')?btn('k-khyo','問題2 漢字表記','□ ထဲ ကန်ဂျီ ရွေး · '+qN('k-khyo',10)):''}
     ${(c=>c<4?'':btn('k-nan','難しい読み方','ဖတ်ရခက်တဲ့ စကားလုံး ဖတ်သံ · '+qN('k-nan',10),'wide'))(VD[S.klv].nan.filter(okY).length)}</div>
   ${wr.length?`<h3 class="qh3">မကြာခဏ မှားတာတွေ</h3><div class="grp open rl"><div class="items">${wr.map(o=>row(o,0,`<span class="mk n">✗${M.wrong[o.id]}</span>`)).join('')}</div></div>`:''}
-  <button class="gmc" data-game="1"><b>ゲーム</b><span>ခန်ဂျီ အဓိပ္ပါယ်နဲ့ ဖတ်သံ မေးခွန်းတွေ ဂိမ်းထဲမှာ ရှိပါတယ်</span></button>
+  <button class="gmc" data-game="1"><b>ゲーム</b></button>
   <p class="note">漢字表記 — ဖတ်သံတူ ကန်ဂျီ (ဥပမာ 確認・確任) တွေကို မှားအဖြေအဖြစ် ထည့်ထားလို့ တကယ့် JLPT ပုံစံနဲ့ တူပါတယ်။ ကန်ဂျီတစ်လုံးကို ဖွင့်ရင် ဖတ်သံတူ ကန်ဂျီတွေကိုပါ တွဲပြပါတယ်။</p></div>`}
 /* what is to be repeated today stands on top of the quiz side, and only there */
 const dueCard=(c,n)=>n?`<div class="dub"><b>ယနေ့ ပြန်လေ့ကျင့်ရန် ${mmD(n)} ခု</b><small>အရင် ဖြေခဲ့ဖူးပြီး မမေ့အောင် ဒီနေ့ ပြန်ကြည့်သင့်တာတွေပါ။${n>20?' (တစ်ခါ ၂၀)':''}</small><button data-dq="${c}">လေ့ကျင့်မယ် ›</button></div>`:'';
@@ -1332,7 +1332,7 @@ function quizHome(){
     ['v-bun',L('bun'),'စာကြောင်းထဲ ကွက်လပ်',lvv==='N5'||bn<10?bn+c('bunx'):bn],
     ['v-iikae',L('iikae'),'အဓိပ္ပါယ်တူ ရွေး',a('iikae')+c('iikae')],
     ['v-yoho',L('yoho'),'မှန်တဲ့ သုံးပုံ ရွေး',a('yoho'),6]]/* 意味, 混同語 and 同音異義語 are asked in the game (game/questions.js) */.filter(x=>x[3]);
-    body=`<div class="qgrid">${W.map((x,i)=>btn(x[0],x[1],x[2]+' · '+qN(x[0],x[4]||10),(x[5]||'')+(W.length%2&&i===W.length-1?' wide':''))).join('')}</div><button class="gmc" data-game="1"><b>ゲーム</b><span>အဓိပ္ပါယ်ရွေးတဲ့ မေးခွန်းတွေ ဂိမ်းထဲမှာ ရှိပါတယ်</span></button>`}
+    body=`<div class="qgrid">${W.map((x,i)=>btn(x[0],x[1],x[2]+' · '+qN(x[0],x[4]||10),(x[5]||'')+(W.length%2&&i===W.length-1?' wide':''))).join('')}</div><button class="gmc" data-game="1"><b>ゲーム</b></button>`}
   else body=`<div class="qgrid">
     ${btn('g-fill',TL('fill',S.lv),S.lv+' · ကွက်လပ်ဖြည့် · '+qN('g-fill',10))}
     ${btn('g-star',TL('star',S.lv)+' ★',S.lv+' · စာကြောင်းစီ · '+qN('g-star',5))}</div>
@@ -1967,7 +1967,7 @@ header.mini .ptxt{display:flex}header.mini .hbot{margin-top:4px}
 .gt2{flex:1;min-width:0}.gt2 b{display:block;font-size:min(16px,calc(4.6vw / var(--fz,1)));line-height:1.6}.gt2 small{display:block;font-size:min(12.5px,calc(3.6vw / var(--fz,1)));line-height:1.6;color:var(--mut)}
 .gh em{font-size:min(13px,calc(3.5vw / var(--fz,1)))}.gh em u{text-decoration:none;color:var(--ok);font-weight:700}
 #gmx{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:63;background:#0c6a43}#nav b.gmb{white-space:nowrap;font-size:clamp(12px,3.6vw,14px);line-height:20px;letter-spacing:-.06em;font-weight:800;padding-inline:4px}
-.gmc{display:flex;align-items:center;gap:12px;width:100%;text-align:start;border:0;border-radius:18px;background:#0c6a43;color:#fff;padding:12px 16px;margin-top:10px;min-height:56px}.gmc b{font:700 16px "Noto Sans JP",sans-serif;color:#ffd23d;flex:none}.gmc span{font-size:13.5px;line-height:1.6}
+.gmc{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;text-align:start;border:0;border-radius:18px;background:#0c6a43;color:#fff;padding:12px 16px;margin-top:10px;min-height:56px}.gmc b{font:700 16px "Noto Sans JP",sans-serif;color:#ffd23d;flex:none}.gmc span{font-size:13.5px;line-height:1.6}
 .ptxt .pl{font-style:normal}.ptxt:has(.duc) .pl{display:none}#hmb{border:0}#hmb b{display:grid}@media(max-width:379px){.hbot{gap:4px!important}html .hbot :is(#thb,#hdc,#gsb,#fub,#fzb,#hmb){flex-basis:34px!important;width:34px;min-width:34px!important;height:34px;min-height:34px!important}.ptxt .pl{display:none}}
 </style>
 <div id="thp" role="dialog" aria-modal="true" aria-label="Theme"><div class="thw" id="thw"></div></div>
