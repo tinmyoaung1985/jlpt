@@ -1,0 +1,19 @@
+/* HOUSE: the ten parts in building order: [Japanese name, Burmese name, drawing] and the evening lights */
+/* house parts, in building order */
+const PX=[92,146,200,249,299];
+const post=x=>r(x,240,10,92,'url(#wd)')+r(x+7,240,3,92,'#7d4420');
+const shoji=x=>r(x,262,45,69,'#fff8e8')+`<path d="M${x} 262h45v69h-45ZM${x+15} 262v50M${x+30} 262v50M${x} 279h45M${x} 295h45M${x} 312h45" stroke="#8a5029" stroke-width="2.500" fill="none"/>`+r(x+1,313,43,17,'#d9a063');
+const win=x=>`<circle cx="${x}" cy="283" r="15" fill="#4a3a36"/><circle cx="${x}" cy="283" r="15" fill="none" stroke="#8a5029" stroke-width="4"/><path d="M${x-5} 269v28M${x+5} 269v28" stroke="#8a5029" stroke-width="2"/>`;
+const PARTS=[
+['基礎','အုတ်မြစ်',r(80,343,240,12,'#8d8a86')+rep(12,i=>`<rect x="${81+i*20}" y="342" width="18.500" height="11" rx="4" fill="${i%2?'#b9b4ac':'#cbc6bc'}"/>`)],
+['土台','အောက်ခံထုပ်',r(82,331,236,11,'url(#bm)')+r(82,331,236,2.5,'#e6ab6c')],
+['柱','တိုင်',PX.map(post).join('')],
+['梁','ထုပ်တန်း',r(72,229,256,13,'url(#bm)')+r(72,229,256,3,'#e6ab6c')+r(92,254,217,6,'#b06f38')+[...PX].map(x=>r(x-3,241,16,5,'#8d5026')).join('')],
+['小屋組','အမိုးဘောင်',r(124,154,152,8,'url(#bm)')+rep(9,i=>{const a=134+i*16.5,z=52+i*37;return`<path d="M${a} 160Q${a+(z-a)*.35} 205 ${z} 231" stroke="${i%2?'#b5733a':'#cf8b4c'}" stroke-width="6" fill="none"/>`})+`<path d="M106 196H294M78 215H322" stroke="#8d5026" stroke-width="5"/>`],
+['屋根','အမိုး',`<path d="M39 236Q200 224 361 236L352 245Q200 232 48 245Z" fill="#7d4420"/><use href="#rp" fill="url(#rf)"/><g clip-path="url(#rc)" fill="none">${rep(6,i=>`<path d="M20 ${171+i*12+i*i*.3}Q200 ${165+i*11.5} 380 ${171+i*12+i*i*.3}" stroke="#263843" stroke-width="1.600" opacity=".55"/>`)}${rep(25,i=>{const a=131+i*5.75,z=44+i*13;return`<path d="M${a} 156Q${a+(z-a)*.3} 206 ${z} 238" stroke="#9db1bd" stroke-width="2" opacity=".5"/>`})}<path d="M200 150H290Q320 214 380 230V240L200 234Z" fill="#1e2f3b" opacity=".18"/></g>${rep(25,i=>`<circle cx="${44+i*13}" cy="${237-Math.sin((i/24)*3.14)*6}" r="4" fill="#7e94a1" stroke="#2b3d49" stroke-width="1.200"/>`)}<path d="M120 147H280Q286 152 281 160H119Q114 152 120 147Z" fill="#40535f"/><path d="M122 149H278" stroke="#a9bbc5" stroke-width="2.500"/><path d="M108 143q12 0 14 8v12h-10q3-12-4-20ZM292 143q-12 0-14 8v12h10q-3-12 4-20Z" fill="#2f414d"/>`],
+['壁','နံရံ',[102,259].map(x=>r(x,260,44,72,'url(#pl)').replace('width="44"',`width="${x==102?44:40}"`)+r(x,308,x==102?44:40,24,'#70432b')+rep(5,i=>r(x+i*8.6,308,1.5,24,'#4b2a1b'))).join('')+r(102,242,197,12,'url(#pl)')+r(102,242,197,6,'#6d4a35','opacity=".3"')],
+['建具','တံခါး၊ ပြတင်း',shoji(156)+`<g transform="translate(0 0)">${shoji(206).replace(/206/g,'207')}</g>`+win(124)+win(279)],
+['縁側','ဝရန်တာ',r(70,335,260,4,'#eab777')+r(70,339,260,6,'#a7642f')+[78,140,256,316].map(x=>r(x,345,7,10,'#7d4420')).join('')+`<rect x="176" y="349" width="50" height="10" rx="5" fill="#a9a59d"/><rect x="178" y="349" width="46" height="4" rx="2" fill="#d0cbc1"/>`],
+['灯り','မီးအိမ်',`<path d="M110 243v9M290 243v9" stroke="#2c150c" stroke-width="1.500"/>`+[110,290].map(x=>`<ellipse cx="${x}" cy="262" rx="8" ry="11" fill="#d8402f"/>${r(x-5,250,10,3,'#2c150c')}${r(x-5,271,10,3,'#2c150c')}<path d="M${x-7} 258h14M${x-8} 262h16M${x-7} 266h14" stroke="#9c261c" stroke-width="1"/>`).join('')]];
+
+$('L').innerHTML=`<circle cx="110" cy="262" r="46" fill="url(#gl)"/><circle cx="290" cy="262" r="46" fill="url(#gl)"/><ellipse cx="203" cy="300" rx="90" ry="62" fill="url(#gl)"/>`+[156,207].map(x=>r(x+1,263,43,49,'#ffd57d')+`<path d="M${x+15} 263v49M${x+30} 263v49M${x} 279h45M${x} 295h45M${x} 312h45" stroke="#a65e2b" stroke-width="2.500"/>`).join('')+[124,279].map(x=>`<circle cx="${x}" cy="283" r="13" fill="#ffd57d"/><path d="M${x-5} 270v26M${x+5} 270v26" stroke="#a65e2b" stroke-width="2"/>`).join('')+[110,290].map(x=>`<ellipse cx="${x}" cy="262" rx="8" ry="10" fill="#ff8a4a"/>`).join('');

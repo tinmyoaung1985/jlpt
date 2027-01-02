@@ -2,6 +2,11 @@
 
 After any change to a .json file, and after raising the version in its three places, run `python3 tools/build.py` as the last step and commit what it changes: the files in `exam/` and the line with HV and HH in index.html. This belongs to raising the version, so it is part of every job, also where the job says to change only certain files. exam.json stays the file to edit; the files in `exam/` are made from it and are never edited by hand. Thanks to this step people load about 0.1 MB after a new version, without it about 2.5 MB. After the push `python3 tools/build.py --check` must say "build up to date".
 
+# The game (folder game/, since v323)
+
+The button ゲーム opens game/index.html over the app. It has no words of its own: it asks window.GAME in index.html, which makes the questions from vocab, kanji and grammar with the quiz's own code, and every answer goes into the same records. So a corrected meaning is corrected in the game too. 意味, 混同語, 同音異義語, 漢字の意味 and 漢字の読み方 were moved there from the quiz page (the owner's wish of 2 January 2027): do not put their buttons back.
+One thing a file: story.js sentences, people.js characters, house.js house, colors.js colours, life.js his life, scene.js landscape, sound.js and voices/ sounds, music.js tunes, questions.js which kind at which step, game.js rules, style.css look. Change only the file concerned; tools/build.py writes the fingerprints.
+
 # Furigana in passages and questions (the owner's wish of 31 December 2026)
 
 Show a reading only where it is really needed, because one reading can make a question easy. tools/exam_furi.py does this by itself: only words with a kanji beyond the level, once per item. Never add readings by hand, in brackets either, and never for a word that a question asks about.
