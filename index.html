@@ -41,7 +41,7 @@ ruby rt{font-size:.55em;font-weight:500;font-family:var(--rtf)}
 .fsa{text-align:center;font:500 15px/1.7 "Noto Sans JP","Noto Sans Myanmar",sans-serif;color:var(--ink);margin:-6px 0 10px}.fsa b{color:var(--acct);margin-inline-end:6px}.fsa em{font-style:normal;font-size:11px;font-weight:700;color:var(--mut);margin-inline-start:3px}.fsa i{font-style:normal;color:var(--mut);margin:0 4px}
 </style>
 <script>/* APPV: version. HV, HH: written by tools/build.py; the address of a data file carries its fingerprint, so it is loaded again only when it changed */
-const APPV='337',HV='337',HH={"data.json":"dff46843","quiz.json":"5f283a28","furi.json":"a7e9f67d","kanji.json":"1082e39d","mock.json":"23c8790e","vocab.json":"80b833a6","vocab_n2.json":"e4ed4600","vocab_n3.json":"782739ce","vocab_n4.json":"a443e0b8","vocab_n5.json":"732626f5","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"981a5490"};
+const APPV='338',HV='338',HH={"data.json":"dff46843","quiz.json":"5f283a28","furi.json":"a7e9f67d","kanji.json":"1082e39d","mock.json":"23c8790e","vocab.json":"80b833a6","vocab_n2.json":"e4ed4600","vocab_n3.json":"782739ce","vocab_n4.json":"a443e0b8","vocab_n5.json":"732626f5","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"981a5490"};
 const hu=f=>f+'?h='+(HV===APPV&&HH[f]||'v'+APPV);</script>
 <script>
 window.TPAL={
@@ -1271,6 +1271,12 @@ const qLeft=code=>{const A=qAll(code);if(!A)return null;const s=new Set(SEEN[see
 function qRound(code){const n=code==='g-star'?5:code==='v-yoho'?6:10,k=seenKey(code),A=qAll(code);if(!A)return null;let s=new Set(SEEN[k]||[]),L=A.filter(x=>!s.has(x[0]));if(!L.length){delete SEEN[k];seenSave();L=A}
   const h=shuf(L.filter(x=>x[2])),o=shuf(L.filter(x=>!x[2])),m=h.length&&o.length?Math.max(6,n-o.length):n,ps=new Set(),one=o.filter(x=>!x[3]||!ps.has(x[3])&&ps.add(x[3])),P=[...h.slice(0,m),...one,...o.filter(x=>!one.includes(x)),...h.slice(m)].slice(0,n);
   return shuf(P).map(x=>{const q=x[1]();q.sk=[k,x[0]];return q})}
+/* 間違い直し: words and kanji of this level answered wrong (in the quiz or the game) and not yet right twice running. Asked only in the ways of the real exam, never by their Burmese meaning */
+const fixQ=o=>{const A=V.auth,au=(k,f)=>(A[k]||[]).filter(x=>V.head[x.w]===o.id).map(x=>()=>f(x));
+  if(o.sec==='kan')return [KCAND.kword(o)&&(()=>B.kword(o.id)),KCAND.khyo(o)&&(()=>B.khyo(o.id))].filter(Boolean);
+  return [okY(o)&&(()=>B.yomi(o.id)),!o.nan&&CAND1(o)&&(()=>B.bunx(o.id)),!o.nan&&iiMates(o).length&&(()=>B.iikae(o.id)),...au('yomi',B.yomx),...au('hyouki',B.hyo),...au('bunmyaku',B.bun),...au('iikae',B.iix),...au('yoho',B.yoho)].filter(Boolean)};
+const fixIds=()=>pool(S.sec).filter(o=>M.wrong[o.id]&&((M.srs[o.id]||{}).b||0)<2&&o.bl!=='name'&&fixQ(o).length);
+const fixBtn=c=>{const n=fixIds().length;return n?`<button class="qbtn wide" data-q="${c}" style="width:100%;margin-top:10px"><b>間違い直し</b><span>မှားခဲ့တာ ပြန်ဖြေ · ${mmD(n)} ခု${n>10?'ထဲက ၁၀':''}</span></button>`:''};
 const seenAdd=x=>{if(!x.sk)return;const [k,q]=x.sk,L=SEEN[k]=SEEN[k]||[];if(!L.includes(q)){L.push(q);seenSave()}};
 function startQuiz(code){
   const A=V.auth;let list=[],title='',mock=false,qlv=S.sec==='voc'?S.vlv:S.lv;const ap=(k,n,f)=>authPick(A[k]||[],n).map(f);
@@ -1279,6 +1285,7 @@ function startQuiz(code){
     case 'k-kword':case 'k-khyo':case 'k-kyomi':case 'k-kimi':qlv=S.klv;list=qRound(code);break;
     case 'k-nan':qlv=S.klv;list=qRound(code);title='ဖတ်ရခက်တဲ့ ကန်ဂျီ · '+S.klv;break;
     case 'k-due':{qlv=S.klv;list=[...VD[S.klv].nan,...KD[S.klv]].filter(o=>o.bl!=='name'&&isDue(o.id)).slice(0,20).map(o=>o.nan?(okY(o)?B.yomi(o.id):B.imi(o.id)):KCAND.kword(o)&&Math.random()<.5?B.kword(o.id):B.kimi(o.id));break}
+    case 'v-fix':case 'k-fix':{if(code==='k-fix')qlv=S.klv;list=shuf(fixIds()).sort((a,b)=>((M.srs[a.id]||{}).b||0)-((M.srs[b.id]||{}).b||0)).slice(0,10).map(o=>{for(const f of shuf(fixQ(o))){try{const q=f();if(q&&new Set(q.opts).size>3)return q}catch(e){}}return null}).filter(Boolean);title='間違い直し · '+qlv;break}
     case 'k-mock':{mock=true;qlv=S.klv;title=S.klv+' 漢字テスト';list=[...pickIds(kids('kword'),8).map(B.kword),...pickIds(kids('khyo'),6).map(B.khyo),...pickIds(kids('kyomi'),3).map(B.kyomi),...pickIds(kids('kimi'),3).map(B.kimi)];break}
     case 'v-yomi':case 'v-iikae':case 'v-hyo':case 'v-gok':case 'v-imi':case 'v-kon':case 'v-doon':case 'v-bun':case 'v-yoho':case 'g-fill':case 'g-star':list=qRound(code);break;
     case 'v-due':{const d=VL().filter(o=>!o.low&&!o.nan&&isDue(o.id)).slice(0,20);list=d.map(o=>okY(o)&&Math.random()<.5?B.yomi(o.id):imiQ(o.id)).filter(Boolean);break}
@@ -1312,8 +1319,8 @@ function kanHome(p,du,nw,wr,btn){const n=t=>kids(t).length,qN=(c,n)=>{const u=qL
     ${n('kword')?btn('k-kword','問題1 熟語の読み','ကန်ဂျီစကားလုံး ဖတ်သံ · '+qN('k-kword',10)):''}
     ${n('khyo')?btn('k-khyo','問題2 漢字表記','□ ထဲ ကန်ဂျီ ရွေး · '+qN('k-khyo',10)):''}
     ${(c=>c<4?'':btn('k-nan','難しい読み方','ဖတ်ရခက်တဲ့ စကားလုံး ဖတ်သံ · '+qN('k-nan',10),'wide'))(VD[S.klv].nan.filter(okY).length)}</div>
+  ${fixBtn('k-fix')}
   ${wr.length?`<h3 class="qh3">မကြာခဏ မှားတာတွေ</h3><div class="grp open rl"><div class="items">${wr.map(o=>row(o,0,`<span class="mk n">✗${M.wrong[o.id]}</span>`)).join('')}</div></div>`:''}
-  <button class="gmc" data-game="1"><b>ゲーム</b></button>
   <p class="note">漢字表記 — ဖတ်သံတူ ကန်ဂျီ (ဥပမာ 確認・確任) တွေကို မှားအဖြေအဖြစ် ထည့်ထားလို့ တကယ့် JLPT ပုံစံနဲ့ တူပါတယ်။ ကန်ဂျီတစ်လုံးကို ဖွင့်ရင် ဖတ်သံတူ ကန်ဂျီတွေကိုပါ တွဲပြပါတယ်။</p></div>`}
 /* what is to be repeated today stands on top of the quiz side, and only there */
 const dueCard=(c,n)=>n?`<div class="dub"><b>ယနေ့ ပြန်လေ့ကျင့်ရန် ${mmD(n)} ခု</b><small>အရင် ဖြေခဲ့ဖူးပြီး မမေ့အောင် ဒီနေ့ ပြန်ကြည့်သင့်တာတွေပါ။${n>20?' (တစ်ခါ ၂၀)':''}</small><button data-dq="${c}">လေ့ကျင့်မယ် ›</button></div>`:'';
@@ -1332,7 +1339,7 @@ function quizHome(){
     ['v-bun',L('bun'),'စာကြောင်းထဲ ကွက်လပ်',lvv==='N5'||bn<10?bn+c('bunx'):bn],
     ['v-iikae',L('iikae'),'အဓိပ္ပါယ်တူ ရွေး',a('iikae')+c('iikae')],
     ['v-yoho',L('yoho'),'မှန်တဲ့ သုံးပုံ ရွေး',a('yoho'),6]]/* 意味, 混同語 and 同音異義語 are asked in the game (game/questions.js) */.filter(x=>x[3]);
-    body=`<div class="qgrid">${W.map((x,i)=>btn(x[0],x[1],x[2]+' · '+qN(x[0],x[4]||10),(x[5]||'')+(W.length%2&&i===W.length-1?' wide':''))).join('')}</div><button class="gmc" data-game="1"><b>ゲーム</b></button>`}
+    body=`<div class="qgrid">${W.map((x,i)=>btn(x[0],x[1],x[2]+' · '+qN(x[0],x[4]||10),(x[5]||'')+(W.length%2&&i===W.length-1?' wide':''))).join('')}</div>${fixBtn('v-fix')}`}
   else body=`<div class="qgrid">
     ${btn('g-fill',TL('fill',S.lv),S.lv+' · ကွက်လပ်ဖြည့် · '+qN('g-fill',10))}
     ${btn('g-star',TL('star',S.lv)+' ★',S.lv+' · စာကြောင်းစီ · '+qN('g-star',5))}</div>
@@ -1390,8 +1397,8 @@ function results(){
   <div class="grp open rl"><div class="items">${ids.map(id=>{const xs=L.filter(x=>x.id===id),good=xs.every(x=>x.pick===x.ans);return row(BY[id],BY[id].sec==='gram',`<span class="mk ${good?'y':'n'}">${good?'✓':'✗'}</span>`)}).join('')}</div></div>
   ${qEnd()}</div>`}
 /* the end of a round: how many are left; when none are, it says so */
-function qEnd(){const c=QZ.code,u=qLeft(c),due=/-due$/.test(c)?(c==='all-due'?Object.keys(M.srs).filter(id=>BY[id]&&M.srs[id].d<=today()).length:pool(S.sec).filter(o=>isDue(o.id)&&(c!=='v-due'||!o.nan)).length):-1,fin=u?!u[1]:due===0;
-  return `<p class="qlf">${fin?'<b>✓ ပြီးပါပြီ</b>'+(u?` မေးခွန်း ${mmD(u[0])} ပုဒ်လုံး ဖြေပြီးပါပြီ`:' ဒီနေ့ ပြန်လေ့ကျင့်စရာ မရှိတော့ပါ'):u?`${mmD(u[0])} ပုဒ်ထဲက ${mmD(u[1])} ပုဒ် ကျန်ပါသေးတယ်`:due>0?`${mmD(due)} ခု ကျန်ပါသေးတယ်`:''}</p>
+function qEnd(){const c=QZ.code,u=qLeft(c),fx=/-fix$/.test(c),due=fx?fixIds().length:/-due$/.test(c)?(c==='all-due'?Object.keys(M.srs).filter(id=>BY[id]&&M.srs[id].d<=today()).length:pool(S.sec).filter(o=>isDue(o.id)&&(c!=='v-due'||!o.nan)).length):-1,fin=u?!u[1]:due===0;
+  return `<p class="qlf">${fin?'<b>✓ ပြီးပါပြီ</b>'+(u?` မေးခွန်း ${mmD(u[0])} ပုဒ်လုံး ဖြေပြီးပါပြီ`:fx?' ပြန်ဖြေစရာ အမှား မရှိတော့ပါ':' ဒီနေ့ ပြန်လေ့ကျင့်စရာ မရှိတော့ပါ'):u?`${mmD(u[0])} ပုဒ်ထဲက ${mmD(u[1])} ပုဒ် ကျန်ပါသေးတယ်`:due>0?`${mmD(due)} ခု ကျန်ပါသေးတယ်`:''}</p>
   <div class="qfe">${fin&&!u?'':`<button class="exbt" data-q="${c}">${fin?'အစက ပြန်ဖြေမယ်':u||due>0?'ဆက်ဖြေမယ်':'ထပ်လုပ်မယ်'}</button>`}<button class="alt" id="qhome">${QZ.all?'မှတ်တမ်း':'Quiz မူလ'}</button></div>`}
 
 function renderQuiz(){
@@ -1967,7 +1974,7 @@ header.mini .ptxt{display:flex}header.mini .hbot{margin-top:4px}
 .gt2{flex:1;min-width:0}.gt2 b{display:block;font-size:min(16px,calc(4.6vw / var(--fz,1)));line-height:1.6}.gt2 small{display:block;font-size:min(12.5px,calc(3.6vw / var(--fz,1)));line-height:1.6;color:var(--mut)}
 .gh em{font-size:min(13px,calc(3.5vw / var(--fz,1)))}.gh em u{text-decoration:none;color:var(--ok);font-weight:700}
 #gmx{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:63;background:#0c6a43}#nav b.gmb{white-space:nowrap;font-size:clamp(12px,3.6vw,14px);line-height:20px;letter-spacing:-.06em;font-weight:800;padding-inline:4px}
-.gmc{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;text-align:start;border:0;border-radius:18px;background:#0c6a43;color:#fff;padding:12px 16px;margin-top:10px;min-height:56px}.gmc b{font:700 16px "Noto Sans JP",sans-serif;color:#ffd23d;flex:none}.gmc span{font-size:13.5px;line-height:1.6}
+
 .ptxt .pl{font-style:normal}.ptxt:has(.duc) .pl{display:none}#hmb{border:0}#hmb b{display:grid}@media(max-width:379px){.hbot{gap:4px!important}html .hbot :is(#thb,#hdc,#gsb,#fub,#fzb,#hmb){flex-basis:34px!important;width:34px;min-width:34px!important;height:34px;min-height:34px!important}.ptxt .pl{display:none}}
 </style>
 <div id="thp" role="dialog" aria-modal="true" aria-label="Theme"><div class="thw" id="thw"></div></div>
