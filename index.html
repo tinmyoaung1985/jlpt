@@ -41,7 +41,7 @@ ruby rt{font-size:.55em;font-weight:500;font-family:var(--rtf)}
 .fsa{text-align:center;font:500 15px/1.7 "Noto Sans JP","Noto Sans Myanmar",sans-serif;color:var(--ink);margin:-6px 0 10px}.fsa b{color:var(--acct);margin-inline-end:6px}.fsa em{font-style:normal;font-size:11px;font-weight:700;color:var(--mut);margin-inline-start:3px}.fsa i{font-style:normal;color:var(--mut);margin:0 4px}
 </style>
 <script>/* APPV: version. HV, HH: written by tools/build.py; the address of a data file carries its fingerprint, so it is loaded again only when it changed */
-const APPV='333',HV='333',HH={"data.json":"5b0ee122","quiz.json":"5f283a28","furi.json":"a7e9f67d","kanji.json":"1082e39d","mock.json":"23c8790e","vocab.json":"926ff259","vocab_n2.json":"e4ed4600","vocab_n3.json":"782739ce","vocab_n4.json":"c20edcf6","vocab_n5.json":"5109bf73","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"981a5490"};
+const APPV='334',HV='334',HH={"data.json":"5b0ee122","quiz.json":"5f283a28","furi.json":"a7e9f67d","kanji.json":"1082e39d","mock.json":"23c8790e","vocab.json":"926ff259","vocab_n2.json":"e4ed4600","vocab_n3.json":"782739ce","vocab_n4.json":"c20edcf6","vocab_n5.json":"5109bf73","strokes_n1.json":"6cacbc68","strokes_n2.json":"64d153be","strokes_n3.json":"28884287","strokes_n4.json":"d7c61653","strokes_n5.json":"09fe5706","exam/index.json":"981a5490"};
 const hu=f=>f+'?h='+(HV===APPV&&HH[f]||'v'+APPV);</script>
 <script>
 window.TPAL={
@@ -1197,7 +1197,9 @@ const B={
     const d=[...shuf(cand.filter(x=>x.kl===o.kl)),...shuf(cand)].filter((x,j,a)=>a.indexOf(x)===j).slice(0,3);
     if(d.length<3)d.push(...shuf(KD[o.kl].filter(x=>x!==o&&!d.includes(x)&&!bad.has(x.k)&&Math.abs(x.st-o.st)<=3)).slice(0,3-d.length));
     if(d.length<3)d.push(...shuf(Object.values(KC).filter(x=>x!==o&&!d.includes(x)&&!bad.has(x.k)&&x.bl!=='name')).slice(0,3-d.length));
-    const sent=f=>`<div class="qs big">${esc(c[0]).replace(esc(o.k),f?`<span class="ul">${esc(o.k)}</span>`:'<span class="ul">□</span>')}${f?`<small>${esc(c[1])} · ${esc(c[2])}</small>`:''}</div>`;
+    /* after the answer the reading comes from the word itself (c[1]), never kanji by kanji: 万歳 is ばんざい, not まん + 歳 */
+    const mk=f=>esc(c[0]).replace(esc(o.k),`<span class="ul">${f?esc(o.k):'□'}</span>`),rb=()=>{const t=(/[ぁ-ん]+$/.exec(c[0])||[''])[0],e=t&&c[1].endsWith(t)&&c[1]!==t&&!c[0].slice(0,-t.length).endsWith(o.k+t)?t.length:0,h=mk(1);return `<ruby class="fu">${e?h.slice(0,-e):h}<rt>${esc(e?c[1].slice(0,-e):c[1])}</rt></ruby>${e?h.slice(-e):''}`};
+    const sent=f=>`<div class="qs big">${f?rb():mk(0)}${f?`<small>${esc(c[1])} · ${esc(c[2])}</small>`:''}</div>`;
     return mkq({t:'khyo',id,body:sent(0),fillB:sent(1),opts:[o.k,...d.map(x=>x.k)],om:[o.m,...d.map(x=>x.m)],note:`${esc(c[0])}（${esc(c[1])}）`})},
   hyo(it){const id=V.head[it.w]||null,m=it.s.match(/^(.*?)〔(.*?)〕(.*)$/);
     const sent=f=>`<div class="qs">${esc(m[1])}<span class="ul">${f?esc(it.o[0]):esc(m[2])}</span>${esc(m[3])}</div>`;
@@ -1404,7 +1406,7 @@ function renderQuiz(){
   const optCls=my?'opt ymo':'opt',fv=['yomi','kword','khyo','kyomi','kimi'].includes(x.t)?'':(QZ.all&&o?o.vl||o.lv:QZ.lv)||'';
   m.innerHTML=`<div class="qz" style="--c:${c}"><div class="qtop"><span>${QZ.mock?'模擬テスト · ':''}${T[x.t]}${x.num?` · (${x.num})`:''}</span><span>${QZ.i+1} / ${L.length}</span><button class="qx" id="qhome">✕ ရပ်မယ်</button></div>
   <div class="qbar"><i style="width:${QZ.i/L.length*100}%"></i></div>
-  <div class="inst">${inst(x.t,QZ.all&&o?o.vl||o.lv:QZ.lv)}<small>${it[1]}</small></div><div${!done?' class="nofu"':['yomi','kword','hyo','khyo'].includes(x.t)?'':' data-rd="1"'}${fv?` data-fl="${fv}"${o&&o.sec==='voc'&&o.k?` data-fh="${esc(o.h)}" data-fy="${esc(o.y||'')}"`:''}`:''}>${body}</div>
+  <div class="inst">${inst(x.t,QZ.all&&o?o.vl||o.lv:QZ.lv)}<small>${it[1]}</small></div><div${!done?' class="nofu"':['yomi','kword','khyo'].includes(x.t)?'':' data-rd="1"'}${fv?` data-fl="${fv}"${o&&o.sec==='voc'&&o.k?` data-fh="${esc(o.h)}" data-fy="${esc(o.y||'')}"`:''}`:''}>${body}</div>
   <div class="opts"${fv&&!my&&!['hyo','doon'].includes(x.t)?` data-fl="${fv}"`:''}>${x.opts.map((a,i)=>`<button class="${optCls}${done&&i===x.ans?' ok':''}${done&&i===x.pick&&!isOk?' ng':''}" data-opt="${i}" ${done?'disabled':''} ${x.small?'style="font-size:15px"':''}><i>${i+1}</i><span${['hyo','khyo'].includes(x.t)?' class="nofu"':''}${x.t==='yoho'?' data-rd="1"':''}>${x.uw?ulw(a,x.uw):esc(a)}${done&&x.om&&x.om[i]?`<em>${esc(x.om[i])}</em>`:''}</span></button>`).join('')}</div>
   ${done?`<div class="fb"><div class="r ${isOk?'y':'n'}">${isOk?'✓ မှန်ပါတယ်':'✗ မှားသွားတယ် — အဖြေ: '+(x.ans+1)}</div>
    ${x.tr?`<div class="my">${esc(x.tr)}</div>`:''}${x.note?`<div class="pt">${x.note}</div>`:''}
@@ -1598,7 +1600,7 @@ window.GAME={
   /* kanji beyond the level carry their reading, as everywhere in the app (data-fl). L: [html, is it the asked word?] -> html with ruby; words and kanji whose reading is the question stay as they are */
   /* the ふ switch, the same one as in the app; read(): html with the reading over every kanji (the game asks for it only after an answer) */
   fuOn:()=>document.body.classList.contains('furi'),fuSet(){$('fub').click();return this.fuOn()},
-  async read(q,L){if(!window.__furiH)return L;return __furiH(L,!['yomi','kword','hyo','khyo'].includes(q.kind))},
+  async read(q,L){if(!window.__furiH)return L;return __furiH(L,!['yomi','kword','khyo'].includes(q.kind))},
   async dress(l,q,L){if(['yomi','kword','khyo','kyomi','kimi'].includes(q.kind)||!window.__lift)return L.map(x=>x[0]);const o=q.id&&BY[q.id],b=document.createElement('div');b.hidden=true;
     for(const [h,w] of L){const d=document.createElement('div');d.dataset.fl=l;if(w&&o&&o.sec==='voc'&&o.k){d.dataset.fh=o.h;d.dataset.fy=o.y||''}d.innerHTML=h;b.append(d)}
     document.body.append(b);try{await __lift()}catch(e){}const r=[...b.children].map(d=>d.innerHTML);b.remove();return r},
